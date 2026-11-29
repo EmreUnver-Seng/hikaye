@@ -406,6 +406,22 @@ def test_sahne_promptu_poz_vurgusu():
     assert "bakış yönü" in p
 
 
+def test_esyalar_gorunuse_girmez():
+    t = karakter_tarifleri(HIKAYE)
+    assert "tesbih" not in t["riza"].gorunus and "tablet" not in t["kerem"].gorunus
+    assert "telefon" not in t["murat"].gorunus and "el çantası" not in t["fatma"].gorunus
+    assert "Koltuk numaraları" not in mekan_tarifleri(HIKAYE)["otobus"]
+    p = sahne_promptu(ornek_sahne(1, ["kerem"]), t)
+    assert "yalnızca sahne tarifinde geçiyorsa çizilir" in p and "koltuk numarası" in p
+    assert "Elinde eşya olmasın" in karakter_promptu(t["kerem"])
+
+
+def test_sahne_promptu_tekrarsiz():
+    p = sahne_promptu(ornek_sahne(1, ["sen"]), karakter_tarifleri(HIKAYE))
+    assert p.count("birebir") == 1, p
+    assert "sodyum" not in p  # genel ışık satırı ışık kaynaklarını saymaz
+
+
 def test_istekler_mekan_ekler():
     with tempfile.TemporaryDirectory() as d:
         kok = Path(d)

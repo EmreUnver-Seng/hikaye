@@ -40,21 +40,23 @@ SECENEK_HARFLERI = ("A", "B")
 ORAN_TOLERANS = 0.10  # 9:16'dan göreli sapma
 GORSEL_UZANTILARI = {".png", ".jpg", ".jpeg", ".webp"}
 
+# Görsel prompt metninin tek kaynağı burası (hikaye.md ve CLAUDE.md yalnızca buraya yönlendirir).
 STIL = ("Stil: 2 boyutlu dijital çizgi film illüstrasyonu (yetişkinlere yönelik animasyon "
         "dizisi tarzı). Temiz, koyu renkli kontur çizgileri; iki tonlu hücre gölgelendirme "
         "(cel shading) ile hacim. Saç buklelerinde, yüz hatlarında, kırışıklıklarda, kumaş "
         "kıvrımlarında ve sakal gibi ayrıntılarda orta seviyede detay. Yarı gerçekçi oranlar, "
-        "ifadeli yüzler. Fotogerçekçi değil, 3D değil. "
-        "Görselde yazı, altyazı, konuşma balonu veya filigran olmasın "
-        "(sahne tarifinde açıkça geçen tabela yazısı hariç).")
-SAHNE_ISIK = ("Loş, sinematik ışık; mekânın ışık rengi (gece lambası, floresan, sodyum lamba) "
-              "karakterlerin üzerine de düşer.")
+        "ifadeli yüzler. Fotogerçekçi değil; karakterler 3B render değil.")
+YAZI_YOK = "Görselde yazı, altyazı, konuşma balonu veya filigran olmasın."
+SAHNE_YAZI = ("Tabela, koltuk numarası gibi yazılar yalnızca sahne tarifinde açıkça geçiyorsa "
+              "çizilir.")
+SAHNE_ESYA = ("Karakterlerin elde taşıdığı eşyalar (çanta, telefon, tablet, zarf vb.) yalnızca "
+              "sahne tarifinde geçiyorsa çizilir; referans görselde olsalar da eklenmez.")
+SAHNE_ISIK = "Loş, sinematik ışık; mekânın ışık rengi karakterlerin üzerine de düşer."
 SAHNE_DERINLIK = (
     "2.5D sahne kompozisyonu: Karakterler 2B çizilir; derinliği mekân taşır. "
     "Mat, hafif hacimli yüzeyler, tutarlı perspektif ve ışıkla ön planı, "
     "karakterlerin bulunduğu orta planı ve arka planı ayır. Sahneye uygunsa "
-    "yakındaki bir öğeyle kadrajı çerçevele ve uzak planı hafifçe yumuşat. "
-    "Derinlik, sahne tarifindeki hareketi ve bakışları örtmesin."
+    "yakındaki bir öğeyle kadrajı çerçevele ve uzak planı hafifçe yumuşat."
 )
 SAHNE_STIL_KIMLIK = "stil-sahne"
 STIL_KIMLIK = "stil"  # karakterler/stil.png: yalnızca çizim tarzı örneği
@@ -144,12 +146,11 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     stil_var: karakterler/stil.png karakter referanslarından sonra en sona eklenecek mi?
     mekanlar: mekan_tarifleri() sonucu; sahnede 'mekan' varsa tarifi eklenir.
     """
-    karakter_stili = STIL.replace("Fotogerçekçi değil, 3D değil.",
-                                  "Fotogerçekçi görünüm ve 3B karakter renderı kullanma.")
-    satirlar = [karakter_stili, SAHNE_DERINLIK, SAHNE_ISIK, "Dikey 9:16 kompozisyon."]
+    satirlar = [STIL, f"{YAZI_YOK} {SAHNE_YAZI}", SAHNE_DERINLIK, SAHNE_ISIK,
+                "Dikey 9:16 kompozisyon."]
     if sahne["karakterler"]:
-        satirlar.append("Karakterler (ekteki referans görsellere birebir uy: yüz, saç, "
-                        "kıyafet ve renkler aynı kalsın):")
+        satirlar.append("Karakterler (yüz, saç, kıyafet ve renkler ekteki referans "
+                        "görsellerdeki gibi kalsın):")
         for i, kimlik in enumerate(sahne["karakterler"], start=1):
             if kimlik not in karakterler:
                 raise GorselHatasi(f"'{kimlik}' karakterinin tarifi hikaye.md'de bulunamadı "
@@ -168,20 +169,24 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     if mekan and mekanlar and mekan in mekanlar:
         satirlar.append(f"Mekân: {mekanlar[mekan]}")
     satirlar.append(f"Sahne: {sahne['gorsel']}")
-    satirlar.append("Sahne tarifindeki pozlara, hareketlere ve bakış yönüne birebir uy.")
+    if sahne["karakterler"]:
+        satirlar.append(SAHNE_ESYA)
+    satirlar.append("Sahne tarifindeki poz, hareket ve bakış yönüne birebir uy; "
+                    "derinlik ve çerçeveleme bunları örtmesin.")
     satirlar.append("Bu sahne için tek bir görsel üret.")
     return "\n".join(satirlar)
 
 
 def karakter_promptu(karakter, stil_var=False):
     """Karakter referans sayfası prompt'u (beyaz arka plan, boydan)."""
-    satirlar = [STIL]
+    satirlar = [STIL, YAZI_YOK]
     if stil_var:
         satirlar.append(_stil_satiri(1))
     satirlar += [
         f"Karakter referans sayfası: {karakter.ad}.",
         f"Görünüş: {karakter.gorunus}",
-        "Tek figür, boydan, önden, nötr duruş, düz ve nötr ışık. Düz beyaz arka plan, dekor yok.",
+        "Tek figür, boydan, önden, nötr duruş, düz ve nötr ışık. Düz beyaz arka plan, dekor yok. "
+        "Elinde eşya olmasın (çanta, telefon, tablet vb.); yalnızca giydikleri.",
         "Bunu 3 farklı görsel olarak, ayrı ayrı üret (3 aday): yüz ifadesi ve duruşta küçük "
         "farklar olsun; görünüş, kıyafet ve renkler aynı kalsın.",
     ]
@@ -198,7 +203,7 @@ def secenek_promptu(harf, metin, tarif, stil_var=False):
         "Kartta küçük gösterilecek: tek bir ana nesne ya da an, ortada, büyük ve net; "
         "sade, karanlık arka plan; kenarlarda biraz boşluk.",
         f"Görsel: {tarif}",
-        "Görselde harf, yazı veya simge olmasın.",
+        "Görselde harf, yazı, simge veya filigran olmasın.",
         "Bunu 3 farklı görsel olarak, ayrı ayrı üret: kamera açısı ve kompozisyon farklı olsun.",
     ]
     return "\n".join(satirlar)

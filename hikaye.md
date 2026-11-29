@@ -15,9 +15,11 @@
 - **Kurallar (gizemin çerçevesi):** Kaybolan yolcunun izi yalnızca küçük nesnelerde kalır (bir eşya, bir bilet koçanı, bir fotoğraf). Diğer yolcular onu hatırlamaz; muavinin listesinde de yoktur. Telefon çekmediği için dışarıdan doğrulama yapılamaz. Açıklama finale kadar verilmez.
 
 ### Mekânlar (az mekân = görsel tutarlılık)
-1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu. Koltuk numaraları önemli (ipucu olarak kullanılır).
+1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu.
 2. **Gece tesisi (03:00 molası):** "Kuşkonmaz Tesisleri" (kurgusal). Floresan ışıklı, neredeyse boş lokanta; çay ocağı, büfe, otopark.
 3. **Benzin istasyonu (sefer sonuna doğru):** Dağ yolunda ıssız, tek pompalı istasyon; turuncu sodyum lamba, kapalı market.
+
+Koltuk numaraları ipucu olarak kullanılır ama görselde yalnızca sahne tarifi isterse çizilir (ör. "13 numaralı koltuk boş").
 
 ### Renk paleti (tüm görsellerde)
 - Dış mekân: gece laciverti, siyah dağ silüetleri, sodyum lamba turuncusu.
@@ -26,40 +28,46 @@
 
 
 ## Karakterler
-Toplam 6 karakter. Stil hepsinde aynı: 2B dijital çizgi film (yetişkin animasyon dizisi tarzı), temiz koyu kontur, iki tonlu gölgelendirme, saç/yüz/kumaşta orta seviye detay; çizim tarzı ve detay seviyesi örneği `karakterler/stil.png` (görünüş için değil). Karakter sayfaları ve seçim kartı bu stille üretilir.
+Toplam 6 karakter. Çizim stili (2B karakter, 2.5D sahne) ve prompt metni tek yerde: `kod/gorsel.py` (bkz. `CLAUDE.md` → Görsel stil). Kıyafetler bütün sezon boyunca **değişmez** (tutarlılık için).
 
-**Sahneler 2.5D:** Karakterler aynı 2B çizim diliyle kalır (aynı yüzler, kıyafetler, kontur ve gölge). Derinlik mekândan gelir: perspektif, ön/orta/arka plan ayrımı, sinematik ışık. Sahne isteğinde karakter referanslarından sonra `karakterler/stil-sahne.png` eklenir. Kıyafetler bütün sezon boyunca **değişmez** (tutarlılık için).
+- **Görünüş** satırı her görsel prompt'una otomatik girer: yalnızca beden, yüz, saç ve giyilenler yazılır.
+- **Eşyalar** satırı prompt'a girmez: elde taşınanlar yalnızca sahne tarifi (`gorsel`) isterse çizilir.
 
 ### Sen (ana karakter)
 - **Rol:** İsimsiz ana karakter; izleyicinin kendisi. Anlatıcı "sen" diye hitap eder. Fatma Teyze'yi hatırlayan tek kişi.
 - **Kişilik:** Meraklı, gözlemci, biraz inatçı. Kararları izleyici verir, bu yüzden belirgin bir kişilik dayatılmaz.
-- **Görünüş:** ~20 yaş, androjen görünüm. Kısa dağınık siyah saç. **Hardal sarısı** kapüşonlu sweatshirt, açık mavi kot, beyaz spor ayakkabı, siyah sırt çantası, boynunda beyaz kulaklık.
+- **Görünüş:** ~20 yaş, androjen görünüm. Kısa dağınık siyah saç. **Hardal sarısı** kapüşonlu sweatshirt, açık mavi kot, beyaz spor ayakkabı, boynunda beyaz kulaklık.
+- **Eşyalar:** Siyah sırt çantası (zarf içinde saklanır).
 - **Koltuk:** 12 (iki kişilik sırada cam kenarı).
 - **Referans:** `karakterler/sen.png`
 
 ### Fatma Teyze (kaybolan yolcu)
 - **Rol:** Yan koltuktaki (13) yolcu. Yolculuğun başında sana bir zarf verip "Son durağa kadar açma" der. Tesis molasından sonra yok olur; kimse onu hatırlamaz.
 - **Kişilik:** Sıcak, konuşkan ama bir şeyden korkuyor; sık sık pencereden arkaya bakar.
-- **Görünüş:** ~65 yaş, kısa ve tombul. Gri saç topuz, ince altın çerçeveli gözlük. **Bordo** hırka, altında çiçekli koyu mavi elbise, siyah ortopedik ayakkabı, kucağında kahverengi deri el çantası.
+- **Görünüş:** ~65 yaş, kısa ve tombul. Gri saç topuz, ince altın çerçeveli gözlük. **Bordo** hırka, altında çiçekli koyu mavi elbise, siyah ortopedik ayakkabı.
+- **Eşyalar:** Kahverengi deri el çantası.
 - **İz bırakan nesneler:** Zarf, gözlüğü, hırkasından düşen bordo düğme.
 - **Referans:** `karakterler/fatma.png`
 
 ### Rıza Usta (şoför)
 - **Rol:** Şüpheli. Yılların şoförü, bu güzergâhı ezbere bilir.
 - **Kişilik:** Az konuşur, sert, yoldan başka bir şeye bakmaz. Sorulara "Ben yola bakarım" diye cevap verir.
-- **Görünüş:** ~55 yaş, iri yapılı. Kalın gri bıyık, kısa kırçıl saç, kalın kaşlar. Beyaz gömlek üstünde **gri** örgü yelek, koyu gri kumaş pantolon, bileğinde eski metal saat. Ön camda tesbih asılı.
+- **Görünüş:** ~55 yaş, iri yapılı. Kalın gri bıyık, kısa kırçıl saç, kalın kaşlar. Beyaz gömlek üstünde **gri** örgü yelek, koyu gri kumaş pantolon, bileğinde eski metal saat.
+- **Eşyalar:** Ön camda asılı tesbih (yalnızca kabin sahnelerinde).
 - **Referans:** `karakterler/riza.png`
 
 ### Kerem (muavin)
 - **Rol:** Şüpheli. Biletleri kontrol eden, ikram dağıtan genç muavin. Yolcu listesi onun elinde.
 - **Kişilik:** Güler yüzlü, aceleci, işini kaybetmekten çekinir; sorular zorlaşınca konuyu değiştirir.
-- **Görünüş:** ~24 yaş, zayıf. Yanlara kısa, üstte jöleli siyah saç. Beyaz gömlek üstünde firmanın **kırmızı** yeleği (göğsünde sarı yıldız logosu), siyah pantolon, yakasında isimlik, elinde tablet / yolcu listesi.
+- **Görünüş:** ~24 yaş, zayıf. Yanlara kısa, üstte jöleli siyah saç. Beyaz gömlek üstünde firmanın **kırmızı** yeleği (göğsünde sarı yıldız logosu), siyah pantolon, yakasında isimlik.
+- **Eşyalar:** Tablet / yolcu listesi.
 - **Referans:** `karakterler/kerem.png`
 
 ### Murat Bey (yolcu)
 - **Rol:** Şüpheli. Ön sıralarda oturan iş insanı.
 - **Kişilik:** Gergin, kibirli, sürekli telefonla konuşmaya çalışır (çekmediği hâlde). Bir şey sakladığı belli.
-- **Görünüş:** ~40 yaş. Geriye taranmış koyu kahve saç, kısa sakal. **Lacivert** takım elbise, beyaz gömlek, gevşetilmiş bordo kravat, siyah deri evrak çantası, elinde akıllı telefon.
+- **Görünüş:** ~40 yaş. Geriye taranmış koyu kahve saç, kısa sakal. **Lacivert** takım elbise, beyaz gömlek, gevşetilmiş bordo kravat.
+- **Eşyalar:** Siyah deri evrak çantası, akıllı telefon.
 - **Not (renk çakışması):** Bordo kravat Fatma'nın rengiyle, lacivert takım koltuklarla çakışıyor. Bölüm 1-2'de gösterildiği için değiştirilmez. Gerektiğinde hikâye içinden çözülür: gerildikçe ceketini ve kravatını çıkarır (beyaz gömlek öne çıkar).
 - **Referans:** `karakterler/murat.png`
 
