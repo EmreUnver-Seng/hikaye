@@ -1,7 +1,7 @@
 # Proje: AI ile interaktif hikâye videoları
 
 Instagram/TikTok için yapay zekâ çizimli, yapay zekâ seslendirmeli, seçmeli hikâye videoları üreten **yarı otomatik** bir Python pipeline'ı.
-Her bölüm bir ikilemle biter; izleyici yorum veya anketle seçer, kazanan seçim bir sonraki bölümün girdisi olur.
+Her bölüm bir ikilemle biter (Bölüm 8 finali hariç); izleyici yorum veya anketle seçer, kazanan seçim bir sonraki bölümün girdisi olur.
 
 İletişim dili: **Türkçe**. Geliştirici: 3. sınıf yazılım mühendisliği öğrencisi.
 Platform: **macOS (Apple Silicon)** ana cihaz + **Windows** ikinci cihaz. Proje GitHub üzerinden iki cihazda sürdürülür.
@@ -51,9 +51,9 @@ Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyey
 ## Üretim ve yayın standartları (rehberden, kalıcı)
 Tam metin: `docs/rehber/secmeli-hikaye-rehberi-2026-11-26.pdf`. Yayın, oylama, metrik ve kontrol listesinin özeti beyin kasasında (`🏰 300-Projects/AI-Hikaye-Videolari/Yayin-Sureci.md`).
 - **Kurgu:** Ekranda her 2–3 sn'de bir şey değişir. Zoom yönü sırayla değişir. Gerilimde kısa kesmeler + ses vuruşu. İlk 0.5 sn sessiz olmaz.
-- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Anlatıcı beyaz, karakter konuşmaları karaktere özel renk, anahtar kelime vurgulu. ı/ş/ğ kontrol edilir.
+- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Bütün altyazı beyaz; o an söylenen kelime hardal sarısı vurgulu (karar 2026-11-29: kod doğru, karaktere özel renk yok). ı/ş/ğ kontrol edilir.
 - **Ses:** sesler sezon boyunca sabit; hız 1.2 (ElevenLabs `speed`; İngilizce ölçü olan 160–180 kelime/dk Türkçeye uymuyor, kulakla seçildi 2026-11-28); kanca cümlesi ayrı üretilip en iyisi seçilir; her sahnede en az bir ortam sesi; ikilem anında aynı 2 sn'lik "imza sesi" (henüz yok).
-- **İkilem kartı:** 3–5 sn, A solda/kırmızı, B sağda/mavi; son karede "A mı, B mi? Yoruma yaz."; ayrı "takip et" kartı yok.
+- **İkilem kartı:** A solda, B sağda; ikisi de koyu lacivert zemin, hardal sarısı kenar (karar 2026-11-29: kod doğru). Süre sınırı yok: kart, anlatıcı okumayı bitirene kadar ekranda kalır. Sonda "Yorumlara A ya da B yaz"; ayrı "takip et" kartı yok.
 - **Görsel kontrol:** AI hatası (el, göz, eriyen yazı) olan varyant seçilmez.
 - **Dışa aktarım:** 1080×1920, 30 fps, MP4 H.264; her platforma filigransız dosya. Her yayında AI etiketi açık; müzik kullanılırsa yalnız telifsiz/lisanslı.
 - **Dallanma (karar 2026-11-27, güncelleme 2026-11-29):** Seçim en az sonraki bölümün ilk 10–20 sn'lik seçime bağlı açılışını değiştirir. Stok bölüm üretilmiyor; hikâye daha sürükleyici olacaksa seçim bölümün daha büyük kısmını da değiştirebilir. Seçilmeyen yolun ipucu bilinçli olarak kaybolabilir. Her seçenek bir kazanç + bir kayıp taşır (ayrıntı: `hikaye.md` → "Dallanma noktaları").
@@ -88,6 +88,8 @@ hikaye-projesi/
 
 Oturum düzeni (ayrıntı: `KULLANIM.md`): **Planlama** = hikâye kararları, **Kod** = pipeline modülleri, **Bölümler** = bölüm başına üretim.
 Kullanıcı yeni bir cihazda **"oturum düzenini kur"** derse: `KULLANIM.md` → "Oturum düzeni" bölümündeki adımları uygula.
+
+`docs/superpowers/` altındaki tasarım ve plan belgeleri tarihçedir, kural kaynağı değildir (karar 2026-11-29). Bir kural onlarla çelişirse `CLAUDE.md`, `hikaye.md` ve kod geçerlidir.
 
 İlke: Her modül tek başına çalışmalı ve test edilebilmeli. Önce bir bölümü baştan sona çıkaran basit bir sürüm kurulacak, sonra geliştirilecek.
 
