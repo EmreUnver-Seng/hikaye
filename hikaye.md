@@ -2,8 +2,8 @@
 
 ## Tür ve ton
 - **Tür:** Gerilim / gizem.
-- **Ana fikir:** Bir gece otobüsü şehirden çıkıyor. Yolculardan biri kayboluyor ve diğer yolcuların hiçbiri onu hatırlamıyor. Her bölüm bir ipucu verir ve "kime güveneceksin?" türünden bir ikilemle biter. İzleyicinin yorumlarda teori üretmesi hedeflenir.
-- **Anlatıcı:** Dış anlatıcı (tek ses kimliği), ana karakterle karşısındaki biri gibi **"sen"** diye konuşur: "Koltuğa dönüyorsun. Teyze yok." / "Ne yapacaksın?" Ana karakterin adı yoktur; izleyici kendini onun yerine koyar. Gerektiğinde diğer yolculara da kayabilir.
+- **Ana fikir:** Bir gece otobüsü şehirden çıkıyor. Yolculardan biri kayboluyor ve diğer yolcuların hiçbiri onu hatırlamıyor. Her bölüm bir ipucu verir ve iki seçeneğin de bir bedeli olduğu bir ikilemle biter (ikilem türleri dönüşümlü: ahlaki, güven, risk, kaynak, merak). İzleyicinin yorumlarda teori üretmesi hedeflenir.
+- **Anlatıcı:** Dış anlatıcı (tek ses kimliği), ana karakterle karşısındaki biri gibi **"sen"** diye konuşur: "Koltuğa dönüyorsun. Teyze yok." / "Ne yapacaksın?" Ana karakterin adı yoktur; izleyici kendini onun yerine koyar. Anlatıcı yalnız senin gördüğünü ve duyduğunu anlatır; diğer karakterleri senin gözünden tanıtır (gizem erken açılmasın, izleyici "sen" olarak kalsın).
 - **Ton:** Tempolu gerilim. Hızlı kurgu; her bölüm ilk 2-3 saniyede bir şok anı veya soruyla açılır. Atmosfer kısa tutulur, öncelik "ne oluyor?!" hissi ve izlenme süresi.
 - **Gerçeklik seviyesi:** Belirsiz. Uzun süre doğaüstü gibi görünür; finalde gerçekçi bir açıklama gelir ama açıklanamayan küçük bir ayrıntı kalır.
 
@@ -26,7 +26,9 @@
 
 
 ## Karakterler
-Toplam 6 karakter. Stil hepsinde aynı: 2B dijital çizgi film (yetişkin animasyon dizisi tarzı), temiz koyu kontur, iki tonlu gölgelendirme, saç/yüz/kumaşta orta seviye detay; çizim tarzı ve detay seviyesi örneği `karakterler/stil.png` (görünüş için değil). Kıyafetler bütün sezon boyunca **değişmez** (tutarlılık için).
+Toplam 6 karakter. Stil hepsinde aynı: 2B dijital çizgi film (yetişkin animasyon dizisi tarzı), temiz koyu kontur, iki tonlu gölgelendirme, saç/yüz/kumaşta orta seviye detay; çizim tarzı ve detay seviyesi örneği `karakterler/stil.png` (görünüş için değil). Karakter sayfaları ve seçim kartı bu stille üretilir.
+
+**Sahneler 2.5D:** Karakterler aynı 2B çizim diliyle kalır (aynı yüzler, kıyafetler, kontur ve gölge). Derinlik mekândan gelir: perspektif, ön/orta/arka plan ayrımı, sinematik ışık. Sahne isteğinde karakter referanslarından sonra `karakterler/stil-sahne.png` eklenir. Kıyafetler bütün sezon boyunca **değişmez** (tutarlılık için).
 
 ### Sen (ana karakter)
 - **Rol:** İsimsiz ana karakter; izleyicinin kendisi. Anlatıcı "sen" diye hitap eder. Fatma Teyze'yi hatırlayan tek kişi.
@@ -58,6 +60,7 @@ Toplam 6 karakter. Stil hepsinde aynı: 2B dijital çizgi film (yetişkin animas
 - **Rol:** Şüpheli. Ön sıralarda oturan iş insanı.
 - **Kişilik:** Gergin, kibirli, sürekli telefonla konuşmaya çalışır (çekmediği hâlde). Bir şey sakladığı belli.
 - **Görünüş:** ~40 yaş. Geriye taranmış koyu kahve saç, kısa sakal. **Lacivert** takım elbise, beyaz gömlek, gevşetilmiş bordo kravat, siyah deri evrak çantası, elinde akıllı telefon.
+- **Not (renk çakışması):** Bordo kravat Fatma'nın rengiyle, lacivert takım koltuklarla çakışıyor. Bölüm 1-2'de gösterildiği için değiştirilmez. Gerektiğinde hikâye içinden çözülür: gerildikçe ceketini ve kravatını çıkarır (beyaz gömlek öne çıkar).
 - **Referans:** `karakterler/murat.png`
 
 ### Ayla (yolcu)
@@ -84,10 +87,10 @@ Toplam 6 karakter. Stil hepsinde aynı: 2B dijital çizgi film (yetişkin animas
 - **20 yıl önce** bu dağ yolunda bir Gece Yıldızı otobüsü uçurumdan yuvarlandı. Firma, frenlerin arızalı olduğunu bildiği hâlde otobüsü sefere çıkarmıştı; kazayı "şoför hatası" diye örtbas etti.
 - **Fatma Teyze** kazada oğlu Cem'i kaybeden anne. Yıllarca uğraşıp firmanın fren raporunu ve gerçek yolcu listesini ele geçirdi. Son durakta onu bekleyen bir gazeteciye götürüyor. Yakalanacağını sezdiği için delilleri zarfa koyup sana verdi.
 - **Murat Bey**, firma sahibinin oğlu ve hukuk işlerini yürüten kişi. Fatma'yı durdurmak için otobüste.
-- **Kerem**, işini kaybetmemek için Murat'ın emirlerine uydu: tesiste Fatma'yı yolcu listesinden sildi, çantasını kaldırdı, "o koltuk boştu" dedi.
-- **Rıza Usta**, 20 yıl önceki kaza otobüsünün muaviniydi. Suçun şoför arkadaşına yıkıldığını biliyor ve yıllardır susuyor. Bu gece de susmayı seçiyor, ta ki finale kadar.
+- **Kerem**, işini kaybetmemek için Murat'ın emirlerine uydu: tesiste Fatma'yı yolcu listesinden sildi, çantasını kaldırdı, "o koltuk boştu" dedi. Bölüm 4'te "eski kaza" söylentisini anlatması da bu yüzden: seni korkutup susturmak ister ("Bu yolda böyle şeyler olur, boş ver").
+- **Rıza Usta**, 20 yıl önceki kaza otobüsünün muaviniydi. Suçun şoför arkadaşına yıkıldığını biliyor ve yıllardır susuyor. Bagaj kapaklarını o açıp kapattığı için tesiste bagaja bir şey konduğunu **gördü ve sustu**. Bu gece de susmayı seçiyor, ta ki dönüm noktasına kadar; dönüşü bu yüzden ağır basar.
 - **Ayla**, kazadan sağ kurtulan çocuklardan biri (o zaman 8 yaşındaydı). Fatma'yı tanıdı ama Murat tesiste onu tehdit edince sustu.
-- **Fatma nerede?** Tesiste Murat ve Kerem tarafından bayıltılıp **otobüsün bagajına** kilitlendi. Gece boyunca duyulan "tıkırtılar" ve "hayalet" izlenimi bundan.
+- **Fatma nerede?** Tesiste Murat, Fatma'nın çayına uyuşturucu bir ilaç kattı; Fatma ayakta duramaz hâle gelince Murat ve Kerem onu **otobüsün bagajına** kilitledi. Ayla hemşire olduğu için bu uyuşukluğu tanıdı. Gece boyunca duyulan "tıkırtılar" ve "hayalet" izlenimi bundan.
 - **Neden kimse hatırlamıyor?** Hatırlamıyorlar; susuyorlar. Diğer yolcular zaten uyuyordu. Hatırlayan ama yalan söyleyenler: Kerem, Murat, Ayla, Rıza Usta.
 
 ### Açıklanamayan ayrıntı (doğaüstü kapı aralık kalır)
@@ -97,15 +100,18 @@ Zarftaki 20 yıllık fotoğrafta, kaza otobüsünün **12 numaralı koltuğunda*
 1. **Kalkış.** Otogar, 23:30. Fatma Teyze yanına oturur, sohbet eder, sürekli arkaya bakar. Sana bir zarf verir: "Son durağa kadar açma, kimseye gösterme." Şüphelilerle hızlı tanışma. 03:00 tesis molası. Döndüğünde 13 numara boş. Kerem: "O koltuk baştan beri boştu."
 2. **Kimse hatırlamıyor.** Herkese sorarsın; Murat ve Ayla "görmedim" der, liste temiz. Yerde bordo bir düğme bulursun. Otobüs tesisten çıkar; telefon çekmiyor.
 3. **İlk çatlak.** Fatma'nın gözlüğünü bulursun (Murat'ın koltuğunun altında). Ayla'nın ellerinin titrediğini fark edersin. Kerem konuyu değiştirir.
-4. **Hayalet otobüs.** Kerem "eski kaza" söylentisini anlatır: bu yolda yolcular bazen olmayan biriyle yolculuk ettiğini söyler. Koltuk ekranları bir anlığına parazit yapar. Otobüsün altından ritmik tıkırtılar gelir. İzleyici doğaüstüne inanmaya en yakın an.
-5. **Zarf.** Zarf açılır (açılmamışsa olaylar seni açmaya zorlar): 20 yıl önceki yolcu listesi, fren raporu, eski bir fotoğraf. Murat zarfın sende olduğunu anlar.
-6. **Benzin istasyonu.** Kısa mola. Ayla itiraf eder: kazadan kurtulan çocuktu, Fatma'yı tanıdı, tehdit edildi. Tıkırtının bagajdan geldiği anlaşılır. Murat herkesi otobüse geri bindirmeye çalışır.
-7. **Yüzleşme.** Bagaj açılır, Fatma bulunur. Murat zarfı alıp kaçmaya çalışır. Rıza Usta 20 yıllık susuşunu bozar: kaza otobüsünün muavini olduğunu söyler ve Murat'ı durdurmanda yardım eder.
-8. **Son durak.** Sabah, şehir terminali. Gazeteci bekliyordur; delil teslim edilir, Murat ve Kerem gözaltına alınır. Fatma sana teşekkür eder. Son kare: açıklanamayan ayrıntı. Final ikilemi yerine izleyiciye soru: "Sence bu gece gerçekten ne oldu?"
+4. **Hayalet otobüs.** Kerem "eski kaza" söylentisini anlatır: bu yolda yolcular bazen olmayan biriyle yolculuk ettiğini söyler. Kerem ikram arabasıyla gelip sana bir bardak çay uzatır: "Sıcak, iç de kendine gel." Bardak yakın planda gösterilir, hiçbir şey açıklanmaz (A3 seçildiyse Ayla'nın "Çayı içme" uyarısı bu anı iki kat gerer; B3 seçildiyse uyarı hiç olmamıştır). Koltuk ekranları bir anlığına parazit yapar. Otobüsün altından ritmik tıkırtılar gelir. İzleyici doğaüstüne inanmaya en yakın an.
+5. **Zarf.** Zarfın tamamı açılır: 20 yıl önceki yolcu listesi, fren raporu, eski bir fotoğraf. Murat zarfın sende olduğunu bilir (A4 seçildiyse Kerem'den erken öğrenmiştir).
+6. **Benzin istasyonu.** Kısa mola. Ayla itiraf eder: kazadan kurtulan çocuktu, Fatma'yı tanıdı, tehdit edildi. Çayı da kendi ağzından açıklar, anlatıcı açıklamaz: "Molada Murat teyzenin çayına bir şey kattı. On dakika sonra ayakta duramıyordu. Ben hemşireyim... o uyuşukluğu tanırım." Tıkırtının bagajdan geldiği anlaşılır. Murat herkesi otobüse geri bindirmeye çalışır.
+7. **Yüzleşme.** Bagaj açılır, Fatma baygın bulunur. Murat zarfla kaçmaya çalışır (B5-A seçildiyse zarf zaten ondadır, B5-B seçildiyse senden kapar). Rıza Usta her iki yolda da 20 yıllık susuşunu bu bölümde bozar: kaza otobüsünün muavini olduğunu, bu gece bagajı gördüğünü söyler.
+8. **Son durak.** Sabah, şehir terminali. Gazeteci bekliyordur; elde kalan delil teslim edilir. Kanıtın gücü, Murat'ın gözaltına alınıp alınmadığı ve Fatma'nın durumu B5, B6 ve B7'ye göre değişir (bkz. "Hatırlanan seçimlerin etkisi"). Fotoğraf her yolda sende kalır. Son kare: açıklanamayan ayrıntı. Final ikilemi olup olmayacağına finale gelince karar verilir.
 
 
 ## Dallanma noktaları
-Kural: Her bölüm sonunda iki seçenek (A / B). Seçim bir sonraki bölümün yalnız **seçime bağlı açılışını (ilk 10–20 sn)** değiştirir; bölümün geri kalanı seçimden bağımsız ortak sahnelerdir ve önceden (2–3 bölüm stok) üretilir. Seçime bağlı açılış oylama kapanınca üretilir (karar 2026-11-27, tutturma rehberine göre; önceki kural "ilk yarı" idi). Seçimin etkisi sonraki bölümlerde küçük ayrıntılarla (replik, nesne, bir karakterin tavrı) görünür kalır. Bir seçim, ana rotadaki olayı (ör. zarfın açılması) engellemez; yalnızca nasıl ve kimin üzerinden olacağını değiştirir.
+Kural: Her bölüm sonunda iki seçenek (A / B). Seçim en az bir sonraki bölümün **seçime bağlı açılışını (ilk 10–20 sn)** değiştirir. Stok bölüm üretilmediği için (karar 2026-11-29) seçim, hikâye daha sürükleyici olacaksa bölümün daha büyük kısmını ve sonraki bölümleri de değiştirebilir; bölümler bu yüzden esnetilebilir. Seçimin etkisi sonraki bölümlerde küçük ayrıntılarla (replik, nesne, bir karakterin tavrı) görünür kalır. Bir seçim, ana rotadaki olayı (ör. zarfın açılması) engellemez; yalnızca nasıl ve kimin üzerinden olacağını değiştirir.
+
+- **Seçilmeyen yolun ipucu kaybolabilir (bilinçli, karar 2026-11-29).** Bir seçeneğin getirdiği ipucu, o seçenek seçilmezse sonsuza dek görülmez. İzleyici diğer yoldan tamamen vazgeçtiğini hisseder; bu merakı besler. Ana çözüm için şart olan ipucu ise ortak sahnelerde verilir.
+- **Her seçenek bir kazanç + bir kayıp taşır.** Birinde yalnız kazanç varsa o seçenek ağır basar ve oy bölünmez (hedef %50-50).
 
 Kazanan seçimler `durum.json`'a yazılır. İki seçim sonraki bölümlerde küçük ayrıntılarla geri döner ("hatırlanan seçimler"): **B1** (zarf) ve **B3** (kime güvendin).
 
@@ -113,18 +119,23 @@ Kazanan seçimler `durum.json`'a yazılır. İki seçim sonraki bölümlerde kü
 |---|---|---|---|---|
 | **1** | Teyze kayıp. Zarfı şimdi açacak mısın? | **A: Zarfı aç.** Bölüm 2 açılışında yalnızca ilk sayfaya bakarsın: tarihli bir yolcu listesi, ne olduğunu anlamazsın; birileri yaklaşınca saklarsın. Merak artar. | **B: Söz verdin, açma.** Zarfı çantanın dibine saklarsın. Murat'ın çantana baktığını fark edersin. | Bölüm 5'te zarfın tamamı açılır (A: bildiğin listeyi şimdi anlarsın; B: ilk kez görürsün). |
 | **2** | Kimse hatırlamıyor. Ne yapacaksın? | **A: Şoföre git, otobüsü durdurmasını iste.** Rıza Usta durdurmaz, "Ben yola bakarım" der. Ama aynada sana uzun bakar: bir şey bildiğini anlarsın. | **B: Sessizce kendin ara.** Koltuk aralarını ararsın, Kerem seni izler. | Her iki yolda da Bölüm 3'te gözlük Murat'ın koltuğunun altında bulunur. |
-| **3** | Gözlük Murat'ın koltuğunun altında, Ayla titriyor. Kime gideceksin? | **A: Ayla'ya güven.** Ayla bir şey söylemez ama sana "Çayı içme" diye fısıldar. | **B: Murat'ı sorgula.** Murat sinirlenir, gözlüğü "yerde buldum" diye alır. Artık sana düşman gözüyle bakar. | Bölüm 4'te Kerem hayalet hikâyesini anlatır; her iki durumda da tıkırtılar başlar. |
-| **4** | Tıkırtılar başladı, ekranlar parazit yaptı. Ne yapacaksın? | **A: Sesin kaynağını ara.** Arka tuvaletin yanındaki kapağı kaldırırsın; ses aşağıdan, bagajdan geliyor gibi. Kerem seni yakalar, kapağı kapatır. | **B: Kerem'in tabletini gizlice al.** Yolcu listesinde 13 numarada silinmiş bir kayıt görürsün: "F. Yıldırım, 03:12'de silindi." | Bölüm 5'te zarf açılır ve Murat zarfın sende olduğunu anlar. |
-| **5** | Murat zarfın sende olduğunu biliyor. Zarfla ne yapacaksın? | **A: Zarfı sakla.** Belgeleri Ayla'nın trençkotunun cebine (A3 seçildiyse) ya da koltuk kumaşının içine (B3 seçildiyse) gizlersin. Murat çantanı arar, bulamaz. | **B: Rıza Usta'ya göster.** Rıza fotoğrafa bakar, yüzü değişir; tek söz etmez ama benzin istasyonunda mola verir. | Her iki yolda da Bölüm 6'da benzin istasyonunda durulur. |
-| **6** | Benzin istasyonu. Ayla itiraf etti, ses bagajdan geliyor. Ne yapacaksın? | **A: Bagajı açmaya çalış.** Murat önüne geçer, kapışma çıkar; anahtar Kerem'de. | **B: İstasyonun sabit telefonuna koş.** Hat ölü; ama masada eski bir kaza haberi kupürü bulursun. Geri döndüğünde Murat bagajın önünde bekliyor. | Bölüm 7'de bagaj her durumda açılır. |
-| **7** | Fatma bulundu, Murat zarfla kaçıyor. Kime güveneceksin? | **A: Rıza Usta'ya.** Rıza otobüsü yolun önüne çeker, Murat'ın yolunu keser ve 20 yıllık sırrını söyler. | **B: Kerem'e.** Kerem pişman olur, Murat'ın kaçmak için çağırdığı aracı engeller; Rıza Usta'nın itirafı finale kalır. | Bölüm 8'de delil gazeteciye teslim edilir, Murat ve Kerem gözaltına alınır. |
-| **8** | Final, ikilem yok. | — | — | İzleyiciye soru: "Sence bu gece gerçekten ne oldu?" Son kare: fotoğraftaki 12 numaralı koltuk ve hardal sarısı kapüşon. |
+| **3** | Gözlüğü önce kime göstereceksin? | **A: Ayla'ya gizlice göster.** Ayla bir şey söylemez ama sana "Çayı içme" diye fısıldar. | **B: Murat'a doğrudan sor.** Murat sinirlenir, gözlüğü "yerde buldum" diye alır. Artık sana düşman gözüyle bakar. | Bölüm 4'te Kerem hayalet hikâyesini anlatır; her iki durumda da tıkırtılar başlar. |
+| **4** | Tıkırtılar başladı, ekranlar parazit yaptı. Ne yapacaksın? (merak) | **A: Sesin kaynağını ara.** Kazanç: arka tuvaletin yanındaki kapağı kaldırırsın, sesin bagajdan geldiğini öğrenirsin. Kayıp: Kerem seni yakalar ve Murat'a haber verir; Murat zarfın sende olduğunu erken anlar. | **B: Kerem'in tabletini al.** Kazanç: yolcu listesinde "F. Yıldırım, 03:12'de silindi" kaydını görürsün; Kerem'in yalanı kanıtlanır. Kayıp: ses o sırada kesilir, kaynağını kaçırırsın. | Bölüm 5'te zarfın tamamı açılır. |
+| **5** | Murat zarfın sende olduğunu biliyor. Zarfla ne yapacaksın? (kaynak) | **A: Zarfı ver, fotoğrafı sakla.** Kazanç: Murat seni rahat bırakır. Kayıp: fren raporu ve liste Murat'a geçer; finalde kanıt zayıflar. | **B: Zarfı ne olursa sakla.** Kazanç: bütün deliller sende kalır. Kayıp: artık açık hedefsin; Murat çantanı ve telefonunu alır. | Her iki yolda da Bölüm 6'da benzin istasyonunda durulur. Fotoğraf iki yolda da sende. |
+| **6** | Benzin istasyonu. Ayla itiraf etti, ses bagajdan geliyor. Ne yapacaksın? (risk) | **A: Bagajı açmaya çalış.** Kazanç: Fatma'nın sesini duyarsın, yaşadığını öğrenirsin. Kayıp: Murat'la kapışırsın, bagaj kilitli kalır (anahtar Kerem'de). | **B: Sabit telefona koş.** Kazanç: hat üç saniye açılır, terminale "otobüste" diyebilirsin; finalde gazeteci ve polis hazırdır. Kayıp: döndüğünde otobüs kalkmak üzeredir, Murat bagajın önündedir. | Bölüm 7'de bagaj her durumda açılır. |
+| **7** | Fatma bulundu, Murat zarfla kaçıyor. Ne yapacaksın? (ahlaki) | **A: Murat'ın peşinden koş.** Kazanç: delil (zarf) kurtulur. Kayıp: Fatma'yı baygın hâlde bırakırsın; final buruk olur (Fatma hastaneye kaldırılır, sana teşekkür edemez). | **B: Fatma'nın yanında kal.** Kazanç: Fatma kendine gelir, sana Cem'i anlatır. Kayıp: Murat zarfla kaçar; finalde gözaltı olmaz. | Rıza Usta'nın itirafı her iki yolda Bölüm 7'dedir. Bölüm 8'de elde kalan delil gazeteciye teslim edilir. |
+| **8** | Final. İkilem olup olmayacağına finale gelince karar verilir. | — | — | Son kare: fotoğraftaki 12 numaralı koltuk ve hardal sarısı kapüşon. |
 
 ### Seçilmeyen yol sekansı (kalıcı kural, Bölüm 2'den itibaren her bölümde)
 - Her bölümde, önceki bölümde **seçilmeyen** seçeneği hatırlatan kısa bir sekans bulunur (Bölüm 1'de yoktur; önceki seçim bilgisi `durum.json`'dan gelir).
 - Amaç: (1) önceki bölümü kısaca hatırlatmak, (2) yeni gelen izleyiciye önceki bölümü de merak ettirmek, (3) o seçim yapılsaydı ne olacağının **asla bilinmeyeceği** hissini vermek. Seçilmeyen yolun sonucu gösterilmez ve açıklanmaz, yalnızca ima edilir.
-- **Yeri sabit: bölümün açılışı (1. sahne).** Kısa tutulur: tek sahne, birkaç saniye; bölümün 8–12 sahnesinden biri sayılır. Görsel ve anlatım biçimi bölüm senaryosunda belirlenir. Bu sahne boyunca ekranın üstünde bölümün `kanca` yazısı durur (kural, `CLAUDE.md` → Senaryo yazım kuralları). Önceki bölümün oy sonucu ("%62'niz B dedi") bu sahneye eklenebilir; kural değil, her bölümde kullanıcıya sorulur.
+- **Yeri sabit: bölümün açılışı (1. sahne).** Kısa tutulur: tek sahne, birkaç saniye; bölümün 8–12 sahnesinden biri sayılır. Görsel ve anlatım biçimi bölüm senaryosunda belirlenir. Bu sahne boyunca ekranın üstünde bölümün `kanca` yazısı durur (kural, `CLAUDE.md` → Senaryo yazım kuralları).
+- **Biçim dönüşümlü (karar 2026-11-29):** Her bölüm "Ya … -saydın?" kalıbıyla açılmaz. Sırayla: soru ("Ya şoförü durdursaydın?"), hüküm ("Şoförü durdurmadın. Bunun bir bedeli olacak."), seçilmeyen nesnenin sessiz karesi + tek cümle. Dramatik ve geleceği işaret eden cümleler tercih edilir: "Bu kararın sonuçları olacak.", "O kapı artık hep kapalı kalacak."
+- **Oy sonucu sayıyla seslendirilmez (karar 2026-11-29):** Sayılar seslendirmede uzun sürüyor. Anlatıcı yalnız sonucu söyler: "B'yi seçtiniz. Bunun sonuçları olacak." / "Çoğunuz zarfı açtı." Oy sonucunu eklemek yine bölüm bölüm kullanıcıya sorulur.
 
 ### Hatırlanan seçimlerin etkisi
 - **B1 (zarf):** Bölüm 1'de A seçildiyse Fatma finalde "Açtın, değil mi? İyi ki açmışsın" der; B seçildiyse "Sözünü tuttun" der.
 - **B3 (güven):** A seçildiyse Ayla Bölüm 6'daki itirafı sana kendiliğinden yapar; B seçildiyse ancak sen sıkıştırınca anlatır.
+- **B5 + B7 (delil):** B5-B ve B7-A birlikte seçildiyse bütün deliller teslim edilir, Murat ve Kerem gözaltına alınır. B5-A seçildiyse rapor ve liste Murat'tadır; B7-A ile peşinden koşup zarfı geri alırsın, B7-B ile kanıt yalnız fotoğraf + Rıza'nın ve Ayla'nın tanıklığına kalır.
+- **B6 (telefon):** B seçildiyse terminalde polis de bekler; A seçildiyse yalnız gazeteci.
+- **B7 (Fatma):** A seçildiyse Fatma finalde hastanededir, teşekkürü bir not/mesajla gelir; B seçildiyse yüz yüze teşekkür eder ve Cem'den söz eder.
