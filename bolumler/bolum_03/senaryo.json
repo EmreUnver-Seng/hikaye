@@ -1,0 +1,199 @@
+{
+  "bolum": 3,
+  "baslik": "İlk Çatlak",
+  "kanca": "Bir yolcu kayboldu. Herkes yalan söylüyor.",
+  "sahneler": [
+    {
+      "no": 1,
+      "mekan": "otobus",
+      "gorsel": "Karanlıkta yakın plan: şoför kabinindeki dikiz aynası. Aynada gri bıyıklı şoförün kalın kaşlı gözleri doğrudan izleyiciye, koridorun arkasına bakıyor. Ön camda asılı tesbih hafifçe sallanıyor. Mor-mavi gece ışığı.",
+      "karakterler": [
+        "riza"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Şoföre gitmemeyi seçtiniz. Bunun bir bedeli olacak.",
+          "ton": "low, ominous, slow"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "mekan": "otobus",
+      "gorsel": "Koridor boyunca alçak açı. Ön planda hardal sarısı kapüşonlu genç iki lacivert koltuğun arasında çömelmiş, telefon feneri koltuk altlarına vuruyor. Arka planda, koridorun ucunda kırmızı yelekli Kerem tabletiyle durmuş, bu tarafa bakıyor.",
+      "karakterler": [
+        "sen",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Yanındaki teyze molada kayboldu. Fenerini açıp koltukların altını arıyorsun."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "mekan": "otobus",
+      "gorsel": "Orta plan: kırmızı yelekli Kerem koridorda, elinde tablet, yüzünde temkinli bir gülümseme. Tablet ışığı yüzünü aşağıdan aydınlatıyor. Kenarda hardal sarısı bir omuz.",
+      "karakterler": [
+        "sen",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Hayırdır? Bir şey mi düşürdün?",
+          "ton": "casual, but too quick"
+        },
+        {
+          "konusan": "sen",
+          "metin": "Yok... şarj aletimi arıyorum.",
+          "ton": "evasive, quiet"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Kerem gülümsüyor ama yerinden kıpırdamıyor."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "mekan": "otobus",
+      "gorsel": "Taban hizasından alçak açı, ön sıralardan bir lacivert koltuğun altı. Fener ışığı karanlıkta ince altın bir çerçeveye vurup parlatıyor. Arka plan bulanık.",
+      "karakterler": [],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ön sıralara kadar ilerliyorsun. Bir koltuğun altında altın bir çerçeve parlıyor."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "mekan": "otobus",
+      "gorsel": "Aşırı yakın plan: otobüs döşemesinde yatan ince altın çerçeveli gözlük. Camlarından biri çatlamış, çatlakta mor-mavi ışık kırılıyor.",
+      "karakterler": [],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Fatma Teyze'nin gözlüğü. Camı çatlamış.",
+          "ton": "hushed, sharp"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "mekan": "otobus",
+      "gorsel": "Yerden yukarı alçak açı. Ön planda döşemede bulanık altın çerçeveli gözlük. Yukarıda, ön sıra koltukta lacivert takım elbiseli Murat başını cama dayamış, gözleri kapalı; kucağında ekranı yanık telefonu.",
+      "karakterler": [
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Başını kaldırıyorsun. Bu Murat'ın koltuğu. Hani teyzeyi hiç görmemişti?"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "mekan": "otobus",
+      "gorsel": "Koridorun karşı tarafında bej trençkotlu Ayla uyanık oturuyor, yeşil forma yakası görünüyor. Kucağında karton bir çay bardağı. Gözleri büyümüş, yere, gözlüğün olduğu yere sabitlenmiş.",
+      "karakterler": [
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Koridorun karşısında Ayla uyanık. Elindeki çay bardağı titriyor. Gözü gözlükte."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Ayla'nın elleri karton çay bardağını sıkıca kavramış, çayın yüzeyi halka halka titriyor. Kenarda hardal sarısı bir omuz ona doğru eğilmiş.",
+      "karakterler": [
+        "sen",
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "sen",
+          "metin": "Ellerin titriyor... Bir şey mi biliyorsun?",
+          "ton": "whispering, urgent"
+        },
+        {
+          "konusan": "ayla",
+          "metin": "Yok, ben... üşüdüm sadece.",
+          "ton": "shaky, forced calm"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "mekan": "otobus",
+      "gorsel": "Kırmızı yelekli Kerem ikram arabasını Ayla ile hardal sarısı kapüşonlu gencin arasına sokmuş, araya girmiş. Bir eliyle çaydanlığı tutuyor, yüzünde zoraki bir gülümseme.",
+      "karakterler": [
+        "sen",
+        "ayla",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Abla, çayın soğumuş, tazeleyeyim mi? Sen de geç yerine bak, viraja giriyoruz.",
+          "ton": "cheerful, nervous, talking fast"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Ayla başını cama çeviriyor."
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "mekan": "otobus",
+      "gorsel": "12 numaralı koltuktan ileriye bakış. Ön sırada lacivert takım elbiseli Murat hâlâ uyuyor, telefon ekranı yanık. Koridorun karşısında bej trençkotlu Ayla yüzünü cama dönmüş, camda solgun yansıması. Mor-mavi gece ışığı.",
+      "karakterler": [
+        "murat",
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Murat uyuyor. Uyanınca hazır bir yalanı olacak. Ayla korkuyor. Murat sizi birlikte görürse tamamen susar."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "mekan": "otobus",
+      "gorsel": "Birinci sahneyle aynı kadraj: şoför kabinindeki dikiz aynası, ön camda tesbih. Bu kez aynadaki gri bıyıklı şoförün gözleri arkaya değil, ileriye, farların aydınlattığı karanlık yola bakıyor.",
+      "karakterler": [
+        "riza"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Aynada şoför yalnız yola bakıyor. O kapı artık kapalı. Önce kiminle konuşacaksın?"
+        }
+      ]
+    }
+  ],
+  "ikilem": {
+    "soru": "Şimdi ne yapacaksın?",
+    "secenekler": {
+      "A": {
+        "metin": "Ayla'yla baş başa konuş",
+        "gorsel": "Otobüsün arka tarafında, tuvalet kapısının yanındaki loş köşe. Hardal sarısı kapüşonlu genç ile bej trençkotlu Ayla yan yana, alçak sesle konuşuyor. Ayla omzunun üzerinden ön tarafa bakıyor."
+      },
+      "B": {
+        "metin": "Murat'a doğrudan sor",
+        "gorsel": "Hardal sarısı kapüşonlu genç, ön sıradaki lacivert takım elbiseli Murat'ın önünde ayakta. Murat yeni uyanmış, gözleri yarı açık, irkilmiş. Mor-mavi gece ışığı."
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
 {
   "bolumler": {
     "1": {
+      "kazanan": "A",
+      "oy_yuzdesi": 53.8
+    },
+    "2": {
       "kazanan": "B"
     }
   }
