@@ -6,7 +6,7 @@
     {
       "no": 1,
       "mekan": "otobus",
-      "gorsel": "Karanlıkta yakın plan: şoför kabinindeki dikiz aynası. Aynada gri bıyıklı şoförün kalın kaşlı gözleri doğrudan izleyiciye, koridorun arkasına bakıyor. Ön camda asılı tesbih hafifçe sallanıyor. Mor-mavi gece ışığı.",
+      "gorsel": "Kanca sahnesi, başka bir zaman gibi: bölümün mor-mavi paletinden belirgin biçimde ayrılan, soluk, düşük doygunluklu ve sert kontrastlı ton. Karanlıkta yakın plan: şoför kabinindeki dikiz aynası. Aynada Rıza Usta'nın gözleri doğrudan izleyiciye, koridorun arkasına bakıyor. Ön camda asılı tesbih hafifçe sallanıyor.",
       "karakterler": [
         "riza"
       ],
@@ -14,14 +14,14 @@
         {
           "konusan": "anlatici",
           "metin": "Şoföre gitmemeyi seçtiniz. Bunun bir bedeli olacak.",
-          "ton": "low, ominous, slow"
+          "ton": "whispering, ominous"
         }
       ]
     },
     {
       "no": 2,
       "mekan": "otobus",
-      "gorsel": "Koridor boyunca alçak açı. Ön planda hardal sarısı kapüşonlu genç iki lacivert koltuğun arasında çömelmiş, telefon feneri koltuk altlarına vuruyor. Arka planda, koridorun ucunda kırmızı yelekli Kerem tabletiyle durmuş, bu tarafa bakıyor.",
+      "gorsel": "Koridor boyunca alçak açı. Ön planda Sen iki koltuğun arasında çömelmiş, telefon fenerini koltuk altlarına tutuyor; fener huzmesi karanlığı kesiyor. Arka planda, koridorun ucunda Kerem elinde tabletle durmuş, bu tarafa bakıyor.",
       "karakterler": [
         "sen",
         "kerem"
@@ -36,7 +36,7 @@
     {
       "no": 3,
       "mekan": "otobus",
-      "gorsel": "Orta plan: kırmızı yelekli Kerem koridorda, elinde tablet, yüzünde temkinli bir gülümseme. Tablet ışığı yüzünü aşağıdan aydınlatıyor. Kenarda hardal sarısı bir omuz.",
+      "gorsel": "Orta plan: Kerem koridorda, elinde tablet, yüzünde temkinli bir gülümseme. Tablet ışığı yüzünü aşağıdan aydınlatıyor. Kadrajın kenarında Sen'in hardal sarısı omzu.",
       "karakterler": [
         "sen",
         "kerem"
@@ -61,7 +61,7 @@
     {
       "no": 4,
       "mekan": "otobus",
-      "gorsel": "Taban hizasından alçak açı, ön sıralardan bir lacivert koltuğun altı. Fener ışığı karanlıkta ince altın bir çerçeveye vurup parlatıyor. Arka plan bulanık.",
+      "gorsel": "Taban hizasından alçak açı, ön sıradaki bir koltuğun altı. Fener ışığı karanlıkta ince altın çerçeveli bir gözlüğe vurup parlatıyor. Arka plan bulanık.",
       "karakterler": [],
       "cumleler": [
         {
@@ -73,7 +73,7 @@
     {
       "no": 5,
       "mekan": "otobus",
-      "gorsel": "Aşırı yakın plan: otobüs döşemesinde yatan ince altın çerçeveli gözlük. Camlarından biri çatlamış, çatlakta mor-mavi ışık kırılıyor.",
+      "gorsel": "Aşırı yakın plan: otobüs döşemesinde yatan ince altın çerçeveli gözlük. Camlarından biri çatlamış, çatlakta ışık kırılıyor.",
       "karakterler": [],
       "cumleler": [
         {
@@ -86,7 +86,7 @@
     {
       "no": 6,
       "mekan": "otobus",
-      "gorsel": "Yerden yukarı alçak açı. Ön planda döşemede bulanık altın çerçeveli gözlük. Yukarıda, ön sıra koltukta lacivert takım elbiseli Murat başını cama dayamış, gözleri kapalı; kucağında ekranı yanık telefonu.",
+      "gorsel": "Yerden yukarı alçak açı. Ön planda döşemede bulanık, altın çerçeveli gözlük. Yukarıda, ön sıradaki koltukta Murat başını cama dayamış, gözleri kapalı; kucağında ekranı yanık telefonu.",
       "karakterler": [
         "murat"
       ],
@@ -100,7 +100,7 @@
     {
       "no": 7,
       "mekan": "otobus",
-      "gorsel": "Koridorun karşı tarafında bej trençkotlu Ayla uyanık oturuyor, yeşil forma yakası görünüyor. Kucağında karton bir çay bardağı. Gözleri büyümüş, yere, gözlüğün olduğu yere sabitlenmiş.",
+      "gorsel": "Koridorun karşı tarafında Ayla uyanık oturuyor, kucağında karton bir çay bardağı. Gözleri büyümüş, yere, gözlüğün olduğu yere sabitlenmiş.",
       "karakterler": [
         "ayla"
       ],
@@ -114,7 +114,7 @@
     {
       "no": 8,
       "mekan": "otobus",
-      "gorsel": "Yakın plan: Ayla'nın elleri karton çay bardağını sıkıca kavramış, çayın yüzeyi halka halka titriyor. Kenarda hardal sarısı bir omuz ona doğru eğilmiş.",
+      "gorsel": "Yakın plan: Ayla'nın elleri karton çay bardağını sıkıca kavramış, çayın yüzeyi halka halka titriyor. Kadrajın kenarında Sen'in hardal sarısı omzu ona doğru eğilmiş.",
       "karakterler": [
         "sen",
         "ayla"
@@ -135,7 +135,7 @@
     {
       "no": 9,
       "mekan": "otobus",
-      "gorsel": "Kırmızı yelekli Kerem ikram arabasını Ayla ile hardal sarısı kapüşonlu gencin arasına sokmuş, araya girmiş. Bir eliyle çaydanlığı tutuyor, yüzünde zoraki bir gülümseme.",
+      "gorsel": "Kerem ikram arabasını Ayla ile Sen'in arasına sokmuş, araya girmiş. Bir eliyle çaydanlığı tutuyor, yüzünde zoraki bir gülümseme. Ayla bakışlarını kaçırıyor.",
       "karakterler": [
         "sen",
         "ayla",
@@ -156,7 +156,7 @@
     {
       "no": 10,
       "mekan": "otobus",
-      "gorsel": "12 numaralı koltuktan ileriye bakış. Ön sırada lacivert takım elbiseli Murat hâlâ uyuyor, telefon ekranı yanık. Koridorun karşısında bej trençkotlu Ayla yüzünü cama dönmüş, camda solgun yansıması. Mor-mavi gece ışığı.",
+      "gorsel": "Sen'in koltuğundan ileriye bakış. Ön sırada Murat hâlâ uyuyor, telefonunun ekranı yanık. Koridorun karşısında Ayla yüzünü cama dönmüş, camda solgun yansıması.",
       "karakterler": [
         "murat",
         "ayla"
@@ -171,7 +171,7 @@
     {
       "no": 11,
       "mekan": "otobus",
-      "gorsel": "Birinci sahneyle aynı kadraj: şoför kabinindeki dikiz aynası, ön camda tesbih. Bu kez aynadaki gri bıyıklı şoförün gözleri arkaya değil, ileriye, farların aydınlattığı karanlık yola bakıyor.",
+      "gorsel": "Birinci sahneyle aynı kadraj ama soluk ton yok, bölümün normal mor-mavi gece ışığında: şoför kabinindeki dikiz aynası, ön camda tesbih. Bu kez aynadaki Rıza Usta'nın gözleri arkaya değil, ileriye, farların aydınlattığı karanlık yola bakıyor.",
       "karakterler": [
         "riza"
       ],
