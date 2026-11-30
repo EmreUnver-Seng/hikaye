@@ -59,7 +59,14 @@ def main() -> None:
         satir(var, f"Paket: {paket}", cozum="uv pip install -r requirements.txt")
 
     # Dış araçlar
-    satir(bool(shutil.which("ffmpeg")), "ffmpeg", cozum="Mac: brew install ffmpeg / Windows: winget install Gyan.FFmpeg")
+    ffmpeg = shutil.which("ffmpeg")
+    satir(bool(ffmpeg), "ffmpeg", cozum="Mac: brew install ffmpeg-full / Windows: winget install Gyan.FFmpeg")
+    if ffmpeg:
+        # Altyazı (montaj, kapak) libass ister; Homebrew'un sade ffmpeg paketinde yok.
+        filtreler = subprocess.run([ffmpeg, "-hide_banner", "-filters"], capture_output=True,
+                                   text=True, encoding="utf-8", errors="replace").stdout
+        satir(" ass " in filtreler, "ffmpeg altyazı desteği (libass)", ffmpeg,
+              "Mac: brew install ffmpeg-full, sonra PATH'e /opt/homebrew/opt/ffmpeg-full/bin ekle")
     satir(bool(shutil.which("ffprobe")), "ffprobe (ffmpeg ile gelir)", cozum="ffmpeg'i yeniden kur")
     satir(bool(shutil.which("git")), "git")
 

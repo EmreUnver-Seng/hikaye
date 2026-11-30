@@ -1,0 +1,217 @@
+{
+  "bolum": 4,
+  "baslik": "Hayalet Otobüs",
+  "kanca": "Bu yolda yolcular hep kaybolur.",
+  "sahneler": [
+    {
+      "no": 1,
+      "mekan": "otobus",
+      "gorsel": "Kanca sahnesi, başka bir zaman gibi: bölümün mor-mavi paletinden belirgin biçimde ayrılan, soluk, düşük doygunluklu ve sert kontrastlı ton. Sessiz nesne karesi, aşırı yakın plan: Murat'ın kucağında ekranı yanık telefon, eli üstünde gevşek duruyor. Yüzü kadrajın üst kenarında yarım görünüyor, gözleri kapalı.",
+      "karakterler": [
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ayla'yı seçtiniz. Murat'a o soru hiç sorulmayacak.",
+          "ton": "whispering, ominous"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "mekan": "otobus",
+      "gorsel": "Otobüsün arka tarafı, tuvalet kapısının yanındaki loş köşe. Sen ve Ayla yan yana, başları birbirine yakın, alçak sesle konuşuyorlar. Ayla omzunun üzerinden koridorun önüne bakıyor.",
+      "karakterler": [
+        "sen",
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ayla'yı arkaya, tuvaletin yanına çağırıyorsun. Kimse duymasın."
+        },
+        {
+          "konusan": "sen",
+          "metin": "Teyzeyi gördün. Biliyorum.",
+          "ton": "whispering, firm"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Ayla'nın yüzü, dudakları Sen'in kulağına yakın, gözleri korkuyla yana kaymış. Kadrajın kenarında Sen'in hardal sarısı omzu.",
+      "karakterler": [
+        "sen",
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "ayla",
+          "metin": "Ben bir şey bilmiyorum... Ama bak.",
+          "ton": "barely audible, scared"
+        },
+        {
+          "konusan": "ayla",
+          "metin": "Sana çay verirlerse... içme.",
+          "ton": "whispering, urgent, trembling"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "mekan": "otobus",
+      "gorsel": "Arka köşeden koridor boyunca öne bakış. Ön sırada Murat koltuğunda dönmüş, koltuk arkasının üstünden doğrudan bu tarafa bakıyor; telefonunun ekran ışığı yüzünü aşağıdan aydınlatıyor. Ön planda Ayla hızla kadrajdan çıkıyor.",
+      "karakterler": [
+        "murat",
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Önde bir ışık yanıyor. Murat uyanmış, ikinize bakıyor. Ayla tek kelime etmeden yerine dönüyor.",
+          "ton": "tense"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "mekan": "otobus",
+      "gorsel": "Sen koltuğunda oturuyor. Kerem ikram arabasıyla yanında durmuş, öne eğilmiş, sesini alçaltmış; yüzünde sır verir gibi bir ifade.",
+      "karakterler": [
+        "sen",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Bu yolda eski bir kaza olmuş, biliyor musun? Yirmi yıl önce... bir otobüs uçurumdan.",
+          "ton": "low, storytelling, a bit too eager"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Kerem'in yüzü, yarım bir gülümseme, gözleri Sen'e dikili. Arkasında karanlık camda yolun virajı ve siyah dağ silüeti.",
+      "karakterler": [
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Yolcular hâlâ anlatır... Olmayan biriyle yolculuk ettik diye.",
+          "ton": "spooky, half-joking"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "mekan": "otobus",
+      "gorsel": "Kerem elindeki tableti boş yan koltuğa bırakmış, Sen'e karton bir çay bardağı uzatıyor. Bardaktan buhar yükseliyor. Kerem'in yüzünde ısrarcı, dostça bir gülümseme.",
+      "karakterler": [
+        "sen",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Boş ver bunları. Al, sıcak... İç de kendine gel.",
+          "ton": "friendly, insistent"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "mekan": "otobus",
+      "gorsel": "Aşırı yakın plan: Sen'in iki elinin arasında karton çay bardağı. Koyu çayın yüzeyinde tavandaki mor ışık yansıyor, buhar yükseliyor. Arka plan tamamen bulanık.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Bardak elinde, sıcak. Ayla'nın fısıltısı hâlâ kulağında.",
+          "ton": "hushed"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "mekan": "otobus",
+      "gorsel": "Koridor boyunca geniş açı: bütün koltuk arkası ekranları aynı anda karlı parazit gösteriyor. Ekranların titrek beyaz ışığı koltuklara ve tavana vuruyor, mor gece ışığını bastırıyor.",
+      "karakterler": [],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Bütün ekranlar aynı anda karlanıyor.",
+          "ton": "sudden, sharp"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "mekan": "otobus",
+      "gorsel": "Taban hizasından alçak açı: otobüs döşemesi ve Sen'in beyaz spor ayakkabıları. Döşemenin üstünde ince bir toz titreşiyor. Ekran paraziti döşemeye titrek beyaz ışık vuruyor.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Tık. Tık. Tık. Otobüsün altından. Ritmik... Biri vuruyor gibi.",
+          "ton": "slow, tense, hushed"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "mekan": "otobus",
+      "gorsel": "Kerem koridorda donup kalmış, yüzü solgun, zoraki gülümsüyor. Ekran paraziti yüzünü titrek beyaza boyuyor. Arkasında, ön sırada Murat ayağa kalkmış bu tarafa bakıyor.",
+      "karakterler": [
+        "kerem",
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "kerem",
+          "metin": "Rüzgârdır o... Bu yolda böyle şeyler olur, takılma.",
+          "ton": "forced laugh, pale, too fast"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Kerem öne yürüyor. Tableti yanında kaldı."
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "mekan": "otobus",
+      "gorsel": "Sen'in koltuğundan bakış: boş yan koltukta Kerem'in tableti, ekranı yanık. Koridorun ucunda, önde Murat dönmüş bu tarafa bakıyor; telefonunun ışığı yüzünde. Kadrajın kenarında Sen'in eli tablete doğru yarıda durmuş.",
+      "karakterler": [
+        "sen",
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ses arkadan geliyor, her an kesilebilir. Murat seni izliyor. İkisine birden yetişemezsin."
+        }
+      ]
+    }
+  ],
+  "ikilem": {
+    "soru": "Bu gece neyin peşine düşeceksin?",
+    "secenekler": {
+      "A": {
+        "metin": "Sesin kaynağını ara",
+        "gorsel": "Otobüsün en arkasında, tuvalet kapısının yanında hardal sarısı kapüşonlu genç diz çökmüş, döşemedeki küçük metal kapağın kenarını tutuyor, kulağını yere yaklaştırmış. Mor-mavi gece ışığı."
+      },
+      "B": {
+        "metin": "Kerem'in tabletini al",
+        "gorsel": "Hardal sarısı kapüşonlu genç koltuğunda öne eğilmiş, elinde bir tablet; ekranın soğuk ışığı yüzünü aydınlatıyor. Ekranda bir yolcu listesi. Mor-mavi gece ışığı."
+      }
+    }
+  }
+}
