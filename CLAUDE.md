@@ -18,6 +18,9 @@ Platform: **macOS (Apple Silicon)** ana cihaz + **Windows** ikinci cihaz. Proje 
 - Alt ajan başlatma; gereksiz dosya okuma. Küçük değişiklikte mevcut testleri çalıştırmak yeterli.
 - Bir iş bitince yeni oturum **açma**; sıradaki adımı söyle, oturumu kullanıcı açar.
 
+## Kuralların yeri (tek kaynak, karar 2026-12-01)
+Her kural tek yerde yazılır, diğer dosyalar yalnız oraya işaret eder: **genel kural** (her hikâye) → bu dosya; **hikâyeye özel** → `hikaye.md`; **sayısal değer** (süre, boyut, renk, sınır) → ilgili `kod/*.py` başındaki sabit; **adım ve komut** → `KULLANIM.md` (kural tekrarlamaz). Yeni kural eklerken kapsamı (genel / hikâyeye özel / geçici istisna) kullanıcıya sorulur ve yanına yazılır.
+
 ## Alınmış kararlar
 - **Araçlar:** Claude (senaryo; **API kullanılmaz**, Claude Code üzerinden Pro aboneliğiyle), Gemini **uygulaması** (görsel; **API kullanılmaz**, ücretli olduğu için. Görseller uygulamada elle üretilir, kod prompt'u hazırlar ve dosyayı yerleştirir), ElevenLabs (seslendirme; istenirse efekt ve müzik).
 - **Çalışma şekli:** Yarı otomatik. Kod tekrar eden işleri yapar (API çağrıları, dosya indirme ve adlandırma, montaj, altyazı, durum kaydı). Yaratıcı kararları kullanıcı verir.
@@ -39,8 +42,8 @@ Hedef süre: kullanıcı başına bölüm başına 20–40 dk.
 ## Senaryo yazım kuralları (her bölüm, kalıcı)
 Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyeye özel kurallar `hikaye.md`'de (ör. Son Durak'ta kanca sahnesi farklı kontrast tonunda görünür ve anlatıcı fısıldar: `hikaye.md` → "Kanca sahnesi").
 - **Açılış (ilk 2 sn):** İlk cümle soru ya da gerilim açar; sessizlik, selamlama, "bugünkü bölümde" yok. İlk 3 saniyede özel isim yerine rol kullanılır ("Rıza Usta" değil "şoför"). Sessiz izlendiğinde de merak uyandırmalı. **Kanca yazısı (kural 2026-11-28):** Her bölümde, **1. bölüm dahil**, `kanca` alanı zorunlu (kapsam 2026-12-01); en fazla 6 kelime, ilk kareden açılış sahnesinin (1. sahne) sonuna kadar ekranın üstünde durur. Anlatımı tekrar etmez, sessiz izleyene bir şey katar. `senaryo.py` kanca yoksa hata verir; yalnız kancasız yayınlanmış eski bölüm `kanca_yok: "<gerekçe>"` ile geçer (Son Durak Bölüm 1).
-- **Kanca türleri, dönüşümlü:** sonuçtan başla · seçimin bedeli · gizemli nesne/ses · doğrudan soru · kural ihlali. Bölüm 2'den itibaren açılıştaki seçilmeyen yol sekansı "seçimin bedeli" kancası olarak yazılır; toplam 5 saniyeyi geçmez; biçimi dönüşümlüdür (soru / hüküm / sessiz nesne karesi, ayrıntı `hikaye.md`). Oy sonucu kural değil, bölüm bölüm kullanıcı karar verir ve sayıyla seslendirilmez (bkz. akış adım 1).
-- **Tempo:** Sahne başına 4–8 sn (yaklaşık 10–20 kelime). Daha uzun bir an iki sahneye bölünür (ör. yakın plan/ayrıntı karesi). Gerilim anında kısa cümleler.
+- **Kanca türleri, dönüşümlü:** sonuçtan başla · seçimin bedeli · gizemli nesne/ses · doğrudan soru · kural ihlali. Bölüm 2'den itibaren açılıştaki seçilmeyen yol sekansı "seçimin bedeli" kancası olarak yazılır; kanca ilk 3 saniyede kurulur, sekans gerekirse 1–2 sahne sürebilir (karar 2026-12-01); biçimi dönüşümlüdür (soru / hüküm / sessiz nesne karesi, ayrıntı `hikaye.md`). Oy sonucu kural değil, bölüm bölüm kullanıcı karar verir ve sayıyla seslendirilmez (bkz. akış adım 1).
+- **Tempo:** Sahne başına süre ya da kelime sınırı yok; diyalog ne gerektiriyorsa o kadar sürer (karar 2026-12-01). Sınır yalnız bölüm süresidir (45–90 sn). Gerilim anında kısa cümleler.
 - **İkilem:** İki seçenek de bir şey kaybettirir (bariz doğru yok, hedef %50-50). Seçenek metni en fazla 4–5 kelime (anlatıcı kartta soruyu ve seçenekleri "A: …. B: …." diye okur; okunduğunda da doğal olmalı). Değer çatışması olur, bilgi testi değil. Seçim için gereken bilgi bölümde verilmiş olur. Üçüncü yol sunulmaz. Türler dönüşümlü: ahlaki, güven, risk, kaynak, merak.
 - **Diyalog doğal konuşma dilinde (karar 2026-11-28):** Replikler yazı dili değil, konuşma dili ("Yok... görmedim.", "Bordo hırkalı?"); `...` duraksama verir. Her repliğe kısa İngilizce `ton` yazılır ("impatient, slightly annoyed"); seslendirmede `[ton]` etiketi olur, altyazıda görünmez. Sahne süresini korumak için daha uzun, gerçekçi diyaloglar yazılabilir.
 - **Sahne görsel tarifi (`gorsel` alanı, kural 2026-11-29):** Yalnızca kadraj, poz, hareket, bakış yönü ve sahneye özgü nesneyi yazar. Karakterin kıyafeti/görünüşü ve mekânın genel ışığı tekrar yazılmaz (prompt'a referans görselden, `hikaye.md` Görünüş ve Mekânlar satırlarından zaten girer). Karakterler adıyla anılır (Sen, Fatma Teyze, Rıza Usta, Kerem, Murat, Ayla); kalabalık karede ayırmak gerekirse yalnız imza renk tek kelimeyle eklenir ("hardal sarısı kapüşonlu"). Işık normalden farklıysa (ör. tablet ışığı, fener) yazılır. Elde taşınan eşya ve koltuk numarası yalnızca sahne için önemliyse yazılır; yazılmayan çizilmez.
@@ -51,9 +54,9 @@ Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyey
 ## Üretim ve yayın standartları (rehberden, kalıcı)
 Tam metin: `docs/rehber/secmeli-hikaye-rehberi-2026-11-26.pdf`. Yayın, oylama, metrik ve kontrol listesinin özeti beyin kasasında (`🏰 300-Projects/AI-Hikaye-Videolari/Yayin-Sureci.md`).
 - **Kurgu:** Ekranda her 2–3 sn'de bir şey değişir. Zoom yönü sırayla değişir. Gerilimde kısa kesmeler + ses vuruşu. İlk 0.5 sn sessiz olmaz.
-- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Anlatıcı beyaz, karakter konuşmaları karaktere özel renk, anahtar kelime vurgulu. ı/ş/ğ kontrol edilir.
+- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Renkler hikâyeye özeldir (`hikaye.md`); karaktere özel konuşma rengi yok. ı/ş/ğ kontrol edilir.
 - **Ses:** sesler sezon boyunca sabit; hız 1.2 (ElevenLabs `speed`; İngilizce ölçü olan 160–180 kelime/dk Türkçeye uymuyor, kulakla seçildi 2026-11-28); kanca cümlesi ayrı üretilip en iyisi seçilir; her sahnede en az bir ortam sesi; ikilem anında aynı 2 sn'lik "imza sesi" (henüz yok).
-- **İkilem kartı:** 3–5 sn, A solda/kırmızı, B sağda/mavi; son karede "A mı, B mi? Yoruma yaz."; ayrı "takip et" kartı yok.
+	- **İkilem kartı:** Anlatıcının okuması bitene kadar (+1.5 sn) ekranda kalır; A solda, B sağda (renk ayrımı yok); altta "Yorumlara A ya da B yaz"; ayrı "takip et" kartı yok.
 - **Görsel kontrol:** AI hatası (el, göz, eriyen yazı) olan varyant seçilmez.
 - **Dışa aktarım:** 1080×1920, 30 fps, MP4 H.264; her platforma filigransız dosya. Her yayında AI etiketi açık; müzik kullanılırsa yalnız telifsiz/lisanslı.
 - **Dallanma (karar 2026-11-27, güncelleme 2026-11-29):** Seçim en az sonraki bölümün ilk 10–20 sn'lik seçime bağlı açılışını değiştirir. Stok bölüm üretilmiyor; hikâye daha sürükleyici olacaksa seçim bölümün daha büyük kısmını da değiştirebilir. Seçilmeyen yolun ipucu bilinçli olarak kaybolabilir. Her seçenek bir kazanç + bir kayıp taşır (ayrıntı: `hikaye.md` → "Dallanma noktaları").
@@ -76,14 +79,14 @@ hikaye-projesi/
     └── kapak.py          # Reels kapağı (seri, bölüm no, başlık, seçilen yol)
 ```
 
-## Yol haritası
-- [x] **Aşama 0:** Python 3.12 (`.venv`, uv ile), ffmpeg, `.env` (ElevenLabs), `.gitignore`. Kontrol: `.venv/bin/python kod/test_anahtarlar.py`
-- [x] **Hikâye planı** (Planlama oturumu): tür, dünya, karakterler, ana olay örgüsü, dallanmalar → `hikaye.md`.
-- [x] **1.** Senaryo JSON şeması + `senaryo.py` (şema doğrulama). Şema: `docs/superpowers/specs/2026-11-26-senaryo-semasi-design.md`. Kontrol: `python kod/senaryo.py bolumler/bolum_01/senaryo.json`, testler: `python kod/test_senaryo.py`. Diğer modüller `senaryo_yukle(yol)` kullanır.
-- [x] **2.** `gorsel.py`: sahne başına bir ana görsel ve isteğe bağlı varyantlar, karakter referanslarıyla + stil örneği `karakterler/stil.png` (elle üretim, API yok). Tasarım: `docs/superpowers/specs/2026-11-26-gorsel-design.md`. Kontrol: `python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum`, testler: `python kod/test_gorsel.py`.
-- [x] **3.** `ses.py`: cümle bazlı TTS (ElevenLabs `eleven_v4`) + kelime zamanlamaları (`sesler/zamanlama.json`). Tam bölümde seçim kartı okuması da üretilir (`sesler/kart.mp3`, anlatıcı sesi; yeniden üretmek için `--kart`). Cümle başına isteğe bağlı `ton` → `[ton]` etiketi (hizalamadan ayıklanır), `previous_text`/`next_text` ile komşu cümleler, `hiz` ile `voice_settings.speed`; `hiz` alanı olmayan eski kayıtlar (Bölüm 1–2) hazır sayılır. Konuşan → ses eşlemesi `karakterler/sesler.json` (ücretsiz planda yalnızca hazır sesler; dinlenerek seçildi). Tasarım: `docs/superpowers/specs/2026-11-26-ses-design.md`. Kontrol: `python kod/ses.py bolumler/bolum_01/senaryo.json --kuru`, testler: `python kod/test_ses.py`.
-- [x] **4.** `montaj.py`: 1080×1920, sahne başına yavaş zoom, kelime vurgulu altyazı (font `varliklar/fontlar/`), sonda seçenek kartı (anlatıcı okur, kart okuma bitene kadar uzar; okuma yoksa sessiz kalır ve uyarı verilir); müzik yok. `kanca` ilk kareden 1. sahnenin sonuna kadar üstte küçük yazı. Ses sonda iki geçişli loudnorm ile -14 LUFS'a getirilir (video yeniden kodlanmaz). Ambiyans: sahnenin `mekan`ına göre `varliklar/ambiyans/<mekan>.mp3` döngüsü (freesound CC0, kaynaklar `KAYNAKLAR.md`; yeni kayıt `kod/ambiyans_hazirla.py` ile hazırlanır), konuşurken kısılır. Görsel varyantı varsayılan `a`, `--varyant 3=b`. Tasarım: `docs/superpowers/specs/2026-11-26-montaj-design.md`. Kontrol: `python kod/montaj.py bolumler/bolum_01/senaryo.json --sahne 3` (→ `onizleme.mp4`; tam bölüm → `video.mp4`), testler: `python kod/test_montaj.py`.
-- [x] **5.** ~~`yeni_bolum.py`~~ (terminalde harfle ilerleyen orkestrasyon) **kaldırıldı 2026-12-01**; adımlar sohbetten, modül komutlarıyla yürütülür. Kazanan seçimin `durum.json`'a girilmesi de sohbette yapılır.
+## Modüller
+Hepsi tamam; her biri tek başına çalışır, ayrıntı ve seçenekler dosyanın başındaki açıklamada. Testler `python kod/test_<modül>.py`.
+- `senaryo.py`: şemayı doğrular, diğer modüller `senaryo_yukle(yol)` kullanır. `python kod/senaryo.py bolumler/bolum_NN/senaryo.json`
+- `gorsel.py`: Gemini istekleri + yerleştirme. `... --durum`
+- `ses.py`: ElevenLabs cümle sesleri, kelime zamanlamaları, kart okuması; ses eşlemesi `karakterler/sesler.json`. `... --kuru`
+- `montaj.py`: video, altyazı, kanca yazısı, kart, ambiyans, -14 LUFS. `... --sahne 3` → `onizleme.mp4`, tam bölüm → `video.mp4`
+- `kapak.py`: Reels kapağı. `ambiyans_hazirla.py`: yeni mekân döngüsü. `kurulum_kontrol.py`, `test_anahtarlar.py`: cihaz kurulumu.
+- Orkestrasyon yok (`yeni_bolum.py` kaldırıldı 2026-12-01): adımları Claude sohbetten çalıştırır; kazanan seçim `durum.json`'a sohbette girilir.
 
 Oturum düzeni (ayrıntı: `KULLANIM.md`): **Planlama** = hikâye kararları, **Kod** = pipeline modülleri, **Bölümler** = bölüm başına üretim.
 Kullanıcı yeni bir cihazda **"oturum düzenini kur"** derse: `KULLANIM.md` → "Oturum düzeni" bölümündeki adımları uygula.

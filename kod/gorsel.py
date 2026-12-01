@@ -17,7 +17,6 @@ Kullanım:
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum
 
 Dosya verilmezse İndirilenler klasöründeki en yeni görseller önerilir.
-Tasarım: docs/superpowers/specs/2026-11-26-gorsel-design.md
 """
 
 import argparse

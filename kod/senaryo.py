@@ -7,7 +7,23 @@ Diğer modüllerden:
     from senaryo import senaryo_yukle
     veri = senaryo_yukle(Path("bolumler/bolum_01/senaryo.json"))
 
-Şemanın açıklaması: docs/superpowers/specs/2026-11-26-senaryo-semasi-design.md
+Şema (sınırlar ve kimlikler aşağıdaki sabitlerde):
+    {"bolum": 4, "baslik": "...", "kanca": "en fazla 6 kelime",
+     "sahneler": [{"no": 1, "mekan": "otobus", "gorsel": "kadraj, poz, bakış...",
+                   "karakterler": ["sen", "kerem"],
+                   "cumleler": [{"konusan": "anlatici", "metin": "...",
+                                 "ton": "whispering, ominous"}],
+                   "saat": {"bas": "02:45", "bit": "23:30", "yon": "geri",
+                            "cumle": 1, "kelime": "23:30", "es": 0}}],
+     "ikilem": {"soru": "...", "secenekler": {"A": "Zarfı aç",
+                "B": {"metin": "Açma", "gorsel": "kart için kare görsel tarifi"}}}}
+    - konusan: 'anlatici' ya da sahnenin karakterlerinden biri; 'ton' köşeli parantezsiz
+      İngilizce, metinde [etiket] yasak (altyazıya girer).
+    - saat (isteğe bağlı): analog saat animasyonu; ibreler 'cumle'. cümlede 'kelime'
+      söylendiğinde durur, 'es' sahneye eklenen sessizlik (sn).
+    - secenekler: düz yazı ya da {metin, gorsel}; gorsel varsa gorsel.py kare kart görseli ister.
+      Son bölümde (SON_BOLUM) secenekler yazılmaz.
+    - kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (kanca yerine).
 """
 
 import json

@@ -42,16 +42,15 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] Yeni oturum: "Adım N'e başla"
 - [ ] Birlikte tasarla, kodu yaz
 - [ ] Gerçek veriyle tek başına test et
-- [ ] `CLAUDE.md`'de adımı işaretle
+- [ ] `CLAUDE.md` → "Modüller" satırını güncelle
 - [ ] Commit
 - [ ] Oturumu arşivle
 
 ## Bölüm üretimi (Faz B, ~20–40 dk)
 - [ ] Oylama bitti → yeni oturum "Bölüm N"
 - [ ] "X kazandı, durum.json'a işle ve Bölüm N'in senaryosunu yaz"
-- [ ] Önceki bölümün oy sonucunu (yüzde + oy sayısı) açılışa eklemek ister misin? Karar ver, istersen sayıları söyle
-- [ ] Senaryoda `kanca` yazısı var mı? (her bölümde zorunlu, 1. bölüm dahil; en fazla 6 kelime, açılış sahnesi boyunca görünür)
-- [ ] Senaryoyu VS Code'da oku ve düzelt
+- [ ] Önceki bölümün oy sonucu açılışa eklensin mi? Karar ver
+- [ ] Senaryoyu VS Code'da oku ve düzelt (kurallar: `CLAUDE.md` → Senaryo yazım kuralları, `hikaye.md`)
 - [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`
 - [ ] `python kod/gorsel.py bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.
 - [ ] `--durum` ile eksik sahne kalmadığını kontrol et
@@ -69,7 +68,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 
 ## Sık kullanılan komutlar
 ```bash
-cd "/Users/emre/Desktop/hikaye is"
+cd ~/Desktop/hikaye                       # proje klasörü
 .venv/bin/python kod/kurulum_kontrol.py   # bu cihazın kurulumu eksiksiz mi?
 .venv/bin/python kod/test_anahtarlar.py   # anahtarlar + kalan ElevenLabs karakteri
 git status                                 # neler değişti?
