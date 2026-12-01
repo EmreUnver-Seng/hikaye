@@ -38,8 +38,7 @@ def gecerli_ornek(bolum=1):
     veri = {"bolum": bolum, "baslik": "Kalkış", "sahneler": sahneler,
             "ikilem": {"soru": "Zarfı açacak mısın?",
                        "secenekler": {"A": "Zarfı aç", "B": "Açma"}}}
-    if bolum >= 2:
-        veri["kanca"] = "Bir yolcu nasıl kaybolur?"  # Bölüm 2+ zorunlu
+    veri["kanca"] = "Bir yolcu nasıl kaybolur?"  # her bölümde zorunlu
     if bolum == 8:
         del veri["ikilem"]["secenekler"]
     return veri
@@ -436,12 +435,19 @@ def test_ton_istege_bagli():
                 "etiket")
 
 
-def test_kanca_bolum2den_itibaren_zorunlu():
+def test_kanca_her_bolumde_zorunlu():
+    hata_icerir(bozuk(lambda v: v.pop("kanca"), bolum=1), "zorunlu")
     hata_icerir(bozuk(lambda v: v.pop("kanca"), bolum=3), "zorunlu")
-    hatalar, _ = dogrula(gecerli_ornek(1))
-    assert hatalar == [], hatalar  # Bölüm 1'de kanca yok, yayınlandı ve değişmiyor
-    hatalar, _ = dogrula(gecerli_ornek(2))
+
+
+def test_kanca_yok_istisnasi():
+    def kancasiz(v):
+        v.pop("kanca")
+        v["kanca_yok"] = "kural öncesi yayınlandı"
+    hatalar, _ = dogrula(bozuk(kancasiz, bolum=1))
     assert hatalar == [], hatalar
+    hata_icerir(bozuk(lambda v: v.update(kanca_yok="yayınlandı")), "kanca_yok")
+    hata_icerir(bozuk(lambda v: (v.pop("kanca"), v.update(kanca_yok="  "))), "kanca_yok")
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] Oylama bitti → yeni oturum "Bölüm N"
 - [ ] "X kazandı, durum.json'a işle ve Bölüm N'in senaryosunu yaz"
 - [ ] Önceki bölümün oy sonucunu (yüzde + oy sayısı) açılışa eklemek ister misin? Karar ver, istersen sayıları söyle
-- [ ] Senaryoda `kanca` yazısı var mı? (Bölüm 2+ zorunlu, en fazla 6 kelime, açılış sahnesi boyunca görünür)
+- [ ] Senaryoda `kanca` yazısı var mı? (her bölümde zorunlu, 1. bölüm dahil; en fazla 6 kelime, açılış sahnesi boyunca görünür)
 - [ ] Senaryoyu VS Code'da oku ve düzelt
 - [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`
 - [ ] `python kod/gorsel.py bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.

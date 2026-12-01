@@ -32,10 +32,11 @@ CUMLE_KELIME_SINIRI = 25
 SON_BOLUM = 8  # finalde seçenek yok, yalnızca soru
 
 KOK_ALANLAR = {"bolum", "baslik", "sahneler", "ikilem"}
-KOK_ISTEGE_BAGLI = {"kanca"}  # açılış sahnesi boyunca ekranın üstünde duran kısa yazı
+# kanca: açılış sahnesi boyunca ekranın üstünde duran kısa yazı.
+# kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (ör. Son Durak Bölüm 1).
+KOK_ISTEGE_BAGLI = {"kanca", "kanca_yok"}
 KANCA_KELIME_SINIRI = 6
-# Kanca kural olarak zorunlu (2026-11-28). Bölüm 1 yayınlandı ve değişmeyecek, kancası yok.
-KANCA_ZORUNLU_BOLUM = 2
+# Kanca 1. bölüm dahil her bölümde zorunlu (kural 2026-11-28, kapsam 2026-12-01).
 SAHNE_ALANLARI = {"no", "gorsel", "karakterler", "cumleler"}
 SAHNE_ISTEGE_BAGLI = {"mekan", "saat"}  # 'mekan' yoksa uyarı verilir; 'saat' isteğe bağlı
 SAAT_ALANLARI = {"bas", "bit", "yon", "cumle", "kelime"}  # sahnedeki saat animasyonu
@@ -125,9 +126,13 @@ def dogrula(veri, klasor_adi=None):
     bolum = _bolum_dogrula(d, veri.get("bolum"), klasor_adi) if "bolum" in veri else None
     if "baslik" in veri:
         d.metin(veri["baslik"], "baslik")
-    if "kanca" not in veri and isinstance(bolum, int) and bolum >= KANCA_ZORUNLU_BOLUM:
-        d.hata("kanca", "her bölümde zorunlu (kural 2026-11-28): açılış sahnesi boyunca üstte "
-                        f"duran en fazla {KANCA_KELIME_SINIRI} kelimelik yazı.")
+    if "kanca" in veri and "kanca_yok" in veri:
+        d.hata("kanca_yok", "'kanca' varken yazılmaz; yalnızca kancasız yayınlanmış bölüm içindir.")
+    if "kanca_yok" in veri:
+        d.metin(veri["kanca_yok"], "kanca_yok")
+    elif "kanca" not in veri:
+        d.hata("kanca", "her bölümde zorunlu, 1. bölüm dahil (kural 2026-11-28): açılış sahnesi "
+                        f"boyunca üstte duran en fazla {KANCA_KELIME_SINIRI} kelimelik yazı.")
     if "kanca" in veri and d.metin(veri["kanca"], "kanca"):
         n = _kelime_sayisi(veri["kanca"])
         if n > KANCA_KELIME_SINIRI:
