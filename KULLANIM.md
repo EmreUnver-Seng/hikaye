@@ -61,7 +61,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --sahne 3` → tek sahne önizlemesi (`onizleme.mp4`); beğenmediğin görsel için `--varyant 3=b`
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --varyant 3=b,5=c` → tam bölüm (`video.mp4`). Önce `--kuru` ile süreyi gör.
 - [ ] Yeni bir mekân ilk kez geçiyorsa (ör. `istasyon`): freesound'da CC0 kayıt bul → `python kod/ambiyans_hazirla.py kaynak.mp3 istasyon --bas <sn> --sure 100` → `varliklar/ambiyans/KAYNAKLAR.md`'ye ekle
-- [ ] `python kod/yeni_bolum.py N` → görsel seç, sesleri dinle
+- [ ] `python kod/kapak.py bolumler/bolum_NN/senaryo.json` → `kapak.png` (arka plan için `--gorsel 4=b`)
 - [ ] Videoyu telefonda izle
 - [ ] Yükle: **AI etiketi** + anket
 - [ ] `bolumler/` klasörünü yedekle (iCloud / harici disk)

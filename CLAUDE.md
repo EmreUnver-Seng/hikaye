@@ -27,7 +27,7 @@ Platform: **macOS (Apple Silicon)** ana cihaz + **Windows** ikinci cihaz. Proje 
 
 ## Bir bölümün akışı (kullanıcının gözünden)
 1. Kullanıcı Claude Code'a "Bölüm N'in senaryosunu yaz" der. Claude `hikaye.md` ve `durum.json` dosyalarını okuyup `bolumler/bolum_NN/senaryo.json` dosyasını yazar. (İleride `senaryo.py` bunu `claude -p` ile otomatik yapabilir.) **Kontrol noktası:** Kullanıcı senaryoyu okuyup düzenler. **Kalıcı kural:** Bölüm 2'den itibaren her senaryo, önceki bölümde seçilmeyen yolu hatırlatan kısa bir sekansla **açılır** (1. sahne) (ayrıntı: `hikaye.md` → "Seçilmeyen yol sekansı"). **Hatırlatma (kural değil, 2026-11-28):** Senaryoya başlamadan önce kullanıcıya önceki bölümün oy sonucunu açılışa eklemek isteyip istemediğini sor. Sayılar seslendirilmez (karar 2026-11-29); anlatıcı yalnız sonucu söyler: "B'yi seçtiniz. Bunun sonuçları olacak."
-2. `python kod/yeni_bolum.py` komutu çalıştırılır; mevcut `senaryo.json` dosyasını girdi olarak alır.
+2. Üretim adımları **sohbetten** yürütülür (terminal orkestrasyonu yok, kaldırıldı 2026-12-01): kullanıcı "görselleri hazırla", "sesleri üret", "3. sahneyi b ile önizle" gibi söyler, Claude ilgili modülün komutunu (`gorsel.py`, `ses.py`, `montaj.py`, `kapak.py`) çalıştırır ve kontrol noktalarında kullanıcıyı bekler.
 3. `gorsel.py` her sahne için istek (referans görseller + prompt) hazırlar. Kullanıcı Gemini uygulamasında sahne başına bir görsel üretir ve `--yerlestir` ile 1080×1920 boyutunda `sahneN_a.png` olarak yerleştirir. Kullanıcı gerektiğinde alternatif üretip `b` ve `c` varyantları olarak ekleyebilir.
 4. ElevenLabs anlatımı cümle cümle seslendirir (her cümle önceki/sonraki cümleyi bağlam olarak görür, varsa `ton` etiketiyle, hız `sesler.json` → `hiz`: 1.2) ve kelime zamanlamalarını kaydeder; seçim kartını (soru + seçenekler) da anlatıcıya okutur. **Kontrol noktası:** Kullanıcı dinler, gerekirse tek bir cümleyi yeniden ürettirir.
 5. ffmpeg videoyu birleştirir: görseller, ses, altyazı, ambiyans ve sonda anlatıcının okuduğu seçenek kartı; ses -14 LUFS'a normalleştirilir.
@@ -73,8 +73,7 @@ hikaye-projesi/
     ├── gorsel.py         # görsel istekleri + yerleştirme (Gemini uygulaması, elle)
     ├── ses.py            # ElevenLabs (cümle sesleri + kelime zamanlamaları)
     ├── montaj.py         # ffmpeg (zoom, altyazı, seçenek kartı)
-    ├── kapak.py          # Reels kapağı (seri, bölüm no, başlık, seçilen yol)
-    └── yeni_bolum.py     # hepsini sırayla çalıştırır, kontrol noktalarında bekler
+    └── kapak.py          # Reels kapağı (seri, bölüm no, başlık, seçilen yol)
 ```
 
 ## Yol haritası
@@ -84,7 +83,7 @@ hikaye-projesi/
 - [x] **2.** `gorsel.py`: sahne başına bir ana görsel ve isteğe bağlı varyantlar, karakter referanslarıyla + stil örneği `karakterler/stil.png` (elle üretim, API yok). Tasarım: `docs/superpowers/specs/2026-11-26-gorsel-design.md`. Kontrol: `python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum`, testler: `python kod/test_gorsel.py`.
 - [x] **3.** `ses.py`: cümle bazlı TTS (ElevenLabs `eleven_v4`) + kelime zamanlamaları (`sesler/zamanlama.json`). Tam bölümde seçim kartı okuması da üretilir (`sesler/kart.mp3`, anlatıcı sesi; yeniden üretmek için `--kart`). Cümle başına isteğe bağlı `ton` → `[ton]` etiketi (hizalamadan ayıklanır), `previous_text`/`next_text` ile komşu cümleler, `hiz` ile `voice_settings.speed`; `hiz` alanı olmayan eski kayıtlar (Bölüm 1–2) hazır sayılır. Konuşan → ses eşlemesi `karakterler/sesler.json` (ücretsiz planda yalnızca hazır sesler; dinlenerek seçildi). Tasarım: `docs/superpowers/specs/2026-11-26-ses-design.md`. Kontrol: `python kod/ses.py bolumler/bolum_01/senaryo.json --kuru`, testler: `python kod/test_ses.py`.
 - [x] **4.** `montaj.py`: 1080×1920, sahne başına yavaş zoom, kelime vurgulu altyazı (font `varliklar/fontlar/`), sonda seçenek kartı (anlatıcı okur, kart okuma bitene kadar uzar; okuma yoksa sessiz kalır ve uyarı verilir); müzik yok. `kanca` ilk kareden 1. sahnenin sonuna kadar üstte küçük yazı. Ses sonda iki geçişli loudnorm ile -14 LUFS'a getirilir (video yeniden kodlanmaz). Ambiyans: sahnenin `mekan`ına göre `varliklar/ambiyans/<mekan>.mp3` döngüsü (freesound CC0, kaynaklar `KAYNAKLAR.md`; yeni kayıt `kod/ambiyans_hazirla.py` ile hazırlanır), konuşurken kısılır. Görsel varyantı varsayılan `a`, `--varyant 3=b`. Tasarım: `docs/superpowers/specs/2026-11-26-montaj-design.md`. Kontrol: `python kod/montaj.py bolumler/bolum_01/senaryo.json --sahne 3` (→ `onizleme.mp4`; tam bölüm → `video.mp4`), testler: `python kod/test_montaj.py`.
-- [x] **5.** `yeni_bolum.py`: orkestrasyon ve kontrol noktaları (varyant seçimi dahil). Başta her adım (görsel, ses, montaj, kapak) için sorar: `s` sistem yapar (Enter), `k` kendim (komutu gösterir, Enter bekler), `a` atla; yanında adımın mevcut durumu yazar. Her girdide `dur` ile çıkılır. Modüller ayrı süreç olarak çalışır. Kontrol: `python kod/yeni_bolum.py bolumler/bolum_02/senaryo.json`, testler: `python kod/test_yeni_bolum.py`. Henüz yok: kazanan seçimin `durum.json`'a girilmesi (elle).
+- [x] **5.** ~~`yeni_bolum.py`~~ (terminalde harfle ilerleyen orkestrasyon) **kaldırıldı 2026-12-01**; adımlar sohbetten, modül komutlarıyla yürütülür. Kazanan seçimin `durum.json`'a girilmesi de sohbette yapılır.
 
 Oturum düzeni (ayrıntı: `KULLANIM.md`): **Planlama** = hikâye kararları, **Kod** = pipeline modülleri, **Bölümler** = bölüm başına üretim.
 Kullanıcı yeni bir cihazda **"oturum düzenini kur"** derse: `KULLANIM.md` → "Oturum düzeni" bölümündeki adımları uygula.
