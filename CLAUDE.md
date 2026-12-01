@@ -29,15 +29,13 @@ Her kural tek yerde yazılır, diğer dosyalar yalnız oraya işaret eder: **gen
 - **Tür:** Gerilim/gizem. Hikâye: "Son Durak" (8 bölüm, gece otobüsü, "sen" diye hitap eden anlatıcı). Ayrıntı: `hikaye.md`.
 
 ## Bir bölümün akışı (kullanıcının gözünden)
-1. Kullanıcı Claude Code'a "Bölüm N'in senaryosunu yaz" der. Claude `hikaye.md` ve `durum.json` dosyalarını okuyup `bolumler/bolum_NN/senaryo.json` dosyasını yazar. (İleride `senaryo.py` bunu `claude -p` ile otomatik yapabilir.) **Kontrol noktası:** Kullanıcı senaryoyu okuyup düzenler. **Kalıcı kural:** Bölüm 2'den itibaren her senaryo, önceki bölümde seçilmeyen yolu hatırlatan kısa bir sekansla **açılır** (1. sahne) (ayrıntı: `hikaye.md` → "Seçilmeyen yol sekansı"). **Hatırlatma (kural değil, 2026-11-28):** Senaryoya başlamadan önce kullanıcıya önceki bölümün oy sonucunu açılışa eklemek isteyip istemediğini sor. Sayılar seslendirilmez (karar 2026-11-29); anlatıcı yalnız sonucu söyler: "B'yi seçtiniz. Bunun sonuçları olacak."
-2. Üretim adımları **sohbetten** yürütülür (terminal orkestrasyonu yok, kaldırıldı 2026-12-01): kullanıcı "görselleri hazırla", "sesleri üret", "3. sahneyi b ile önizle" gibi söyler, Claude ilgili modülün komutunu (`gorsel.py`, `ses.py`, `montaj.py`, `kapak.py`) çalıştırır ve kontrol noktalarında kullanıcıyı bekler.
-3. `gorsel.py` her sahne için istek (referans görseller + prompt) hazırlar. Kullanıcı Gemini uygulamasında sahne başına bir görsel üretir ve `--yerlestir` ile 1080×1920 boyutunda `sahneN_a.png` olarak yerleştirir. Kullanıcı gerektiğinde alternatif üretip `b` ve `c` varyantları olarak ekleyebilir.
-4. ElevenLabs anlatımı cümle cümle seslendirir (her cümle önceki/sonraki cümleyi bağlam olarak görür, varsa `ton` etiketiyle, hız `sesler.json` → `hiz`: 1.2) ve kelime zamanlamalarını kaydeder; seçim kartını (soru + seçenekler) da anlatıcıya okutur. **Kontrol noktası:** Kullanıcı dinler, gerekirse tek bir cümleyi yeniden ürettirir.
-5. ffmpeg videoyu birleştirir: görseller, ses, altyazı, ambiyans ve sonda anlatıcının okuduğu seçenek kartı; ses -14 LUFS'a normalleştirilir.
-6. **Kapak (her bölümde, kalıcı kural):** `python kod/kapak.py bolumler/bolum_NN/senaryo.json` → `kapak.png` (Reels kapağı). Kapakta seri adı, "BÖLÜM N" (toplam bölüm sayısı yazılmaz, sürpriz kaçmasın), bölüm başlığı ve Bölüm 2'den itibaren önceki bölümde kazanan seçim ("Seçilen yol: A · …", `durum.json`'dan) yazar; yazılar profil ızgarasının orta 3:4 alanında kalır. Arka plan varsayılan sahne 1/a, `--gorsel 4=b` ile değişir. Testler: `python kod/test_kapak.py`.
-7. Video kapakla birlikte yüklenir. Sonra kazanan seçim girilir ("B kazandı") ve `durum.json` güncellenir.
-
-Hedef süre: kullanıcı başına bölüm başına 20–40 dk.
+Adımlar sohbetten yürütülür: kullanıcı "görselleri hazırla", "sesleri üret", "3. sahneyi b ile önizle" der, Claude ilgili modülü çalıştırır (komutlar: `KULLANIM.md`). Hedef: bölüm başına 20–40 dk.
+1. **Senaryo:** "Bölüm N'in senaryosunu yaz" → Claude `hikaye.md` ve `durum.json`'dan `bolumler/bolum_NN/senaryo.json` yazar. Başlamadan önce önceki bölümün oy sonucunun açılışa eklenip eklenmeyeceğini sorar. **Kontrol noktası:** kullanıcı okur, düzenler.
+2. **Görsel:** `gorsel.py` istekleri hazırlar; kullanıcı Gemini uygulamasında üretir, Claude `--yerlestir` ile yerleştirir (varyant `b`/`c` isteğe bağlı).
+3. **Ses:** `ses.py`. **Kontrol noktası:** kullanıcı dinler, gerekirse tek cümleyi yeniden ürettirir.
+4. **Montaj:** `montaj.py` → `video.mp4`.
+5. **Kapak (her bölümde):** `kapak.py` → `kapak.png`; toplam bölüm sayısı yazılmaz (sürpriz kaçmasın).
+6. **Yayın:** video kapakla yüklenir; kazanan seçim ("B kazandı") sohbette `durum.json`'a işlenir.
 
 ## Senaryo yazım kuralları (her bölüm, kalıcı)
 Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyeye özel kurallar `hikaye.md`'de (ör. Son Durak'ta kanca sahnesi farklı kontrast tonunda görünür ve anlatıcı fısıldar: `hikaye.md` → "Kanca sahnesi").
