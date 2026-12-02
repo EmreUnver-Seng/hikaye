@@ -1,0 +1,1371 @@
+{
+  "bolum": 5,
+  "cumleler": {
+    "s01_c1": {
+      "sahne": 1,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Ya o sesin peşine düşseydin? O kapak... bir daha açılmayacak.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "whispering, ominous",
+      "hiz": 1.2,
+      "dosya": "s01_c1.mp3",
+      "sure": 4.72,
+      "kelimeler": [
+        {
+          "kelime": "Ya",
+          "baslangic": 0.16,
+          "bitis": 0.24
+        },
+        {
+          "kelime": "o",
+          "baslangic": 0.32,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "sesin",
+          "baslangic": 0.52,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "peşine",
+          "baslangic": 0.8,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "düşseydin?",
+          "baslangic": 1.16,
+          "bitis": 2.04
+        },
+        {
+          "kelime": "O",
+          "baslangic": 2.32,
+          "bitis": 2.36
+        },
+        {
+          "kelime": "kapak...",
+          "baslangic": 2.4,
+          "bitis": 3.12
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 3.36,
+          "bitis": 3.44
+        },
+        {
+          "kelime": "daha",
+          "baslangic": 3.48,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "açılmayacak.",
+          "baslangic": 3.76,
+          "bitis": 4.72
+        }
+      ]
+    },
+    "s02_c1": {
+      "sahne": 2,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Tableti alıyorsun. Arkadaki tıkırtı kesiliyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "tense, then sudden silence",
+      "hiz": 1.2,
+      "dosya": "s02_c1.mp3",
+      "sure": 3.28,
+      "kelimeler": [
+        {
+          "kelime": "Tableti",
+          "baslangic": 0.08,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "alıyorsun.",
+          "baslangic": 0.56,
+          "bitis": 1.4
+        },
+        {
+          "kelime": "Arkadaki",
+          "baslangic": 1.68,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "tıkırtı",
+          "baslangic": 2.24,
+          "bitis": 2.56
+        },
+        {
+          "kelime": "kesiliyor.",
+          "baslangic": 2.64,
+          "bitis": 3.28
+        }
+      ]
+    },
+    "s02_c2": {
+      "sahne": 2,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Çay hâlâ önünde. Soğuyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "hushed",
+      "hiz": 1.2,
+      "dosya": "s02_c2.mp3",
+      "sure": 2.32,
+      "kelimeler": [
+        {
+          "kelime": "Çay",
+          "baslangic": 0.08,
+          "bitis": 0.24
+        },
+        {
+          "kelime": "hâlâ",
+          "baslangic": 0.32,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "önünde.",
+          "baslangic": 0.72,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "Soğuyor.",
+          "baslangic": 1.68,
+          "bitis": 2.32
+        }
+      ]
+    },
+    "s03_c1": {
+      "sahne": 3,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "On üç numara. F. Yıldırım. Biniş onaylanmış. Ama kayıt, saat üç on ikide silinmiş.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "slow, reading, chilled",
+      "hiz": 1.2,
+      "dosya": "s03_c1.mp3",
+      "sure": 8.16,
+      "kelimeler": [
+        {
+          "kelime": "On",
+          "baslangic": 0.08,
+          "bitis": 0.24
+        },
+        {
+          "kelime": "üç",
+          "baslangic": 0.28,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "numara.",
+          "baslangic": 0.48,
+          "bitis": 1.16
+        },
+        {
+          "kelime": "F.",
+          "baslangic": 1.44,
+          "bitis": 2.08
+        },
+        {
+          "kelime": "Yıldırım.",
+          "baslangic": 2.16,
+          "bitis": 3.12
+        },
+        {
+          "kelime": "Biniş",
+          "baslangic": 3.2,
+          "bitis": 3.52
+        },
+        {
+          "kelime": "onaylanmış.",
+          "baslangic": 3.6,
+          "bitis": 4.8
+        },
+        {
+          "kelime": "Ama",
+          "baslangic": 4.84,
+          "bitis": 5.04
+        },
+        {
+          "kelime": "kayıt,",
+          "baslangic": 5.2,
+          "bitis": 5.76
+        },
+        {
+          "kelime": "saat",
+          "baslangic": 5.92,
+          "bitis": 6.32
+        },
+        {
+          "kelime": "üç",
+          "baslangic": 6.4,
+          "bitis": 6.52
+        },
+        {
+          "kelime": "on",
+          "baslangic": 6.56,
+          "bitis": 6.64
+        },
+        {
+          "kelime": "ikide",
+          "baslangic": 6.68,
+          "bitis": 6.96
+        },
+        {
+          "kelime": "silinmiş.",
+          "baslangic": 7.04,
+          "bitis": 8.16
+        }
+      ]
+    },
+    "s03_c2": {
+      "sahne": 3,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Kerem bu koltuğa kimsenin binmediğini söylemişti.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "cold, quiet",
+      "hiz": 1.2,
+      "dosya": "s03_c2.mp3",
+      "sure": 3.36,
+      "kelimeler": [
+        {
+          "kelime": "Kerem",
+          "baslangic": 0.08,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "bu",
+          "baslangic": 0.48,
+          "bitis": 0.56
+        },
+        {
+          "kelime": "koltuğa",
+          "baslangic": 0.64,
+          "bitis": 1.04
+        },
+        {
+          "kelime": "kimsenin",
+          "baslangic": 1.12,
+          "bitis": 1.6
+        },
+        {
+          "kelime": "binmediğini",
+          "baslangic": 1.68,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "söylemişti.",
+          "baslangic": 2.2,
+          "bitis": 3.36
+        }
+      ]
+    },
+    "s04_c1": {
+      "sahne": 4,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Zarfın ilk sayfasını yeniden açıyorsun. Eski yolcu listesi. İşte orada... Bir Yıldırım daha.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "realization, quiet",
+      "hiz": 1.2,
+      "dosya": "s04_c1.mp3",
+      "sure": 7.6,
+      "kelimeler": [
+        {
+          "kelime": "Zarfın",
+          "baslangic": 0.16,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "ilk",
+          "baslangic": 0.72,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "sayfasını",
+          "baslangic": 0.96,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "yeniden",
+          "baslangic": 1.52,
+          "bitis": 1.84
+        },
+        {
+          "kelime": "açıyorsun.",
+          "baslangic": 1.92,
+          "bitis": 3.04
+        },
+        {
+          "kelime": "Eski",
+          "baslangic": 3.12,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "yolcu",
+          "baslangic": 3.44,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "listesi.",
+          "baslangic": 3.76,
+          "bitis": 4.72
+        },
+        {
+          "kelime": "İşte",
+          "baslangic": 4.76,
+          "bitis": 4.96
+        },
+        {
+          "kelime": "orada...",
+          "baslangic": 5.04,
+          "bitis": 5.92
+        },
+        {
+          "kelime": "Bir",
+          "baslangic": 6.0,
+          "bitis": 6.08
+        },
+        {
+          "kelime": "Yıldırım",
+          "baslangic": 6.16,
+          "bitis": 6.56
+        },
+        {
+          "kelime": "daha.",
+          "baslangic": 6.64,
+          "bitis": 7.6
+        }
+      ]
+    },
+    "s04_c2": {
+      "sahne": 4,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Zarfı ters çeviriyorsun. İçinde ne varsa dizlerine dökülüyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "determined",
+      "hiz": 1.2,
+      "dosya": "s04_c2.mp3",
+      "sure": 4.56,
+      "kelimeler": [
+        {
+          "kelime": "Zarfı",
+          "baslangic": 0.08,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "ters",
+          "baslangic": 0.6,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "çeviriyorsun.",
+          "baslangic": 0.8,
+          "bitis": 1.92
+        },
+        {
+          "kelime": "İçinde",
+          "baslangic": 2.0,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "ne",
+          "baslangic": 2.48,
+          "bitis": 2.56
+        },
+        {
+          "kelime": "varsa",
+          "baslangic": 2.64,
+          "bitis": 2.96
+        },
+        {
+          "kelime": "dizlerine",
+          "baslangic": 3.0,
+          "bitis": 3.44
+        },
+        {
+          "kelime": "dökülüyor.",
+          "baslangic": 3.52,
+          "bitis": 4.56
+        }
+      ]
+    },
+    "s05_c1": {
+      "sahne": 5,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Yirmi yıl önceki bir sefer. Aynı firma, aynı yol.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "low, grave",
+      "hiz": 1.2,
+      "dosya": "s05_c1.mp3",
+      "sure": 4.56,
+      "kelimeler": [
+        {
+          "kelime": "Yirmi",
+          "baslangic": 0.24,
+          "bitis": 0.52
+        },
+        {
+          "kelime": "yıl",
+          "baslangic": 0.56,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "önceki",
+          "baslangic": 0.8,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 1.2,
+          "bitis": 1.36
+        },
+        {
+          "kelime": "sefer.",
+          "baslangic": 1.44,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "Aynı",
+          "baslangic": 2.56,
+          "bitis": 2.8
+        },
+        {
+          "kelime": "firma,",
+          "baslangic": 2.88,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "aynı",
+          "baslangic": 3.76,
+          "bitis": 4.08
+        },
+        {
+          "kelime": "yol.",
+          "baslangic": 4.12,
+          "bitis": 4.56
+        }
+      ]
+    },
+    "s05_c2": {
+      "sahne": 5,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Cem Yıldırım. İsmin etrafı kalemle birkaç kez çizilmiş. Yanında tek bir kelime: \"Oğlum.\"",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "soft, heartbreaking",
+      "hiz": 1.2,
+      "dosya": "s05_c2.mp3",
+      "sure": 7.36,
+      "kelimeler": [
+        {
+          "kelime": "Cem",
+          "baslangic": 0.08,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "Yıldırım.",
+          "baslangic": 0.36,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "İsmin",
+          "baslangic": 1.44,
+          "bitis": 1.76
+        },
+        {
+          "kelime": "etrafı",
+          "baslangic": 1.84,
+          "bitis": 2.24
+        },
+        {
+          "kelime": "kalemle",
+          "baslangic": 2.32,
+          "bitis": 2.72
+        },
+        {
+          "kelime": "birkaç",
+          "baslangic": 2.84,
+          "bitis": 3.12
+        },
+        {
+          "kelime": "kez",
+          "baslangic": 3.2,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "çizilmiş.",
+          "baslangic": 3.44,
+          "bitis": 4.28
+        },
+        {
+          "kelime": "Yanında",
+          "baslangic": 4.56,
+          "bitis": 5.04
+        },
+        {
+          "kelime": "tek",
+          "baslangic": 5.28,
+          "bitis": 5.44
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 5.52,
+          "bitis": 5.6
+        },
+        {
+          "kelime": "kelime:",
+          "baslangic": 5.68,
+          "bitis": 6.4
+        },
+        {
+          "kelime": "\"Oğlum.\"",
+          "baslangic": 6.72,
+          "bitis": 7.36
+        }
+      ]
+    },
+    "s06_c1": {
+      "sahne": 6,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Altından bir bakım raporu çıkıyor. Kazadan iki gün önce yazılmış. Plaka, listedekiyle aynı.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "tense",
+      "hiz": 1.2,
+      "dosya": "s06_c1.mp3",
+      "sure": 6.8,
+      "kelimeler": [
+        {
+          "kelime": "Altından",
+          "baslangic": 0.192,
+          "bitis": 0.56
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 0.64,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "bakım",
+          "baslangic": 0.8,
+          "bitis": 1.04
+        },
+        {
+          "kelime": "raporu",
+          "baslangic": 1.12,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "çıkıyor.",
+          "baslangic": 1.52,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "Kazadan",
+          "baslangic": 2.4,
+          "bitis": 2.96
+        },
+        {
+          "kelime": "iki",
+          "baslangic": 3.04,
+          "bitis": 3.2
+        },
+        {
+          "kelime": "gün",
+          "baslangic": 3.28,
+          "bitis": 3.44
+        },
+        {
+          "kelime": "önce",
+          "baslangic": 3.48,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "yazılmış.",
+          "baslangic": 3.76,
+          "bitis": 4.52
+        },
+        {
+          "kelime": "Plaka,",
+          "baslangic": 4.8,
+          "bitis": 5.4
+        },
+        {
+          "kelime": "listedekiyle",
+          "baslangic": 5.52,
+          "bitis": 6.24
+        },
+        {
+          "kelime": "aynı.",
+          "baslangic": 6.32,
+          "bitis": 6.8
+        }
+      ]
+    },
+    "s06_c2": {
+      "sahne": 6,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "\"Fren arızası. Sefere çıkamaz.\" Altına başka bir kalemle not düşülmüş: \"Seferden sonra yapılacak.\"",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "slow, cold",
+      "hiz": 1.2,
+      "dosya": "s06_c2.mp3",
+      "sure": 8.0,
+      "kelimeler": [
+        {
+          "kelime": "\"Fren",
+          "baslangic": 0.08,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "arızası.",
+          "baslangic": 0.48,
+          "bitis": 1.36
+        },
+        {
+          "kelime": "Sefere",
+          "baslangic": 1.6,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "çıkamaz.\"",
+          "baslangic": 2.08,
+          "bitis": 3.2
+        },
+        {
+          "kelime": "Altına",
+          "baslangic": 3.32,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "başka",
+          "baslangic": 3.84,
+          "bitis": 4.08
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 4.16,
+          "bitis": 4.24
+        },
+        {
+          "kelime": "kalemle",
+          "baslangic": 4.32,
+          "bitis": 4.8
+        },
+        {
+          "kelime": "not",
+          "baslangic": 4.88,
+          "bitis": 5.04
+        },
+        {
+          "kelime": "düşülmüş:",
+          "baslangic": 5.12,
+          "bitis": 5.96
+        },
+        {
+          "kelime": "\"Seferden",
+          "baslangic": 6.24,
+          "bitis": 6.8
+        },
+        {
+          "kelime": "sonra",
+          "baslangic": 6.88,
+          "bitis": 7.12
+        },
+        {
+          "kelime": "yapılacak.\"",
+          "baslangic": 7.2,
+          "bitis": 8.0
+        }
+      ]
+    },
+    "s07_c1": {
+      "sahne": 7,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Son olarak bir fotoğraf. Eski bir otobüs. Herkes gülümsüyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "quiet, uneasy",
+      "hiz": 1.2,
+      "dosya": "s07_c1.mp3",
+      "sure": 4.72,
+      "kelimeler": [
+        {
+          "kelime": "Son",
+          "baslangic": 0.16,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "olarak",
+          "baslangic": 0.4,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 0.8,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "fotoğraf.",
+          "baslangic": 0.96,
+          "bitis": 1.84
+        },
+        {
+          "kelime": "Eski",
+          "baslangic": 2.16,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 2.48,
+          "bitis": 2.56
+        },
+        {
+          "kelime": "otobüs.",
+          "baslangic": 2.64,
+          "bitis": 3.4
+        },
+        {
+          "kelime": "Herkes",
+          "baslangic": 3.68,
+          "bitis": 4.0
+        },
+        {
+          "kelime": "gülümsüyor.",
+          "baslangic": 4.08,
+          "bitis": 4.72
+        }
+      ]
+    },
+    "s07_c2": {
+      "sahne": 7,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Kâğıtların üstüne bir gölge düşüyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "sudden, sharp",
+      "hiz": 1.2,
+      "dosya": "s07_c2.mp3",
+      "sure": 2.16,
+      "kelimeler": [
+        {
+          "kelime": "Kâğıtların",
+          "baslangic": 0.08,
+          "bitis": 0.56
+        },
+        {
+          "kelime": "üstüne",
+          "baslangic": 0.64,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 0.96,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "gölge",
+          "baslangic": 1.173,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "düşüyor.",
+          "baslangic": 1.493,
+          "bitis": 2.16
+        }
+      ]
+    },
+    "s08_c1": {
+      "sahne": 8,
+      "cumle": 1,
+      "konusan": "murat",
+      "metin": "Onlar sana ait değil.",
+      "ses_id": "5HEFEBb9WCCpCdgZE77B",
+      "model": "eleven_v4",
+      "ton": "low, controlled, menacing",
+      "hiz": 1.2,
+      "dosya": "s08_c1.mp3",
+      "sure": 1.76,
+      "kelimeler": [
+        {
+          "kelime": "Onlar",
+          "baslangic": 0.16,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "sana",
+          "baslangic": 0.56,
+          "bitis": 0.8
+        },
+        {
+          "kelime": "ait",
+          "baslangic": 0.96,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "değil.",
+          "baslangic": 1.2,
+          "bitis": 1.76
+        }
+      ]
+    },
+    "s08_c2": {
+      "sahne": 8,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Kerem tableti çekip alıyor. Gözünü kaçırıyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s08_c2.mp3",
+      "sure": 3.52,
+      "kelimeler": [
+        {
+          "kelime": "Kerem",
+          "baslangic": 0.0,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "tableti",
+          "baslangic": 0.48,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "çekip",
+          "baslangic": 0.96,
+          "bitis": 1.2
+        },
+        {
+          "kelime": "alıyor.",
+          "baslangic": 1.28,
+          "bitis": 2.08
+        },
+        {
+          "kelime": "Gözünü",
+          "baslangic": 2.16,
+          "bitis": 2.56
+        },
+        {
+          "kelime": "kaçırıyor.",
+          "baslangic": 2.64,
+          "bitis": 3.52
+        }
+      ]
+    },
+    "s09_c1": {
+      "sahne": 9,
+      "cumle": 1,
+      "konusan": "murat",
+      "metin": "Bak... Zarfı ver, ben de seni hiç görmemiş olayım.",
+      "ses_id": "5HEFEBb9WCCpCdgZE77B",
+      "model": "eleven_v4",
+      "ton": "calm, persuasive, cold",
+      "hiz": 1.2,
+      "dosya": "s09_c1.mp3",
+      "sure": 3.6,
+      "kelimeler": [
+        {
+          "kelime": "Bak...",
+          "baslangic": 0.08,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "Zarfı",
+          "baslangic": 1.0,
+          "bitis": 1.32
+        },
+        {
+          "kelime": "ver,",
+          "baslangic": 1.36,
+          "bitis": 1.84
+        },
+        {
+          "kelime": "ben",
+          "baslangic": 1.92,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "de",
+          "baslangic": 2.08,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "seni",
+          "baslangic": 2.24,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "hiç",
+          "baslangic": 2.48,
+          "bitis": 2.64
+        },
+        {
+          "kelime": "görmemiş",
+          "baslangic": 2.68,
+          "bitis": 3.12
+        },
+        {
+          "kelime": "olayım.",
+          "baslangic": 3.16,
+          "bitis": 3.6
+        }
+      ]
+    },
+    "s09_c2": {
+      "sahne": 9,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Fotoğrafı iki parmağıyla kenara itiyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "quiet",
+      "hiz": 1.2,
+      "dosya": "s09_c2.mp3",
+      "sure": 2.96,
+      "kelimeler": [
+        {
+          "kelime": "Fotoğrafı",
+          "baslangic": 0.08,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "iki",
+          "baslangic": 0.84,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "parmağıyla",
+          "baslangic": 1.04,
+          "bitis": 1.6
+        },
+        {
+          "kelime": "kenara",
+          "baslangic": 1.68,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "itiyor.",
+          "baslangic": 2.12,
+          "bitis": 2.96
+        }
+      ]
+    },
+    "s09_c3": {
+      "sahne": 9,
+      "cumle": 3,
+      "konusan": "murat",
+      "metin": "Bu sende kalsın. Hatıra olsun.",
+      "ses_id": "5HEFEBb9WCCpCdgZE77B",
+      "model": "eleven_v4",
+      "ton": "mocking, quiet",
+      "hiz": 1.2,
+      "dosya": "s09_c3.mp3",
+      "sure": 2.56,
+      "kelimeler": [
+        {
+          "kelime": "Bu",
+          "baslangic": 0.08,
+          "bitis": 0.16
+        },
+        {
+          "kelime": "sende",
+          "baslangic": 0.28,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "kalsın.",
+          "baslangic": 0.56,
+          "bitis": 1.36
+        },
+        {
+          "kelime": "Hatıra",
+          "baslangic": 1.48,
+          "bitis": 1.76
+        },
+        {
+          "kelime": "olsun.",
+          "baslangic": 1.84,
+          "bitis": 2.56
+        }
+      ]
+    },
+    "s10_c1": {
+      "sahne": 10,
+      "cumle": 1,
+      "konusan": "murat",
+      "metin": "Vermezsen... çantan, telefonun, hepsi bende. Bu yolda yolcular kaybolur, duydun ya.",
+      "ses_id": "5HEFEBb9WCCpCdgZE77B",
+      "model": "eleven_v4",
+      "ton": "slow, threatening, almost amused",
+      "hiz": 1.2,
+      "dosya": "s10_c1.mp3",
+      "sure": 7.44,
+      "kelimeler": [
+        {
+          "kelime": "Vermezsen...",
+          "baslangic": 0.16,
+          "bitis": 1.4
+        },
+        {
+          "kelime": "çantan,",
+          "baslangic": 1.68,
+          "bitis": 2.44
+        },
+        {
+          "kelime": "telefonun,",
+          "baslangic": 2.56,
+          "bitis": 3.4
+        },
+        {
+          "kelime": "hepsi",
+          "baslangic": 3.6,
+          "bitis": 4.0
+        },
+        {
+          "kelime": "bende.",
+          "baslangic": 4.08,
+          "bitis": 4.8
+        },
+        {
+          "kelime": "Bu",
+          "baslangic": 5.12,
+          "bitis": 5.2
+        },
+        {
+          "kelime": "yolda",
+          "baslangic": 5.24,
+          "bitis": 5.52
+        },
+        {
+          "kelime": "yolcular",
+          "baslangic": 5.56,
+          "bitis": 5.92
+        },
+        {
+          "kelime": "kaybolur,",
+          "baslangic": 6.0,
+          "bitis": 6.68
+        },
+        {
+          "kelime": "duydun",
+          "baslangic": 6.8,
+          "bitis": 7.04
+        },
+        {
+          "kelime": "ya.",
+          "baslangic": 7.12,
+          "bitis": 7.44
+        }
+      ]
+    },
+    "s11_c1": {
+      "sahne": 11,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Ayla görüyor. Ama başını çeviriyor. Bu gece kimse seni korumayacak.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "bitter, tense",
+      "hiz": 1.2,
+      "dosya": "s11_c1.mp3",
+      "sure": 5.68,
+      "kelimeler": [
+        {
+          "kelime": "Ayla",
+          "baslangic": 0.16,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "görüyor.",
+          "baslangic": 0.48,
+          "bitis": 1.52
+        },
+        {
+          "kelime": "Ama",
+          "baslangic": 1.6,
+          "bitis": 1.76
+        },
+        {
+          "kelime": "başını",
+          "baslangic": 1.84,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "çeviriyor.",
+          "baslangic": 2.24,
+          "bitis": 3.2
+        },
+        {
+          "kelime": "Bu",
+          "baslangic": 3.28,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "gece",
+          "baslangic": 3.44,
+          "bitis": 3.76
+        },
+        {
+          "kelime": "kimse",
+          "baslangic": 3.88,
+          "bitis": 4.08
+        },
+        {
+          "kelime": "seni",
+          "baslangic": 4.16,
+          "bitis": 4.32
+        },
+        {
+          "kelime": "korumayacak.",
+          "baslangic": 4.4,
+          "bitis": 5.68
+        }
+      ]
+    },
+    "s12_c1": {
+      "sahne": 12,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Arkadan tek bir tık geliyor. Murat'ın eli bir an duruyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "hushed, eerie",
+      "hiz": 1.2,
+      "dosya": "s12_c1.mp3",
+      "sure": 4.48,
+      "kelimeler": [
+        {
+          "kelime": "Arkadan",
+          "baslangic": 0.08,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "tek",
+          "baslangic": 0.72,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 0.96,
+          "bitis": 1.04
+        },
+        {
+          "kelime": "tık",
+          "baslangic": 1.16,
+          "bitis": 1.28
+        },
+        {
+          "kelime": "geliyor.",
+          "baslangic": 1.32,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "Murat'ın",
+          "baslangic": 2.56,
+          "bitis": 2.96
+        },
+        {
+          "kelime": "eli",
+          "baslangic": 3.04,
+          "bitis": 3.28
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 3.52,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "an",
+          "baslangic": 3.76,
+          "bitis": 3.84
+        },
+        {
+          "kelime": "duruyor.",
+          "baslangic": 3.92,
+          "bitis": 4.48
+        }
+      ]
+    },
+    "s12_c2": {
+      "sahne": 12,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Raporu fotoğrafın altına kaydırıyorsun. Murat parmağını kâğıdın üstüne basıyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "tense, slow",
+      "hiz": 1.2,
+      "dosya": "s12_c2.mp3",
+      "sure": 6.88,
+      "kelimeler": [
+        {
+          "kelime": "Raporu",
+          "baslangic": 0.16,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "fotoğrafın",
+          "baslangic": 0.8,
+          "bitis": 1.52
+        },
+        {
+          "kelime": "altına",
+          "baslangic": 1.6,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "kaydırıyorsun.",
+          "baslangic": 2.04,
+          "bitis": 3.84
+        },
+        {
+          "kelime": "Murat",
+          "baslangic": 3.92,
+          "bitis": 4.16
+        },
+        {
+          "kelime": "parmağını",
+          "baslangic": 4.32,
+          "bitis": 4.88
+        },
+        {
+          "kelime": "kâğıdın",
+          "baslangic": 4.96,
+          "bitis": 5.36
+        },
+        {
+          "kelime": "üstüne",
+          "baslangic": 5.44,
+          "bitis": 5.76
+        },
+        {
+          "kelime": "basıyor.",
+          "baslangic": 5.84,
+          "bitis": 6.88
+        }
+      ]
+    },
+    "s12_c3": {
+      "sahne": 12,
+      "cumle": 3,
+      "konusan": "murat",
+      "metin": "Sadece fotoğraf.",
+      "ses_id": "5HEFEBb9WCCpCdgZE77B",
+      "model": "eleven_v4",
+      "ton": "cold, final",
+      "hiz": 1.2,
+      "dosya": "s12_c3.mp3",
+      "sure": 1.76,
+      "kelimeler": [
+        {
+          "kelime": "Sadece",
+          "baslangic": 0.22,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "fotoğraf.",
+          "baslangic": 0.72,
+          "bitis": 1.76
+        }
+      ]
+    },
+    "kart": {
+      "sahne": 0,
+      "cumle": 0,
+      "konusan": "anlatici",
+      "metin": "Zarfla ne yapacaksın? A: Zarfı ver, fotoğrafı sakla. B: Tehdide rağmen zarfı verme.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "kart.mp3",
+      "sure": 7.84,
+      "kelimeler": [
+        {
+          "kelime": "Zarfla",
+          "baslangic": 0.0,
+          "bitis": 0.44
+        },
+        {
+          "kelime": "ne",
+          "baslangic": 0.48,
+          "bitis": 0.56
+        },
+        {
+          "kelime": "yapacaksın?",
+          "baslangic": 0.613,
+          "bitis": 1.2
+        },
+        {
+          "kelime": "A:",
+          "baslangic": 1.84,
+          "bitis": 2.08
+        },
+        {
+          "kelime": "Zarfı",
+          "baslangic": 2.64,
+          "bitis": 2.96
+        },
+        {
+          "kelime": "ver,",
+          "baslangic": 3.04,
+          "bitis": 3.4
+        },
+        {
+          "kelime": "fotoğrafı",
+          "baslangic": 3.52,
+          "bitis": 3.96
+        },
+        {
+          "kelime": "sakla.",
+          "baslangic": 4.0,
+          "bitis": 4.48
+        },
+        {
+          "kelime": "B:",
+          "baslangic": 5.04,
+          "bitis": 5.76
+        },
+        {
+          "kelime": "Tehdide",
+          "baslangic": 5.8,
+          "bitis": 6.24
+        },
+        {
+          "kelime": "rağmen",
+          "baslangic": 6.32,
+          "bitis": 6.72
+        },
+        {
+          "kelime": "zarfı",
+          "baslangic": 6.8,
+          "bitis": 7.12
+        },
+        {
+          "kelime": "verme.",
+          "baslangic": 7.2,
+          "bitis": 7.84
+        }
+      ]
+    }
+  }
+}

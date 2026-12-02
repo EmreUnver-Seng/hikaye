@@ -42,17 +42,16 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] Yeni oturum: "Adım N'e başla"
 - [ ] Birlikte tasarla, kodu yaz
 - [ ] Gerçek veriyle tek başına test et
-- [ ] `CLAUDE.md`'de adımı işaretle
+- [ ] `CLAUDE.md` → "Modüller" satırını güncelle
 - [ ] Commit
 - [ ] Oturumu arşivle
 
 ## Bölüm üretimi (Faz B, ~20–40 dk)
 - [ ] Oylama bitti → yeni oturum "Bölüm N"
 - [ ] "X kazandı, durum.json'a işle ve Bölüm N'in senaryosunu yaz"
-- [ ] Önceki bölümün oy sonucunu (yüzde + oy sayısı) açılışa eklemek ister misin? Karar ver, istersen sayıları söyle
-- [ ] Senaryoda `kanca` yazısı var mı? (Bölüm 2+ zorunlu, en fazla 6 kelime, açılış sahnesi boyunca görünür)
-- [ ] Senaryoyu VS Code'da oku ve düzelt
-- [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`
+- [ ] Önceki bölümün oy sonucu açılışa eklensin mi? Karar ver
+- [ ] Senaryoyu VS Code'da oku ve düzelt (kurallar: `CLAUDE.md` → Senaryo yazım kuralları, `hikaye.md`)
+- [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`. Var olan sayfayı stile uydurmak için de aynı komut: eski çizim kimlik, `stil.png` tarz olarak eklenir, sonra `--yerlestir <kimlik> --yeniden`. Kişisiz sahne örneği: `--stil-sahne` → `--yerlestir stil-sahne --yeniden`
 - [ ] `python kod/gorsel.py bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.
 - [ ] `--durum` ile eksik sahne kalmadığını kontrol et
 - [ ] Yeni bir karakter ilk kez konuşacaksa: önce kısa bir dinleme denemesiyle ses seç, `karakterler/sesler.json`'a ekle
@@ -61,7 +60,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --sahne 3` → tek sahne önizlemesi (`onizleme.mp4`); beğenmediğin görsel için `--varyant 3=b`
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --varyant 3=b,5=c` → tam bölüm (`video.mp4`). Önce `--kuru` ile süreyi gör.
 - [ ] Yeni bir mekân ilk kez geçiyorsa (ör. `istasyon`): freesound'da CC0 kayıt bul → `python kod/ambiyans_hazirla.py kaynak.mp3 istasyon --bas <sn> --sure 100` → `varliklar/ambiyans/KAYNAKLAR.md`'ye ekle
-- [ ] `python kod/yeni_bolum.py N` → görsel seç, sesleri dinle
+- [ ] `python kod/kapak.py bolumler/bolum_NN/senaryo.json` → `kapak.png` (arka plan için `--gorsel 4=b`)
 - [ ] Videoyu telefonda izle
 - [ ] Yükle: **AI etiketi** + anket
 - [ ] `bolumler/` klasörünü yedekle (iCloud / harici disk)
@@ -69,7 +68,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 
 ## Sık kullanılan komutlar
 ```bash
-cd "/Users/emre/Desktop/hikaye is"
+cd ~/Desktop/hikaye                       # proje klasörü
 .venv/bin/python kod/kurulum_kontrol.py   # bu cihazın kurulumu eksiksiz mi?
 .venv/bin/python kod/test_anahtarlar.py   # anahtarlar + kalan ElevenLabs karakteri
 git status                                 # neler değişti?
@@ -80,8 +79,7 @@ git status                                 # neler değişti?
 - **Oturunca:** `git pull`.
 - İki cihazda aynı anda değişiklik yapma.
 - `.env` git'te yoktur: anahtarlar şifre yöneticisinde (Apple Şifreler) dursun.
-- Sahne stili örneği `karakterler/stil-sahne.png` sahne isteklerinde otomatik listelenir.
-- `karakterler/stil.png` (karakter ve seçim kartı stil örneği) git'te yoktur: `hikaye-medya` yedeğiyle birlikte diğer cihaza elle kopyala; yoksa `gorsel.py` istekleri stil örneği olmadan yazar.
+- Stil örnekleri git'tedir: `karakterler/stil.png` (karakter sayfası ve seçim kartı tarzı) ve `karakterler/stil-sahne.png` (kişisiz boş otobüs; sahne derinliği ve ışık). İsteklerde otomatik listelenir.
 - Bölüm sesleri (`bolumler/*/sesler/`, ~2 MB/bölüm) git'e girer: diğer cihazda `git pull` yeter, yeniden seslendirmek (kredi) gerekmez.
 - Diğer üretilen medya (görseller, video) git'te yoktur: iCloud Drive'daki `hikaye-medya` klasörüne yedekle. Proje klasörünün tamamını iCloud'a koyma.
 

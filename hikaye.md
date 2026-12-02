@@ -15,17 +15,23 @@
 - **Kurallar (gizemin çerçevesi):** Kaybolan yolcunun izi yalnızca küçük nesnelerde kalır (bir eşya, bir bilet koçanı, bir fotoğraf). Diğer yolcular onu hatırlamaz; muavinin listesinde de yoktur. Telefon çekmediği için dışarıdan doğrulama yapılamaz. Açıklama finale kadar verilmez.
 
 ### Mekânlar (az mekân = görsel tutarlılık)
-1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu.
+1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, bütün koltuklar yolculuk yönüne (öne) bakar, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu.
 2. **Gece tesisi (03:00 molası):** "Kuşkonmaz Tesisleri" (kurgusal). Floresan ışıklı, neredeyse boş lokanta; çay ocağı, büfe, otopark.
 3. **Benzin istasyonu (sefer sonuna doğru):** Dağ yolunda ıssız, tek pompalı istasyon; turuncu sodyum lamba, kapalı market.
 
 Koltuk numaraları ipucu olarak kullanılır ama görselde yalnızca sahne tarifi isterse çizilir (ör. "13 numaralı koltuk boş").
+
+**Otobüste yön yazımı (kalıcı kural, yalnız Son Durak, karar 2026-12-02):** Sahne tariflerinde (`gorsel`) "karşı tarafında", "karşısındaki" gibi ifadeler yazılmaz; Gemini bunları karşılıklı koltuk diye çiziyor. Yerine "koridorun öbür yanında", "ön sırada", "arka sırada" yazılır. Oturan biri başka yöne bakıyorsa koltuğun değil, başının döndüğü yazılır ("öne dönük oturuyor, başını çevirip … bakıyor"). Koltuk yönü kuralının prompt metni: `kod/gorsel.py` (`OTOBUS_KOLTUK`).
 
 ### Renk paleti (tüm görsellerde)
 - Dış mekân: gece laciverti, siyah dağ silüetleri, sodyum lamba turuncusu.
 - Otobüs içi: soğuk mavi-mor gece ışığı, lacivert koltuklar.
 - Tesis: soluk yeşilimsi floresan beyazı.
 
+
+### Altyazı ve kart renkleri (yalnız Son Durak, karar 2026-12-01)
+- Altyazı herkes için beyaz; o an okunan kelime hardal sarısı (#E8B82D) vurgulanır. Karaktere özel konuşma rengi yok.
+- Seçim kartında A ve B aynı görünür: koyu lacivert zemin, hardal sarısı kenar ve harf. Değerler `kod/montaj.py` başındaki sabitlerde.
 
 ## Karakterler
 Toplam 6 karakter. Çizim stili (2B karakter, 2.5D sahne) ve prompt metni tek yerde: `kod/gorsel.py` (bkz. `CLAUDE.md` → Görsel stil). Kıyafetler bütün sezon boyunca **değişmez** (tutarlılık için).
@@ -109,7 +115,7 @@ Zarftaki 20 yıllık fotoğrafta, kaza otobüsünün **12 numaralı koltuğunda*
 2. **Kimse hatırlamıyor.** Herkese sorarsın; Murat ve Ayla "görmedim" der, liste temiz. Yerde bordo bir düğme bulursun. Otobüs tesisten çıkar; telefon çekmiyor.
 3. **İlk çatlak.** Fatma'nın gözlüğünü bulursun (Murat'ın koltuğunun altında). Ayla'nın ellerinin titrediğini fark edersin. Kerem konuyu değiştirir.
 4. **Hayalet otobüs.** Kerem "eski kaza" söylentisini anlatır: bu yolda yolcular bazen olmayan biriyle yolculuk ettiğini söyler. Kerem ikram arabasıyla gelip sana bir bardak çay uzatır: "Sıcak, iç de kendine gel." Bardak yakın planda gösterilir, hiçbir şey açıklanmaz (A3 seçildiyse Ayla'nın "Çayı içme" uyarısı bu anı iki kat gerer; B3 seçildiyse uyarı hiç olmamıştır). Koltuk ekranları bir anlığına parazit yapar. Otobüsün altından ritmik tıkırtılar gelir. İzleyici doğaüstüne inanmaya en yakın an.
-5. **Zarf.** Zarfın tamamı açılır: 20 yıl önceki yolcu listesi, fren raporu, eski bir fotoğraf. Murat zarfın sende olduğunu bilir (A4 seçildiyse Kerem'den erken öğrenmiştir).
+5. **Zarf.** Zarfın tamamı açılır: 20 yıl önceki yolcu listesi, fren raporu, eski bir fotoğraf. Murat zarfın sende olduğunu bilir (A4 seçildiyse Kerem'den erken öğrenmiştir). **Süre istisnası (geçici, yalnız bu bölüm, karar 2026-12-02):** açıklama bölümü olduğu için 90 sn sınırı aşılır (~2 dk); `senaryo.py` ve `montaj.py` süre uyarısı yok sayılır.
 6. **Benzin istasyonu.** Kısa mola. Ayla itiraf eder: kazadan kurtulan çocuktu, Fatma'yı tanıdı, tehdit edildi. Çayı da kendi ağzından açıklar, anlatıcı açıklamaz: "Molada Murat teyzenin çayına bir şey kattı. On dakika sonra ayakta duramıyordu. Ben hemşireyim... o uyuşukluğu tanırım." Tıkırtının bagajdan geldiği anlaşılır. Murat herkesi otobüse geri bindirmeye çalışır.
 7. **Yüzleşme.** Bagaj açılır, Fatma baygın bulunur. Murat zarfla kaçmaya çalışır (B5-A seçildiyse zarf zaten ondadır, B5-B seçildiyse senden kapar). Rıza Usta her iki yolda da 20 yıllık susuşunu bu bölümde bozar: kaza otobüsünün muavini olduğunu, bu gece bagajı gördüğünü söyler.
 8. **Son durak.** Sabah, şehir terminali. Gazeteci bekliyordur; elde kalan delil teslim edilir. Kanıtın gücü, Murat'ın gözaltına alınıp alınmadığı ve Fatma'nın durumu B5, B6 ve B7'ye göre değişir (bkz. "Hatırlanan seçimlerin etkisi"). Fotoğraf her yolda sende kalır. Son kare: açıklanamayan ayrıntı. Final ikilemi olup olmayacağına finale gelince karar verilir.
@@ -137,15 +143,15 @@ Kazanan seçimler `durum.json`'a yazılır. İki seçim sonraki bölümlerde kü
 ### Seçilmeyen yol sekansı (kalıcı kural, Bölüm 2'den itibaren her bölümde)
 - Her bölümde, önceki bölümde **seçilmeyen** seçeneği hatırlatan kısa bir sekans bulunur (Bölüm 1'de yoktur; önceki seçim bilgisi `durum.json`'dan gelir).
 - Amaç: (1) önceki bölümü kısaca hatırlatmak, (2) yeni gelen izleyiciye önceki bölümü de merak ettirmek, (3) o seçim yapılsaydı ne olacağının **asla bilinmeyeceği** hissini vermek. Seçilmeyen yolun sonucu gösterilmez ve açıklanmaz, yalnızca ima edilir.
-- **Yeri sabit: bölümün açılışı (1. sahne).** Kısa tutulur: tek sahne, birkaç saniye; bölümün 8–12 sahnesinden biri sayılır. İçerik bölüm senaryosunda belirlenir; görünüşü ve okunuşu aşağıdaki "Kanca sahnesi" kuralına uyar. Bu sahne boyunca ekranın üstünde bölümün `kanca` yazısı durur (kural, `CLAUDE.md` → Senaryo yazım kuralları).
+- **Yeri sabit: bölümün açılışı.** Kanca ilk 3 saniyede kurulur; sekans gerekirse 1–2 sahne sürebilir (karar 2026-12-01); bölümün 8–12 sahnesinden biri sayılır. İçerik bölüm senaryosunda belirlenir; görünüşü ve okunuşu aşağıdaki "Kanca sahnesi" kuralına uyar. Bu sahne boyunca ekranın üstünde bölümün `kanca` yazısı durur (kural, `CLAUDE.md` → Senaryo yazım kuralları).
 - **Biçim dönüşümlü (karar 2026-11-29):** Her bölüm "Ya … -saydın?" kalıbıyla açılmaz. Sırayla: soru ("Ya şoförü durdursaydın?"), hüküm ("Şoförü durdurmadın. Bunun bir bedeli olacak."), seçilmeyen nesnenin sessiz karesi + tek cümle. Dramatik ve geleceği işaret eden cümleler tercih edilir: "Bu kararın sonuçları olacak.", "O kapı artık hep kapalı kalacak."
 - **Oy sonucu sayıyla seslendirilmez (karar 2026-11-29):** Sayılar seslendirmede uzun sürüyor. Anlatıcı yalnız sonucu söyler: "B'yi seçtiniz. Bunun sonuçları olacak." / "Çoğunuz zarfı açtı." Oy sonucunu eklemek yine bölüm bölüm kullanıcıya sorulur.
 
 ### Kanca sahnesi: ayrı bir zaman gibi hissettir (kalıcı kural, yalnız Son Durak, karar 2026-11-28)
-- **Sorun:** Bölüm başındaki ~3 sn'lik kanca sahnesi (Bölüm 2'den itibaren seçilmeyen yol sekansı, 1. sahne) bölümün geri kalanıyla aynı görünüp aynı okunursa izleyici onu olayın devamı sanıyor. Kanca, hikâyenin "şimdi"sinden ayrı bir an (olmayan bir ihtimal, geçmiş ya da ileri bir an) olarak hissedilmeli.
-- **Görsel: kontrast farkı.** Kanca sahnesinin görseli, bölümün normal paletinden (mor-mavi gece ışığı, sodyum turuncusu, floresan) belirgin biçimde ayrılan bir tonda olur: soluk/düşük doygunluklu ve sert kontrastlı, "başka bir zaman" hissi veren bir kare. Ton sezon boyunca aynı kalır ki izleyici öğrensin: "bu renk = şu an değil." 2. sahneyle birlikte normal palete dönülür; kesme bu farkı belirginleştirir.
-- **Ses: anlatıcı fısıldar.** Kanca cümlesi(leri) anlatıcının aynı sesiyle ama **fısıltıyla** okunur; 2. sahneden itibaren normal anlatıma dönülür. Ortam sesi kanca sahnesinde de bulunur ama fısıltıyı bastırmaz.
-- **Uygulama durumu:** Şimdilik elle: görsel istem metnine (`gorsel` alanı) ton tarifi eklenir, kanca cümlesi ElevenLabs'ta fısıltıyla ayrı üretilip en iyisi seçilir. Pipeline'da otomatik desteği (ör. `montaj.py`'de renk filtresi, `ses.py`'de fısıltı ses etiketi, altyazıya etiket yazılmadan) henüz yok; Kod oturumunda eklenebilir.
+- **Sorun:** Bölüm başındaki kanca sahnesi (Bölüm 2'den itibaren seçilmeyen yol sekansı, 1–2 sahne) bölümün geri kalanıyla aynı görünüp aynı okunursa izleyici onu olayın devamı sanıyor. Kanca, hikâyenin "şimdi"sinden ayrı bir an (olmayan bir ihtimal, geçmiş ya da ileri bir an) olarak hissedilmeli.
+- **Görsel: normal ışık (güncelleme 2026-12-02).** Kanca sahnesi bölümün diğer sahneleriyle aynı ışık ve palette çizilir; ayrı kontrast tonu kullanılmaz (önceki bölümlerdeki soluk ton eski uygulamadır). "Başka bir zaman" hissini fısıltı, kanca yazısı ve sahnenin içeriği verir.
+- **Ses: anlatıcı fısıldar.** Kanca cümlesi(leri) anlatıcının aynı sesiyle ama **fısıltıyla** okunur; sekans bitince normal anlatıma dönülür. Ortam sesi kanca sahnesinde de bulunur ama fısıltıyı bastırmaz.
+- **Uygulama durumu:** Fısıltı, cümlenin `ton` alanıyla verilir (ör. `"whispering, ominous"`, Bölüm 4). `gorsel` alanına ton/ışık farkı yazılmaz.
 
 ### Hatırlanan seçimlerin etkisi
 - **B1 (zarf):** Bölüm 1'de A seçildiyse Fatma finalde "Açtın, değil mi? İyi ki açmışsın" der; B seçildiyse "Sözünü tuttun" der.

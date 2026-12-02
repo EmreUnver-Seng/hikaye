@@ -11,13 +11,14 @@ kullanılmaz). Bu modül:
 Kullanım:
     python kod/gorsel.py bolumler/bolum_01/senaryo.json                  # istekler + durum
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --karakter riza  # karakter sayfası isteği
+    python kod/gorsel.py bolumler/bolum_01/senaryo.json --stil-sahne     # sahne stili örneği isteği
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir 3 [dosya ...]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir riza [dosya]
+    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir stil-sahne [dosya]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir secenekA [dosya]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum
 
 Dosya verilmezse İndirilenler klasöründeki en yeni görseller önerilir.
-Tasarım: docs/superpowers/specs/2026-11-26-gorsel-design.md
 """
 
 import argparse
@@ -58,6 +59,17 @@ SAHNE_DERINLIK = (
     "karakterlerin bulunduğu orta planı ve arka planı ayır. Sahneye uygunsa "
     "yakındaki bir öğeyle kadrajı çerçevele ve uzak planı hafifçe yumuşat."
 )
+# Otobüs sahnelerinde koltuk yönü (Gemini "karşılıklı/yan koltuk" çiziyordu). Soyut "yolculuk
+# yönüne bakar" yetmiyor: kameranın iki yönde ne gördüğü açıkça yazılır, Sahne satırından sonra gelir.
+OTOBUS_KOLTUK = (
+    "Koltuk yönü (kesin kural): Otobüsün bütün koltukları uçak koltukları gibi sıra sıra "
+    "dizilir ve hepsi aynı yöne, otobüsün önüne (şoför camına) bakar. Karşılıklı, yan dönük "
+    "ya da birbirine bakan koltuk, masa veya kanepe yok. Kamera öne bakıyorsa önündeki "
+    "koltukların ekranlı arkalıkları görünür; kamera arkaya bakıyorsa bütün koltukların "
+    "oturma yüzü ve oturanların yüzü kameraya döner. Oturan biri yandakine ya da koridordakine "
+    "bakıyorsa koltuğu değil, yalnız başını ve omzunu çevirir."
+)
+KOLTUKLU_MEKANLAR = {"otobus"}
 SAHNE_STIL_KIMLIK = "stil-sahne"
 STIL_KIMLIK = "stil"  # karakterler/stil.png: yalnızca çizim tarzı örneği
 
@@ -169,6 +181,11 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     if mekan and mekanlar and mekan in mekanlar:
         satirlar.append(f"Mekân: {mekanlar[mekan]}")
     satirlar.append(f"Sahne: {sahne['gorsel']}")
+    if mekan in KOLTUKLU_MEKANLAR:
+        koltuk = OTOBUS_KOLTUK
+        if sahne_stili:
+            koltuk += f" Koltuk düzeni ve yönü ekteki {stil_sirasi}. görseldeki gibidir."
+        satirlar.append(koltuk)
     if sahne["karakterler"]:
         satirlar.append(SAHNE_ESYA)
     satirlar.append("Sahne tarifindeki poz, hareket ve bakış yönüne birebir uy; "
@@ -177,10 +194,31 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     return "\n".join(satirlar)
 
 
-def karakter_promptu(karakter, stil_var=False):
-    """Karakter referans sayfası prompt'u (beyaz arka plan, boydan)."""
+def karakter_promptu(karakter, stil_var=False, eski_var=False):
+    """Karakter referans sayfası prompt'u (beyaz arka plan, boydan).
+
+    eski_var: karakterin mevcut sayfası 1. görsel olarak eklenir; yeni sayfa onun
+    görünüşünü korur, çizim tarzını stil örneğinden alır (yeniden çizim).
+    """
     satirlar = [STIL, YAZI_YOK]
-    if stil_var:
+    if eski_var and stil_var:
+        # Gemini ilk görseli "düzenlenecek görsel" sayıp kopyalıyor; bu yüzden tarz önce gelir.
+        satirlar += [
+            "Bu bir yeniden çizim: 2. görseldeki karakteri, 1. görselin çizim tarzıyla sıfırdan çiz. "
+            "2. görseli kopyalama veya düzenleme; sonuç ondan açıkça farklı görünmeli.",
+            "1. görselden al: çizgi kalınlığı, iki tonlu yumuşak gölgeler, yüzdeki ayrıntılar "
+            "(göz kapağı, burun ve yanak gölgesi, kırışıklık), kumaş kıvrımları ve dokusu, saçta "
+            "tutam tutam ışık ve gölge, hafif boyalı yüzeyler. 1. görseldeki kişileri, mekânı ve "
+            "ışık rengini alma.",
+            "2. görselden yalnızca kimliği al: yüz hatları, saç modeli, kıyafet, renkler ve vücut "
+            "oranları aynı kalsın. 2. görselin düz renkli, gölgesiz çizim tarzını alma.",
+        ]
+    elif eski_var:
+        satirlar.append("Ekteki 1. görsel bu karakterin eski çizimidir: yüz hatları, saç, "
+                        "kıyafet, renkler ve oranlar aynen kalsın. Çizim tarzını, çizgi "
+                        "kalınlığını ve gölgelendirmesini bu görselden alma; tarif edilen "
+                        "stilde yeniden çiz.")
+    elif stil_var:
         satirlar.append(_stil_satiri(1))
     satirlar += [
         f"Karakter referans sayfası: {karakter.ad}.",
@@ -189,6 +227,38 @@ def karakter_promptu(karakter, stil_var=False):
         "Elinde eşya olmasın (çanta, telefon, tablet vb.); yalnızca giydikleri.",
         "Bunu 3 farklı görsel olarak, ayrı ayrı üret (3 aday): yüz ifadesi ve duruşta küçük "
         "farklar olsun; görünüş, kıyafet ve renkler aynı kalsın.",
+    ]
+    return "\n".join(satirlar)
+
+
+def sahne_stili_promptu(mekan_tarifi=None, stil_var=False):
+    """karakterler/stil-sahne.png isteği: kişisiz, boş otobüs içi (sahne derinliği ve ışık örneği).
+
+    Örnekte kişi olmaması, Gemini'nin örnekteki karakterleri sahnelere taşımasını önler;
+    koltuk yönü açıkça yazılır ki örnek yanlış yönü öğretmesin.
+    """
+    satirlar = [STIL, YAZI_YOK, SAHNE_DERINLIK, SAHNE_ISIK, "Dikey 9:16 kompozisyon."]
+    if stil_var:
+        satirlar.append("Ekteki 1. görsel çizim tarzı, ışık ve renkler için örnektir: "
+                        "içindeki kişileri, eşyaları, koltuk numaralarını ve koltukların "
+                        "duruş yönünü alma.")
+    if mekan_tarifi:
+        satirlar.append(f"Mekân: {mekan_tarifi}")
+    satirlar += [
+        "Sahne: Gece yolculuğunda boş otobüsün içi. Kamera koridorun ortasında, göz hizasında, "
+        "otobüsün önüne (şoför kabinine) doğru bakar; koridor kadrajın ortasından uzağa uzanır.",
+        "Bütün koltuklar yolculuk yönüne, yani kameradan uzağa bakar: izleyici koltukların "
+        "arkasını ve koltuk arkalarındaki ekranları görür. Yan dönmüş ya da kameraya bakan "
+        "koltuk olmasın.",
+        "Görselde hiç insan olmasın: yolcu, şoför, silüet, yansıma yok. Koltuklarda eşya yok, "
+        "koltuk numarası yok.",
+        "Detay seviyesi ekteki örnek kadar yüksek olsun: koltuk kumaşının dokusu ve dikişleri, "
+        "tavandaki okuma lambaları ve havalandırma ızgaraları, bagaj rafları, pencere perdeleri "
+        "ve camdan görünen gece manzarası, koridor zeminindeki şerit ve yansımalar.",
+        "Alan derinliği belirgin olsun: kameraya çok yakın bir koltuk sırtı kadrajın bir kenarında "
+        "ön planda odak dışı ve bulanık; orta plan keskin; koridorun sonu ve şoför kabini hafif "
+        "bulanık (sinematik bokeh).",
+        "Bunu 3 farklı görsel olarak, ayrı ayrı üret: ışık ve kamera yüksekliği biraz farklı olsun.",
     ]
     return "\n".join(satirlar)
 
@@ -504,8 +574,14 @@ def _karaktere(kimlik, dosyalar, yeniden):
     if hedef.exists() and not yeniden:
         raise GorselHatasi(f"karakterler/{kimlik}.png zaten var. Değiştirmek için --yeniden ekle.")
     kaynak = _dosyalari_sec(dosyalar, 1)[0]
-    karaktere_yerlestir(kaynak, hedef)
+    if kimlik == SAHNE_STIL_KIMLIK:  # sahne örneği sahnelerle aynı 9:16 kesimde dursun
+        uyari = sahneye_yerlestir(kaynak, hedef)
+    else:
+        karaktere_yerlestir(kaynak, hedef)
+        uyari = None
     print(f"✓ {kaynak.name} → karakterler/{kimlik}.png")
+    if uyari:
+        print(f"  ! {uyari}")
 
 
 def _secenege(veri, gorseller, harf, dosyalar, yeniden):
@@ -531,6 +607,8 @@ def main(argv):
     ayristirici.add_argument("senaryo", help="bolumler/bolum_NN/senaryo.json")
     grup = ayristirici.add_mutually_exclusive_group()
     grup.add_argument("--karakter", metavar="KIMLIK", help="karakter sayfası isteğini göster")
+    grup.add_argument("--stil-sahne", action="store_true",
+                      help="kişisiz sahne stili örneği (karakterler/stil-sahne.png) isteğini göster")
     grup.add_argument("--yerlestir", nargs="+", metavar=("HEDEF", "DOSYA"),
                       help="sahne numarası, karakter kimliği ya da secenekA/secenekB, "
                            "ardından dosyalar")
@@ -556,12 +634,12 @@ def main(argv):
                 _sahneye(veri, gorseller, int(hedef), dosyalar, args.yeniden)
             elif secenek_hedefi(hedef):
                 _secenege(veri, gorseller, secenek_hedefi(hedef), dosyalar, args.yeniden)
-            elif hedef in KARAKTERLER or hedef == STIL_KIMLIK:
+            elif hedef in KARAKTERLER or hedef in (STIL_KIMLIK, SAHNE_STIL_KIMLIK):
                 _karaktere(hedef, dosyalar, args.yeniden)
             else:
                 raise GorselHatasi(f"Bilinmeyen hedef '{hedef}': sahne numarası, karakter "
-                                   f"kimliği ({', '.join(KARAKTERLER)}), '{STIL_KIMLIK}' "
-                                   "ya da secenekA/secenekB olmalı.")
+                                   f"kimliği ({', '.join(KARAKTERLER)}), '{STIL_KIMLIK}', "
+                                   f"'{SAHNE_STIL_KIMLIK}' ya da secenekA/secenekB olmalı.")
             return 0
         if args.durum:
             print(f"Bölüm {veri['bolum']} görselleri ({gorseller}):")
@@ -578,11 +656,24 @@ def main(argv):
                 raise GorselHatasi(f"'{args.karakter}' tarifi hikaye.md'de yok. "
                                    f"Kimlikler: {', '.join(sorted(tarifler))}.")
             stil_var = referans_yolu(KOK, STIL_KIMLIK).exists()
+            eski_var = referans_yolu(KOK, args.karakter).exists()
+            refler = ([f"karakterler/{STIL_KIMLIK}.png"] if stil_var else []) + \
+                ([f"karakterler/{args.karakter}.png"] if eski_var else [])
+            ek = f" sırayla {', '.join(refler)} dosyalarını ekle," if refler else ""
+            print(f"Gemini uygulamasında yeni sohbet aç,{ek} bu prompt'u yapıştır, 3 aday üret:\n")
+            print(karakter_promptu(tarifler[args.karakter], stil_var, eski_var))
+            yeniden = " --yeniden" if eski_var else ""
+            print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri)} "
+                  f"--yerlestir {args.karakter} [dosya]{yeniden}")
+            return 0
+        if args.stil_sahne:
+            stil_var = referans_yolu(KOK, STIL_KIMLIK).exists()
             ek = f" karakterler/{STIL_KIMLIK}.png dosyasını ekle," if stil_var else ""
             print(f"Gemini uygulamasında yeni sohbet aç,{ek} bu prompt'u yapıştır, 3 aday üret:\n")
-            print(karakter_promptu(tarifler[args.karakter], stil_var))
+            print(sahne_stili_promptu(mekan_tarifleri(hikaye_metni).get("otobus"), stil_var))
+            yeniden = " --yeniden" if referans_yolu(KOK, SAHNE_STIL_KIMLIK).exists() else ""
             print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri)} "
-                  f"--yerlestir {args.karakter} [dosya]")
+                  f"--yerlestir {SAHNE_STIL_KIMLIK} [dosya]{yeniden}")
             return 0
 
         metin = istekler_metni(veri, tarifler, KOK, mekan_tarifleri(hikaye_metni))

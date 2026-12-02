@@ -12,7 +12,7 @@ Python 3.12 ve PATH üzerinde FFmpeg gerekir. `.env.example` dosyasını `.env` 
 
 ```sh
 python -m pip install -r requirements.txt
-python kod/yeni_bolum.py bolumler/bolum_02/senaryo.json
+python kod/montaj.py bolumler/bolum_02/senaryo.json --kuru
 ```
 
-Komut görsel, ses, montaj ve kapak adımlarını etkileşimli olarak yürütür. Tek sahne önizleme ve tek repliği yeniden üretme komutları için [kullanım kılavuzuna](KULLANIM.md) bak.
+Adımlar (görsel, ses, montaj, kapak) ayrı modüllerdir ve Claude Code sohbetinden sırayla çalıştırılır; her biri tek başına da çalışır. Komutlar için [kullanım kılavuzuna](KULLANIM.md) bak.

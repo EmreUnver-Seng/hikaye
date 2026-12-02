@@ -17,7 +17,6 @@ Kullanım:
     python kod/montaj.py bolumler/bolum_01/senaryo.json --sahne 1-3 --varyant 1=b,3=c
     python kod/montaj.py bolumler/bolum_01/senaryo.json --kuru          # render yok, yalnızca plan
 
-Tasarım: docs/superpowers/specs/2026-11-26-montaj-design.md
 """
 
 import argparse

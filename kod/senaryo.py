@@ -7,7 +7,23 @@ Diğer modüllerden:
     from senaryo import senaryo_yukle
     veri = senaryo_yukle(Path("bolumler/bolum_01/senaryo.json"))
 
-Şemanın açıklaması: docs/superpowers/specs/2026-11-26-senaryo-semasi-design.md
+Şema (sınırlar ve kimlikler aşağıdaki sabitlerde):
+    {"bolum": 4, "baslik": "...", "kanca": "en fazla 6 kelime",
+     "sahneler": [{"no": 1, "mekan": "otobus", "gorsel": "kadraj, poz, bakış...",
+                   "karakterler": ["sen", "kerem"],
+                   "cumleler": [{"konusan": "anlatici", "metin": "...",
+                                 "ton": "whispering, ominous"}],
+                   "saat": {"bas": "02:45", "bit": "23:30", "yon": "geri",
+                            "cumle": 1, "kelime": "23:30", "es": 0}}],
+     "ikilem": {"soru": "...", "secenekler": {"A": "Zarfı aç",
+                "B": {"metin": "Açma", "gorsel": "kart için kare görsel tarifi"}}}}
+    - konusan: 'anlatici' ya da sahnenin karakterlerinden biri; 'ton' köşeli parantezsiz
+      İngilizce, metinde [etiket] yasak (altyazıya girer).
+    - saat (isteğe bağlı): analog saat animasyonu; ibreler 'cumle'. cümlede 'kelime'
+      söylendiğinde durur, 'es' sahneye eklenen sessizlik (sn).
+    - secenekler: düz yazı ya da {metin, gorsel}; gorsel varsa gorsel.py kare kart görseli ister.
+      Son bölümde (SON_BOLUM) secenekler yazılmaz.
+    - kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (kanca yerine).
 """
 
 import json
@@ -32,10 +48,11 @@ CUMLE_KELIME_SINIRI = 25
 SON_BOLUM = 8  # finalde seçenek yok, yalnızca soru
 
 KOK_ALANLAR = {"bolum", "baslik", "sahneler", "ikilem"}
-KOK_ISTEGE_BAGLI = {"kanca"}  # açılış sahnesi boyunca ekranın üstünde duran kısa yazı
+# kanca: açılış sahnesi boyunca ekranın üstünde duran kısa yazı.
+# kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (ör. Son Durak Bölüm 1).
+KOK_ISTEGE_BAGLI = {"kanca", "kanca_yok"}
 KANCA_KELIME_SINIRI = 6
-# Kanca kural olarak zorunlu (2026-11-28). Bölüm 1 yayınlandı ve değişmeyecek, kancası yok.
-KANCA_ZORUNLU_BOLUM = 2
+# Kanca 1. bölüm dahil her bölümde zorunlu (kural 2026-11-28, kapsam 2026-12-01).
 SAHNE_ALANLARI = {"no", "gorsel", "karakterler", "cumleler"}
 SAHNE_ISTEGE_BAGLI = {"mekan", "saat"}  # 'mekan' yoksa uyarı verilir; 'saat' isteğe bağlı
 SAAT_ALANLARI = {"bas", "bit", "yon", "cumle", "kelime"}  # sahnedeki saat animasyonu
@@ -125,9 +142,13 @@ def dogrula(veri, klasor_adi=None):
     bolum = _bolum_dogrula(d, veri.get("bolum"), klasor_adi) if "bolum" in veri else None
     if "baslik" in veri:
         d.metin(veri["baslik"], "baslik")
-    if "kanca" not in veri and isinstance(bolum, int) and bolum >= KANCA_ZORUNLU_BOLUM:
-        d.hata("kanca", "her bölümde zorunlu (kural 2026-11-28): açılış sahnesi boyunca üstte "
-                        f"duran en fazla {KANCA_KELIME_SINIRI} kelimelik yazı.")
+    if "kanca" in veri and "kanca_yok" in veri:
+        d.hata("kanca_yok", "'kanca' varken yazılmaz; yalnızca kancasız yayınlanmış bölüm içindir.")
+    if "kanca_yok" in veri:
+        d.metin(veri["kanca_yok"], "kanca_yok")
+    elif "kanca" not in veri:
+        d.hata("kanca", "her bölümde zorunlu, 1. bölüm dahil (kural 2026-11-28): açılış sahnesi "
+                        f"boyunca üstte duran en fazla {KANCA_KELIME_SINIRI} kelimelik yazı.")
     if "kanca" in veri and d.metin(veri["kanca"], "kanca"):
         n = _kelime_sayisi(veri["kanca"])
         if n > KANCA_KELIME_SINIRI:

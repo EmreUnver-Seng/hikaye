@@ -12,7 +12,6 @@ Kullanım:
     python kod/ses.py bolumler/bolum_01/senaryo.json --kart       # seçim kartı okumasını yeniden üret
     python kod/ses.py bolumler/bolum_01/senaryo.json --kuru       # hiçbir şey üretmeden say
 
-Tasarım: docs/superpowers/specs/2026-11-26-ses-design.md
 """
 
 import argparse
