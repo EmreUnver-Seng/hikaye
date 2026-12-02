@@ -51,7 +51,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] "X kazandı, durum.json'a işle ve Bölüm N'in senaryosunu yaz"
 - [ ] Önceki bölümün oy sonucu açılışa eklensin mi? Karar ver
 - [ ] Senaryoyu VS Code'da oku ve düzelt (kurallar: `CLAUDE.md` → Senaryo yazım kuralları, `hikaye.md`)
-- [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`
+- [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`. Var olan sayfayı stile uydurmak için de aynı komut: eski çizim kimlik, `stil.png` tarz olarak eklenir, sonra `--yerlestir <kimlik> --yeniden`. Kişisiz sahne örneği: `--stil-sahne` → `--yerlestir stil-sahne --yeniden`
 - [ ] `python kod/gorsel.py bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.
 - [ ] `--durum` ile eksik sahne kalmadığını kontrol et
 - [ ] Yeni bir karakter ilk kez konuşacaksa: önce kısa bir dinleme denemesiyle ses seç, `karakterler/sesler.json`'a ekle
@@ -79,8 +79,7 @@ git status                                 # neler değişti?
 - **Oturunca:** `git pull`.
 - İki cihazda aynı anda değişiklik yapma.
 - `.env` git'te yoktur: anahtarlar şifre yöneticisinde (Apple Şifreler) dursun.
-- Sahne stili örneği `karakterler/stil-sahne.png` sahne isteklerinde otomatik listelenir.
-- `karakterler/stil.png` (karakter ve seçim kartı stil örneği) git'te yoktur: `hikaye-medya` yedeğiyle birlikte diğer cihaza elle kopyala; yoksa `gorsel.py` istekleri stil örneği olmadan yazar.
+- Stil örnekleri git'tedir: `karakterler/stil.png` (karakter sayfası ve seçim kartı tarzı) ve `karakterler/stil-sahne.png` (kişisiz boş otobüs; sahne derinliği ve ışık). İsteklerde otomatik listelenir.
 - Bölüm sesleri (`bolumler/*/sesler/`, ~2 MB/bölüm) git'e girer: diğer cihazda `git pull` yeter, yeniden seslendirmek (kredi) gerekmez.
 - Diğer üretilen medya (görseller, video) git'te yoktur: iCloud Drive'daki `hikaye-medya` klasörüne yedekle. Proje klasörünün tamamını iCloud'a koyma.
 

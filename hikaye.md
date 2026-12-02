@@ -15,7 +15,7 @@
 - **Kurallar (gizemin çerçevesi):** Kaybolan yolcunun izi yalnızca küçük nesnelerde kalır (bir eşya, bir bilet koçanı, bir fotoğraf). Diğer yolcular onu hatırlamaz; muavinin listesinde de yoktur. Telefon çekmediği için dışarıdan doğrulama yapılamaz. Açıklama finale kadar verilmez.
 
 ### Mekânlar (az mekân = görsel tutarlılık)
-1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu.
+1. **Otobüsün içi (ana mekân):** 2+1 koltuk düzeni, bütün koltuklar yolculuk yönüne (öne) bakar, lacivert kumaş koltuklar, koltuk arkalarında küçük ekranlar, tavanda mor-mavi gece lambaları, en arkada tuvalet, önde şoför kabini ve muavinin katlanır koltuğu.
 2. **Gece tesisi (03:00 molası):** "Kuşkonmaz Tesisleri" (kurgusal). Floresan ışıklı, neredeyse boş lokanta; çay ocağı, büfe, otopark.
 3. **Benzin istasyonu (sefer sonuna doğru):** Dağ yolunda ıssız, tek pompalı istasyon; turuncu sodyum lamba, kapalı market.
 

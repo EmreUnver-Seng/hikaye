@@ -26,6 +26,7 @@ from gorsel import (  # noqa: E402
     hedef_yollar,
     istekler_metni,
     karakter_promptu,
+    sahne_stili_promptu,
     karakter_tarifleri,
     mekan_tarifleri,
     karaktere_yerlestir,
@@ -330,6 +331,23 @@ def test_karakter_promptu_stil_referansi():
     k = karakter_tarifleri(HIKAYE)["sen"]
     assert "Ekteki 1. görsel" in karakter_promptu(k, stil_var=True)
     assert "Ekteki" not in karakter_promptu(k)
+
+
+def test_karakter_promptu_yeniden_cizim():
+    k = karakter_tarifleri(HIKAYE)["sen"]
+    p = karakter_promptu(k, stil_var=True, eski_var=True)
+    assert "2. görseldeki karakteri, 1. görselin çizim tarzıyla" in p
+    assert "2. görselden yalnızca kimliği al" in p
+    assert "Ekteki 1. görsel bu karakterin eski çizimidir" in karakter_promptu(k, eski_var=True)
+    assert "eski çizimi" not in karakter_promptu(k, stil_var=True)
+
+
+def test_sahne_stili_promptu_kisisiz_ve_koltuk_yonu():
+    p = sahne_stili_promptu("Otobüsün içi: 2+1 koltuk.", stil_var=True)
+    for parca in ("hiç insan olmasın", "yolculuk yönüne", "Mekân: Otobüsün içi",
+                  "Ekteki 1. görsel", "9:16"):
+        assert parca in p, f"'{parca}' prompt'ta yok"
+    assert "Ekteki" not in sahne_stili_promptu()
 
 
 def test_stil_metni_detay_seviyesi():
