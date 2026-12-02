@@ -1,0 +1,256 @@
+{
+  "bolum": 5,
+  "baslik": "Zarf",
+  "kanca": "Ses kesildi. Sence neden?",
+  "sahneler": [
+    {
+      "no": 1,
+      "mekan": "otobus",
+      "gorsel": "Kişisiz kare, taban hizasından alçak açı: otobüsün en arkası, tuvalet kapısının dibinde döşemedeki küçük metal kapak, kapalı. Kapağın kenarında ince bir toz çizgisi.",
+      "karakterler": [],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ya o sesin peşine düşseydin? O kapak... bir daha açılmayacak.",
+          "ton": "whispering, ominous"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "mekan": "otobus",
+      "gorsel": "Sen koltuğunda öne eğilmiş, Kerem'in tabletini dizlerinin üstünde iki eliyle tutuyor. Ekranın soğuk beyaz ışığı yüzünü aşağıdan aydınlatıyor. Ön koltuğun arkasındaki fileye sıkışmış karton çay bardağı, dokunulmamış.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Tableti alıyorsun. Arkadaki tıkırtı kesiliyor.",
+          "ton": "tense, then sudden silence"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Çay hâlâ önünde. Soğuyor.",
+          "ton": "hushed"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "mekan": "otobus",
+      "gorsel": "Aşırı yakın plan: tablet ekranında bir yolcu listesi, satırlar okunmayacak kadar bulanık. Tek bir satır kırmızıyla işaretli ve üstü çizili. Sen'in işaret parmağı o satırın yanında durmuş.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "On üç numara. F. Yıldırım. Biniş onaylanmış. Ama kayıt, saat üç on ikide silinmiş.",
+          "ton": "slow, reading, chilled"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Kerem bu koltuğa kimsenin binmediğini söylemişti.",
+          "ton": "cold, quiet"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "mekan": "otobus",
+      "gorsel": "Sen kahverengi, kalın bir zarfı dizlerinin üstünde ters çevirmiş; içinden eski kâğıtlar ve bir fotoğraf dizlerine dökülüyor. Tablet yanındaki koltukta, ekranı hâlâ yanık.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Zarfın ilk sayfasını yeniden açıyorsun. Eski yolcu listesi. İşte orada... Bir Yıldırım daha.",
+          "ton": "realization, quiet"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Zarfı ters çeviriyorsun. İçinde ne varsa dizlerine dökülüyor.",
+          "ton": "determined"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Sen'in dizlerinde sararmış, kenarları yıpranmış eski bir yolcu listesi. Satırlar bulanık, yalnız bir ismin etrafı mavi tükenmez kalemle birkaç kez çizilmiş; yanında el yazısıyla tek bir kelime.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Yirmi yıl önceki bir sefer. Aynı firma, aynı yol.",
+          "ton": "low, grave"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Cem Yıldırım. İsmin etrafı kalemle birkaç kez çizilmiş. Yanında tek bir kelime: \"Oğlum.\"",
+          "ton": "soft, heartbreaking"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "mekan": "otobus",
+      "gorsel": "Aşırı yakın plan: daktiloyla yazılmış eski bir bakım raporu sayfası, köşesinde soluk kırmızı bir mühür. Satırlar okunmayacak kadar bulanık; altında farklı renkte bir kalemle düşülmüş kısa, aceleyle yazılmış bir el yazısı notu. Sayfanın kenarı Sen'in parmakları arasında hafifçe titriyor.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Altından bir bakım raporu çıkıyor. Kazadan iki gün önce yazılmış. Plaka, listedekiyle aynı.",
+          "ton": "tense"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "\"Fren arızası. Sefere çıkamaz.\" Altına başka bir kalemle not düşülmüş: \"Seferden sonra yapılacak.\"",
+          "ton": "slow, cold"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Sen'in elinde soluk renkli, köşeleri kıvrık eski bir fotoğraf. Fotoğrafta eski model bir otobüsün içi, kameraya gülümseyen yolcular. Fotoğrafın arka sıralarında, cam kenarında küçük, bulanık, dikkat çekmeyen sarımsı bir leke. Fotoğrafın üstüne bir gölge düşmeye başlıyor.",
+      "karakterler": [
+        "sen"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Son olarak bir fotoğraf. Eski bir otobüs. Herkes gülümsüyor.",
+          "ton": "quiet, uneasy"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Kâğıtların üstüne bir gölge düşüyor.",
+          "ton": "sudden, sharp"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "mekan": "otobus",
+      "gorsel": "Sen'in koltuğundan yukarı bakış, alçak açı: Murat koridorda dikilmiş, Sen'in üstüne eğilmiş, gözleri dizlerdeki kâğıtlarda. Ceketini çıkarmış, kravatı gevşek. Arkasında Kerem, solgun, elini tablete uzatmış.",
+      "karakterler": [
+        "sen",
+        "murat",
+        "kerem"
+      ],
+      "cumleler": [
+        {
+          "konusan": "murat",
+          "metin": "Onlar sana ait değil.",
+          "ton": "low, controlled, menacing"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Kerem tableti çekip alıyor. Gözünü kaçırıyor."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "mekan": "otobus",
+      "gorsel": "Yakın plan: Murat Sen'e doğru eğilmiş, sakin ama soğuk bir gülümseme. İki parmağıyla eski fotoğrafı kâğıtların üstünden kenara itiyor. Arkada koridor karanlık.",
+      "karakterler": [
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "murat",
+          "metin": "Bak... Zarfı ver, ben de seni hiç görmemiş olayım.",
+          "ton": "calm, persuasive, cold"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Fotoğrafı iki parmağıyla kenara itiyor.",
+          "ton": "quiet"
+        },
+        {
+          "konusan": "murat",
+          "metin": "Bu sende kalsın. Hatıra olsun.",
+          "ton": "mocking, quiet"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "mekan": "otobus",
+      "gorsel": "Murat doğrulmuş, koltuk sırtına yaslanıp tepeden bakıyor; bakışları Sen'in kucağındaki sırt çantasına kaymış. Kadrajın kenarında Sen'in eli çantanın askısını sıkıyor.",
+      "karakterler": [
+        "sen",
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "murat",
+          "metin": "Vermezsen... çantan, telefonun, hepsi bende. Bu yolda yolcular kaybolur, duydun ya.",
+          "ton": "slow, threatening, almost amused"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "mekan": "otobus",
+      "gorsel": "Ayla koridorun öbür yanındaki koltuğunda öne dönük oturuyor; yalnız başını çevirip Sen'e bakıyor. Göz göze gelince başını hızla cama çeviriyor. Camda kendi soluk yansıması.",
+      "karakterler": [
+        "ayla"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ayla görüyor. Ama başını çeviriyor. Bu gece kimse seni korumayacak.",
+          "ton": "bitter, tense"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "mekan": "otobus",
+      "gorsel": "Aşırı yakın plan: Sen'in dizlerindeki kâğıtlar. Sen'in eli bakım raporunu eski fotoğrafın altına kaydırıyor; kadrajın üstünden Murat'ın işaret parmağı kâğıdın üstüne bastırmış. Arkada, koridorun en ucunda tuvalet kapısı karanlıkta.",
+      "karakterler": [
+        "sen",
+        "murat"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Arkadan tek bir tık geliyor. Murat'ın eli bir an duruyor.",
+          "ton": "hushed, eerie"
+        },
+        {
+          "konusan": "anlatici",
+          "metin": "Raporu fotoğrafın altına kaydırıyorsun. Murat parmağını kâğıdın üstüne basıyor.",
+          "ton": "tense, slow"
+        },
+        {
+          "konusan": "murat",
+          "metin": "Sadece fotoğraf.",
+          "ton": "cold, final"
+        }
+      ]
+    }
+  ],
+  "ikilem": {
+    "soru": "Zarfla ne yapacaksın?",
+    "secenekler": {
+      "A": {
+        "metin": "Zarfı ver, fotoğrafı sakla",
+        "gorsel": "Hardal sarısı kapüşonlu genç kahverengi zarfı koridordaki beyaz gömlekli, bordo kravatı gevşek adamın uzattığı ele bırakıyor; diğer elinde eski bir fotoğrafı göğsüne bastırmış. Mor-mavi gece ışığı."
+      },
+      "B": {
+        "metin": "Tehdide rağmen zarfı verme",
+        "gorsel": "Hardal sarısı kapüşonlu genç koltuğunda kahverengi zarfı iki koluyla göğsüne sımsıkı bastırmış, başını kaldırıp yukarıya meydan okur gibi bakıyor. Mor-mavi gece ışığı."
+      }
+    }
+  }
+}

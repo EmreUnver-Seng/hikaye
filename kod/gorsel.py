@@ -59,6 +59,17 @@ SAHNE_DERINLIK = (
     "karakterlerin bulunduğu orta planı ve arka planı ayır. Sahneye uygunsa "
     "yakındaki bir öğeyle kadrajı çerçevele ve uzak planı hafifçe yumuşat."
 )
+# Otobüs sahnelerinde koltuk yönü (Gemini "karşılıklı/yan koltuk" çiziyordu). Soyut "yolculuk
+# yönüne bakar" yetmiyor: kameranın iki yönde ne gördüğü açıkça yazılır, Sahne satırından sonra gelir.
+OTOBUS_KOLTUK = (
+    "Koltuk yönü (kesin kural): Otobüsün bütün koltukları uçak koltukları gibi sıra sıra "
+    "dizilir ve hepsi aynı yöne, otobüsün önüne (şoför camına) bakar. Karşılıklı, yan dönük "
+    "ya da birbirine bakan koltuk, masa veya kanepe yok. Kamera öne bakıyorsa önündeki "
+    "koltukların ekranlı arkalıkları görünür; kamera arkaya bakıyorsa bütün koltukların "
+    "oturma yüzü ve oturanların yüzü kameraya döner. Oturan biri yandakine ya da koridordakine "
+    "bakıyorsa koltuğu değil, yalnız başını ve omzunu çevirir."
+)
+KOLTUKLU_MEKANLAR = {"otobus"}
 SAHNE_STIL_KIMLIK = "stil-sahne"
 STIL_KIMLIK = "stil"  # karakterler/stil.png: yalnızca çizim tarzı örneği
 
@@ -170,6 +181,11 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     if mekan and mekanlar and mekan in mekanlar:
         satirlar.append(f"Mekân: {mekanlar[mekan]}")
     satirlar.append(f"Sahne: {sahne['gorsel']}")
+    if mekan in KOLTUKLU_MEKANLAR:
+        koltuk = OTOBUS_KOLTUK
+        if sahne_stili:
+            koltuk += f" Koltuk düzeni ve yönü ekteki {stil_sirasi}. görseldeki gibidir."
+        satirlar.append(koltuk)
     if sahne["karakterler"]:
         satirlar.append(SAHNE_ESYA)
     satirlar.append("Sahne tarifindeki poz, hareket ve bakış yönüne birebir uy; "

@@ -543,6 +543,17 @@ def test_cli_secenek_iki_dosya_hata():
     assert "tek dosya" in sonuc.stdout, sonuc.stdout
 
 
+def test_otobus_koltuk_yonu():
+    t = karakter_tarifleri(HIKAYE)
+    m = mekan_tarifleri(HIKAYE)
+    otobus = dict(ornek_sahne(1, ["sen"]), mekan="otobus")
+    p = sahne_promptu(otobus, t, mekanlar=m, sahne_stili=True)
+    assert "Koltuk yönü" in p and p.index("Koltuk yönü") > p.index("Sahne:"), p
+    assert "ekteki 2. görseldeki gibidir" in p, p
+    tesis = sahne_promptu(dict(otobus, mekan="tesis"), t, mekanlar=m)
+    assert "Koltuk yönü" not in tesis
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     testler = [(ad, f) for ad, f in sorted(globals().items())
