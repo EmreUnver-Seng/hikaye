@@ -6,28 +6,28 @@
     {
       "no": 1,
       "mekan": "otobus",
-      "gorsel": "Otobüsün mor-mavi ışığında aşırı yakın plan. Hardal sarısı kollu bir elin başparmağı koyu kırmızı mum mührün hemen altında duruyor. Kahverengi zarfın kapağı kapalı.",
+      "gorsel": "Otobüsün mor-mavi ışığında yakın plan. Hardal sarısı kollu bir el, lacivert koltuğun üstündeki kahverengi zarfın bozulmamış bordo mührünü örtüyor.",
       "karakterler": [
         "sen"
       ],
       "cumleler": [
         {
           "konusan": "anlatici",
-          "metin": "Ya o mührü kırsaydın?"
+          "metin": "Ya sözünü tutup zarfı hiç açmasaydın?"
         }
       ]
     },
     {
       "no": 2,
       "mekan": "otobus",
-      "gorsel": "12 numaralı cam kenarı koltuğunda hardal sarısı kapüşonlu genç, mühürlü kahverengi zarfı ayaklarının arasındaki siyah sırt çantasının dibine yerleştiriyor. Yanındaki 13 numara boş.",
+      "gorsel": "Mor-mavi otobüs ışığında yakın plan. Hardal sarısı kollu genç, mührü kırılmış kahverengi zarftan yalnızca ilk sararmış sayfayı yarıya kadar çekmiş. Üstünde eski bir tarih ve yolcu listesi satırları seçiliyor. Diğer belgeler zarfın içinde.",
       "karakterler": [
         "sen"
       ],
       "cumleler": [
         {
           "konusan": "anlatici",
-          "metin": "On üç numara hâlâ boş. Sözünü tutuyorsun. Zarfı çantanın dibine itip fermuarı çekiyorsun."
+          "metin": "Çoğunuz zarfı açtı. Mührü kırıyorsun. İlk sayfada eski tarihli bir yolcu listesi var."
         }
       ]
     },
@@ -42,7 +42,7 @@
       "cumleler": [
         {
           "konusan": "anlatici",
-          "metin": "Başını kaldırınca Murat'la göz göze geliyorsun. Bir an öncesine kadar çantana bakıyordu."
+          "metin": "Ayak sesi duyunca sayfayı geri itip zarfı çantana saklıyorsun. Başını kaldırdığında Murat sana bakıyor."
         }
       ]
     },

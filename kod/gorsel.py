@@ -382,11 +382,68 @@ def sahneye_yerlestir(kaynak, hedef):
     return oran_uyarisi(gen, yuk)
 
 
+CERCEVE_ACIK = 225       # bu gri değerin üstündeki piksel "beyaz" sayılır
+CERCEVE_SATIR_ORANI = 0.9  # satırın/sütunun bu kadarı beyazsa çerçevedir
+CERCEVE_CIZGI_ORANI = 0.015  # beyaz çerçevenin içindeki ince koyu çizgi en fazla bu kadar kalın
+CERCEVE_PAY_ORANI = 0.01     # çerçeve bulununca içeriden ek güvenlik payı
+
+
+def beyaz_cerceve(kaynak, gen, yuk):
+    """Gemini'nin bazen eklediği beyaz çerçeveyi (ve içindeki ince koyu çizgiyi) bulur.
+
+    Dönüş: ffmpeg crop değerleri (x, y, w, h) ya da çerçeve yoksa None.
+    """
+    sonuc = subprocess.run(
+        [_program("ffmpeg"), "-v", "error", "-i", str(kaynak), "-frames:v", "1",
+         "-vf", "format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    piksel = sonuc.stdout
+    if sonuc.returncode != 0 or len(piksel) < gen * yuk:
+        return None
+
+    def satir(i):
+        return piksel[i * gen:(i + 1) * gen]
+
+    def sutun(j):
+        return piksel[j:gen * yuk:gen]
+
+    def beyaz(dizi):
+        return sum(p > CERCEVE_ACIK for p in dizi) >= CERCEVE_SATIR_ORANI * len(dizi)
+
+    def koyu(dizi):
+        return sum(p < 255 - CERCEVE_ACIK for p in dizi) >= CERCEVE_SATIR_ORANI * len(dizi)
+
+    def kenar(al, adet, sirala):
+        """Kenardan içeri: beyaz çerçeve kalınlığı + (varsa) ince koyu çizgi."""
+        sira = list(sirala(range(adet)))
+        n = 0
+        while n < len(sira) // 3 and beyaz(al(sira[n])):
+            n += 1
+        if n == 0:
+            return 0
+        sinir = n + max(1, round(adet * CERCEVE_CIZGI_ORANI))
+        while n < sinir and koyu(al(sira[n])):
+            n += 1
+        return n + round(adet * CERCEVE_PAY_ORANI)
+
+    ust = kenar(satir, yuk, lambda r: r)
+    alt = kenar(satir, yuk, reversed)
+    sol = kenar(sutun, gen, lambda r: r)
+    sag = kenar(sutun, gen, reversed)
+    if not (ust or alt or sol or sag):
+        return None
+    return sol, ust, gen - sol - sag, yuk - ust - alt
+
+
 def secenege_yerlestir(kaynak, hedef):
-    """Kaynağı 1080×1080'e ölçekleyip ortadan keser. Oran uyarısını (veya None) döndürür."""
+    """Kaynağı 1080×1080'e ölçekleyip ortadan keser. Oran uyarısını (veya None) döndürür.
+
+    Gemini kart görsellerine bazen beyaz çerçeve ekler; varsa önce kırpılır (kartta görünmez).
+    """
     gen, yuk = boyut_oku(kaynak)
+    cerceve = beyaz_cerceve(kaynak, gen, yuk)
+    kirp = f"crop={cerceve[2]}:{cerceve[3]}:{cerceve[0]}:{cerceve[1]}," if cerceve else ""
     _donustur(kaynak, hedef,
-              f"scale={SECENEK_BOYUT}:{SECENEK_BOYUT}:force_original_aspect_ratio=increase,"
+              f"{kirp}scale={SECENEK_BOYUT}:{SECENEK_BOYUT}:force_original_aspect_ratio=increase,"
               f"crop={SECENEK_BOYUT}:{SECENEK_BOYUT}")
     return oran_uyarisi(gen, yuk, (SECENEK_BOYUT, SECENEK_BOYUT))
 

@@ -516,6 +516,42 @@ def test_secenege_yerlestir_kare():
         assert boyut_oku(hedef) == (1080, 1080)
 
 
+def _gri_pikseller(yol):
+    sonuc = subprocess.run([shutil.which("ffmpeg"), "-v", "error", "-i", str(yol),
+                            "-vf", "format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    return sonuc.stdout
+
+
+def test_secenege_yerlestir_beyaz_cerceveyi_keser():
+    if not FFMPEG:
+        print("  (ffmpeg yok, atlandı)")
+        return
+    with tempfile.TemporaryDirectory() as d:
+        kaynak, hedef = Path(d) / "k.png", Path(d) / "secenek_A.png"
+        # 1024 kare: 40 px beyaz çerçeve, içinde 4 px siyah çizgi, ortada koyu lacivert sahne
+        subprocess.run([shutil.which("ffmpeg"), "-v", "error", "-y", "-f", "lavfi",
+                        "-i", "color=c=white:s=1024x1024", "-vf",
+                        "drawbox=x=40:y=40:w=944:h=944:c=black:t=fill,"
+                        "drawbox=x=44:y=44:w=936:h=936:c=0x1a2040:t=fill",
+                        "-frames:v", "1", str(kaynak)], check=True)
+        secenege_yerlestir(kaynak, hedef)
+        assert boyut_oku(hedef) == (1080, 1080)
+        piksel = _gri_pikseller(hedef)
+        kenarlar = (piksel[:1080] + piksel[-1080:] + piksel[::1080] + piksel[1079::1080])
+        assert max(kenarlar) < 100, f"kenarda beyaz kaldı: {max(kenarlar)}"
+
+
+def test_secenege_yerlestir_cercevesiz_kesmez():
+    if not FFMPEG:
+        print("  (ffmpeg yok, atlandı)")
+        return
+    with tempfile.TemporaryDirectory() as d:
+        kaynak = Path(d) / "k.png"
+        png_uret(kaynak, 512, 512)
+        from gorsel import beyaz_cerceve
+        assert beyaz_cerceve(kaynak, 512, 512) is None
+
+
 def test_cli_secenek_iki_dosya_hata():
     sonuc = subprocess.run(
         [sys.executable, str(KOD / "gorsel.py"), str(KOK / "bolumler" / "bolum_01" / "senaryo.json"),

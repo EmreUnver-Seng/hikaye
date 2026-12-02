@@ -1,0 +1,879 @@
+{
+  "bolum": 3,
+  "cumleler": {
+    "s01_c1": {
+      "sahne": 1,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Şoföre gitmemeyi seçtiniz. Bunun bir bedeli olacak.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "whispering, ominous",
+      "hiz": 1.2,
+      "dosya": "s01_c1.mp3",
+      "sure": 3.84,
+      "kelimeler": [
+        {
+          "kelime": "Şoföre",
+          "baslangic": 0.16,
+          "bitis": 0.56
+        },
+        {
+          "kelime": "gitmemeyi",
+          "baslangic": 0.64,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "seçtiniz.",
+          "baslangic": 1.2,
+          "bitis": 2.12
+        },
+        {
+          "kelime": "Bunun",
+          "baslangic": 2.4,
+          "bitis": 2.72
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 2.8,
+          "bitis": 2.88
+        },
+        {
+          "kelime": "bedeli",
+          "baslangic": 2.96,
+          "bitis": 3.2
+        },
+        {
+          "kelime": "olacak.",
+          "baslangic": 3.28,
+          "bitis": 3.84
+        }
+      ]
+    },
+    "s02_c1": {
+      "sahne": 2,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Yanındaki teyze molada kayboldu. Fenerini açıp koltukların altını arıyorsun.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s02_c1.mp3",
+      "sure": 5.36,
+      "kelimeler": [
+        {
+          "kelime": "Yanındaki",
+          "baslangic": 0.0,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "teyze",
+          "baslangic": 0.56,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "molada",
+          "baslangic": 1.04,
+          "bitis": 1.36
+        },
+        {
+          "kelime": "kayboldu.",
+          "baslangic": 1.44,
+          "bitis": 2.56
+        },
+        {
+          "kelime": "Fenerini",
+          "baslangic": 2.6,
+          "bitis": 3.04
+        },
+        {
+          "kelime": "açıp",
+          "baslangic": 3.08,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "koltukların",
+          "baslangic": 3.44,
+          "bitis": 4.0
+        },
+        {
+          "kelime": "altını",
+          "baslangic": 4.08,
+          "bitis": 4.32
+        },
+        {
+          "kelime": "arıyorsun.",
+          "baslangic": 4.4,
+          "bitis": 5.36
+        }
+      ]
+    },
+    "s03_c1": {
+      "sahne": 3,
+      "cumle": 1,
+      "konusan": "kerem",
+      "metin": "Hayırdır? Bir şey mi düşürdün?",
+      "ses_id": "WrMDp5vz8Set38RjtsX8",
+      "model": "eleven_v4",
+      "ton": "casual, but too quick",
+      "hiz": 1.2,
+      "dosya": "s03_c1.mp3",
+      "sure": 1.92,
+      "kelimeler": [
+        {
+          "kelime": "Hayırdır?",
+          "baslangic": 0.16,
+          "bitis": 0.76
+        },
+        {
+          "kelime": "Bir",
+          "baslangic": 0.88,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "şey",
+          "baslangic": 1.04,
+          "bitis": 1.12
+        },
+        {
+          "kelime": "mi",
+          "baslangic": 1.16,
+          "bitis": 1.2
+        },
+        {
+          "kelime": "düşürdün?",
+          "baslangic": 1.28,
+          "bitis": 1.92
+        }
+      ]
+    },
+    "s03_c2": {
+      "sahne": 3,
+      "cumle": 2,
+      "konusan": "sen",
+      "metin": "Yok... şarj aletimi arıyorum.",
+      "ses_id": "KP3X6rVkkKf1t9i4cXBg",
+      "model": "eleven_v4",
+      "ton": "evasive, quiet",
+      "hiz": 1.2,
+      "dosya": "s03_c2.mp3",
+      "sure": 2.96,
+      "kelimeler": [
+        {
+          "kelime": "Yok...",
+          "baslangic": 0.24,
+          "bitis": 1.28
+        },
+        {
+          "kelime": "şarj",
+          "baslangic": 1.32,
+          "bitis": 1.6
+        },
+        {
+          "kelime": "aletimi",
+          "baslangic": 1.64,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "arıyorum.",
+          "baslangic": 2.08,
+          "bitis": 2.96
+        }
+      ]
+    },
+    "s03_c3": {
+      "sahne": 3,
+      "cumle": 3,
+      "konusan": "anlatici",
+      "metin": "Kerem gülümsüyor ama yerinden kıpırdamıyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s03_c3.mp3",
+      "sure": 3.6,
+      "kelimeler": [
+        {
+          "kelime": "Kerem",
+          "baslangic": 0.0,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "gülümsüyor",
+          "baslangic": 0.4,
+          "bitis": 1.2
+        },
+        {
+          "kelime": "ama",
+          "baslangic": 1.28,
+          "bitis": 1.68
+        },
+        {
+          "kelime": "yerinden",
+          "baslangic": 1.76,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "kıpırdamıyor.",
+          "baslangic": 2.24,
+          "bitis": 3.6
+        }
+      ]
+    },
+    "s04_c1": {
+      "sahne": 4,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Ön sıralara kadar ilerliyorsun. Bir koltuğun altında altın bir çerçeve parlıyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s04_c1.mp3",
+      "sure": 5.92,
+      "kelimeler": [
+        {
+          "kelime": "Ön",
+          "baslangic": 0.0,
+          "bitis": 0.16
+        },
+        {
+          "kelime": "sıralara",
+          "baslangic": 0.24,
+          "bitis": 0.64
+        },
+        {
+          "kelime": "kadar",
+          "baslangic": 0.72,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "ilerliyorsun.",
+          "baslangic": 1.12,
+          "bitis": 2.24
+        },
+        {
+          "kelime": "Bir",
+          "baslangic": 2.28,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "koltuğun",
+          "baslangic": 2.48,
+          "bitis": 2.88
+        },
+        {
+          "kelime": "altında",
+          "baslangic": 2.96,
+          "bitis": 3.6
+        },
+        {
+          "kelime": "altın",
+          "baslangic": 3.76,
+          "bitis": 4.08
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 4.2,
+          "bitis": 4.32
+        },
+        {
+          "kelime": "çerçeve",
+          "baslangic": 4.36,
+          "bitis": 4.8
+        },
+        {
+          "kelime": "parlıyor.",
+          "baslangic": 4.88,
+          "bitis": 5.92
+        }
+      ]
+    },
+    "s05_c1": {
+      "sahne": 5,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Fatma Teyze'nin gözlüğü. Camı çatlamış.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": "hushed, sharp",
+      "hiz": 1.2,
+      "dosya": "s05_c1.mp3",
+      "sure": 3.2,
+      "kelimeler": [
+        {
+          "kelime": "Fatma",
+          "baslangic": 0.08,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "Teyze'nin",
+          "baslangic": 0.48,
+          "bitis": 0.88
+        },
+        {
+          "kelime": "gözlüğü.",
+          "baslangic": 0.92,
+          "bitis": 1.64
+        },
+        {
+          "kelime": "Camı",
+          "baslangic": 1.92,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "çatlamış.",
+          "baslangic": 2.24,
+          "bitis": 3.2
+        }
+      ]
+    },
+    "s06_c1": {
+      "sahne": 6,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Başını kaldırıyorsun. Bu Murat'ın koltuğu. Hani teyzeyi hiç görmemişti?",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s06_c1.mp3",
+      "sure": 5.76,
+      "kelimeler": [
+        {
+          "kelime": "Başını",
+          "baslangic": 0.0,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "kaldırıyorsun.",
+          "baslangic": 0.4,
+          "bitis": 1.72
+        },
+        {
+          "kelime": "Bu",
+          "baslangic": 1.76,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "Murat'ın",
+          "baslangic": 2.08,
+          "bitis": 2.48
+        },
+        {
+          "kelime": "koltuğu.",
+          "baslangic": 2.52,
+          "bitis": 3.467
+        },
+        {
+          "kelime": "Hani",
+          "baslangic": 3.493,
+          "bitis": 3.68
+        },
+        {
+          "kelime": "teyzeyi",
+          "baslangic": 3.76,
+          "bitis": 4.16
+        },
+        {
+          "kelime": "hiç",
+          "baslangic": 4.24,
+          "bitis": 4.4
+        },
+        {
+          "kelime": "görmemişti?",
+          "baslangic": 4.44,
+          "bitis": 5.76
+        }
+      ]
+    },
+    "s07_c1": {
+      "sahne": 7,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Koridorun karşısında Ayla uyanık. Elindeki çay bardağı titriyor. Gözü gözlükte.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s07_c1.mp3",
+      "sure": 6.16,
+      "kelimeler": [
+        {
+          "kelime": "Koridorun",
+          "baslangic": 0.0,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "karşısında",
+          "baslangic": 0.56,
+          "bitis": 1.28
+        },
+        {
+          "kelime": "Ayla",
+          "baslangic": 1.52,
+          "bitis": 1.84
+        },
+        {
+          "kelime": "uyanık.",
+          "baslangic": 1.92,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "Elindeki",
+          "baslangic": 2.88,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "çay",
+          "baslangic": 3.4,
+          "bitis": 3.6
+        },
+        {
+          "kelime": "bardağı",
+          "baslangic": 3.72,
+          "bitis": 4.0
+        },
+        {
+          "kelime": "titriyor.",
+          "baslangic": 4.08,
+          "bitis": 4.88
+        },
+        {
+          "kelime": "Gözü",
+          "baslangic": 5.12,
+          "bitis": 5.4
+        },
+        {
+          "kelime": "gözlükte.",
+          "baslangic": 5.44,
+          "bitis": 6.16
+        }
+      ]
+    },
+    "s08_c1": {
+      "sahne": 8,
+      "cumle": 1,
+      "konusan": "sen",
+      "metin": "Ellerin titriyor... Bir şey mi biliyorsun?",
+      "ses_id": "KP3X6rVkkKf1t9i4cXBg",
+      "model": "eleven_v4",
+      "ton": "whispering, urgent",
+      "hiz": 1.2,
+      "dosya": "s08_c1.mp3",
+      "sure": 2.48,
+      "kelimeler": [
+        {
+          "kelime": "Ellerin",
+          "baslangic": 0.216,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "titriyor...",
+          "baslangic": 0.48,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "Bir",
+          "baslangic": 1.467,
+          "bitis": 1.52
+        },
+        {
+          "kelime": "şey",
+          "baslangic": 1.56,
+          "bitis": 1.68
+        },
+        {
+          "kelime": "mi",
+          "baslangic": 1.76,
+          "bitis": 1.84
+        },
+        {
+          "kelime": "biliyorsun?",
+          "baslangic": 1.893,
+          "bitis": 2.48
+        }
+      ]
+    },
+    "s08_c2": {
+      "sahne": 8,
+      "cumle": 2,
+      "konusan": "ayla",
+      "metin": "Yok, ben... üşüdüm sadece.",
+      "ses_id": "vevaMEPHZ5tHlFtS3YPm",
+      "model": "eleven_v4",
+      "ton": "shaky, forced calm",
+      "hiz": 1.2,
+      "dosya": "s08_c2.mp3",
+      "sure": 2.96,
+      "kelimeler": [
+        {
+          "kelime": "Yok,",
+          "baslangic": 0.16,
+          "bitis": 0.76
+        },
+        {
+          "kelime": "ben...",
+          "baslangic": 0.96,
+          "bitis": 1.52
+        },
+        {
+          "kelime": "üşüdüm",
+          "baslangic": 1.76,
+          "bitis": 2.16
+        },
+        {
+          "kelime": "sadece.",
+          "baslangic": 2.24,
+          "bitis": 2.96
+        }
+      ]
+    },
+    "s09_c1": {
+      "sahne": 9,
+      "cumle": 1,
+      "konusan": "kerem",
+      "metin": "Abla, çayın soğumuş, tazeleyeyim mi? Sen de geç yerine bak, viraja giriyoruz.",
+      "ses_id": "WrMDp5vz8Set38RjtsX8",
+      "model": "eleven_v4",
+      "ton": "cheerful, nervous, talking fast",
+      "hiz": 1.2,
+      "dosya": "s09_c1.mp3",
+      "sure": 4.801,
+      "kelimeler": [
+        {
+          "kelime": "Abla,",
+          "baslangic": 0.081,
+          "bitis": 0.521
+        },
+        {
+          "kelime": "çayın",
+          "baslangic": 0.641,
+          "bitis": 0.881
+        },
+        {
+          "kelime": "soğumuş,",
+          "baslangic": 0.961,
+          "bitis": 1.441
+        },
+        {
+          "kelime": "tazeleyeyim",
+          "baslangic": 1.521,
+          "bitis": 2.001
+        },
+        {
+          "kelime": "mi?",
+          "baslangic": 2.081,
+          "bitis": 2.361
+        },
+        {
+          "kelime": "Sen",
+          "baslangic": 2.561,
+          "bitis": 2.721
+        },
+        {
+          "kelime": "de",
+          "baslangic": 2.761,
+          "bitis": 2.801
+        },
+        {
+          "kelime": "geç",
+          "baslangic": 2.881,
+          "bitis": 3.041
+        },
+        {
+          "kelime": "yerine",
+          "baslangic": 3.121,
+          "bitis": 3.361
+        },
+        {
+          "kelime": "bak,",
+          "baslangic": 3.481,
+          "bitis": 3.681
+        },
+        {
+          "kelime": "viraja",
+          "baslangic": 3.761,
+          "bitis": 4.081
+        },
+        {
+          "kelime": "giriyoruz.",
+          "baslangic": 4.134,
+          "bitis": 4.801
+        }
+      ]
+    },
+    "s09_c2": {
+      "sahne": 9,
+      "cumle": 2,
+      "konusan": "anlatici",
+      "metin": "Ayla başını cama çeviriyor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s09_c2.mp3",
+      "sure": 1.92,
+      "kelimeler": [
+        {
+          "kelime": "Ayla",
+          "baslangic": 0.0,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "başını",
+          "baslangic": 0.4,
+          "bitis": 0.72
+        },
+        {
+          "kelime": "cama",
+          "baslangic": 0.8,
+          "bitis": 1.04
+        },
+        {
+          "kelime": "çeviriyor.",
+          "baslangic": 1.12,
+          "bitis": 1.92
+        }
+      ]
+    },
+    "s10_c1": {
+      "sahne": 10,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Murat uyuyor. Uyanınca hazır bir yalanı olacak. Ayla korkuyor. Murat sizi birlikte görürse tamamen susar.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s10_c1.mp3",
+      "sure": 8.64,
+      "kelimeler": [
+        {
+          "kelime": "Murat",
+          "baslangic": 0.0,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "uyuyor.",
+          "baslangic": 0.48,
+          "bitis": 1.28
+        },
+        {
+          "kelime": "Uyanınca",
+          "baslangic": 1.36,
+          "bitis": 2.0
+        },
+        {
+          "kelime": "hazır",
+          "baslangic": 2.08,
+          "bitis": 2.32
+        },
+        {
+          "kelime": "bir",
+          "baslangic": 2.4,
+          "bitis": 2.48
+        },
+        {
+          "kelime": "yalanı",
+          "baslangic": 2.56,
+          "bitis": 2.84
+        },
+        {
+          "kelime": "olacak.",
+          "baslangic": 2.88,
+          "bitis": 3.76
+        },
+        {
+          "kelime": "Ayla",
+          "baslangic": 3.84,
+          "bitis": 4.08
+        },
+        {
+          "kelime": "korkuyor.",
+          "baslangic": 4.12,
+          "bitis": 5.16
+        },
+        {
+          "kelime": "Murat",
+          "baslangic": 5.2,
+          "bitis": 5.52
+        },
+        {
+          "kelime": "sizi",
+          "baslangic": 5.56,
+          "bitis": 5.76
+        },
+        {
+          "kelime": "birlikte",
+          "baslangic": 5.84,
+          "bitis": 6.24
+        },
+        {
+          "kelime": "görürse",
+          "baslangic": 6.32,
+          "bitis": 7.04
+        },
+        {
+          "kelime": "tamamen",
+          "baslangic": 7.12,
+          "bitis": 7.6
+        },
+        {
+          "kelime": "susar.",
+          "baslangic": 7.72,
+          "bitis": 8.64
+        }
+      ]
+    },
+    "s11_c1": {
+      "sahne": 11,
+      "cumle": 1,
+      "konusan": "anlatici",
+      "metin": "Aynada şoför yalnız yola bakıyor. O kapı artık kapalı. Önce kiminle konuşacaksın?",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "s11_c1.mp3",
+      "sure": 6.4,
+      "kelimeler": [
+        {
+          "kelime": "Aynada",
+          "baslangic": 0.0,
+          "bitis": 0.48
+        },
+        {
+          "kelime": "şoför",
+          "baslangic": 0.52,
+          "bitis": 0.96
+        },
+        {
+          "kelime": "yalnız",
+          "baslangic": 1.12,
+          "bitis": 1.44
+        },
+        {
+          "kelime": "yola",
+          "baslangic": 1.52,
+          "bitis": 1.76
+        },
+        {
+          "kelime": "bakıyor.",
+          "baslangic": 1.88,
+          "bitis": 2.72
+        },
+        {
+          "kelime": "O",
+          "baslangic": 2.8,
+          "bitis": 2.88
+        },
+        {
+          "kelime": "kapı",
+          "baslangic": 3.0,
+          "bitis": 3.2
+        },
+        {
+          "kelime": "artık",
+          "baslangic": 3.28,
+          "bitis": 3.6
+        },
+        {
+          "kelime": "kapalı.",
+          "baslangic": 3.68,
+          "bitis": 4.56
+        },
+        {
+          "kelime": "Önce",
+          "baslangic": 4.64,
+          "bitis": 4.88
+        },
+        {
+          "kelime": "kiminle",
+          "baslangic": 4.96,
+          "bitis": 5.28
+        },
+        {
+          "kelime": "konuşacaksın?",
+          "baslangic": 5.36,
+          "bitis": 6.4
+        }
+      ]
+    },
+    "kart": {
+      "sahne": 0,
+      "cumle": 0,
+      "konusan": "anlatici",
+      "metin": "Şimdi ne yapacaksın? A: Ayla'yla baş başa konuş. B: Murat'a doğrudan sor.",
+      "ses_id": "mF7tIc9VLrznhGooGjaT",
+      "model": "eleven_v4",
+      "ton": null,
+      "hiz": 1.2,
+      "dosya": "kart.mp3",
+      "sure": 6.72,
+      "kelimeler": [
+        {
+          "kelime": "Şimdi",
+          "baslangic": 0.0,
+          "bitis": 0.32
+        },
+        {
+          "kelime": "ne",
+          "baslangic": 0.36,
+          "bitis": 0.4
+        },
+        {
+          "kelime": "yapacaksın?",
+          "baslangic": 0.48,
+          "bitis": 1.36
+        },
+        {
+          "kelime": "A:",
+          "baslangic": 1.68,
+          "bitis": 2.4
+        },
+        {
+          "kelime": "Ayla'yla",
+          "baslangic": 2.44,
+          "bitis": 2.88
+        },
+        {
+          "kelime": "baş",
+          "baslangic": 2.96,
+          "bitis": 3.12
+        },
+        {
+          "kelime": "başa",
+          "baslangic": 3.2,
+          "bitis": 3.36
+        },
+        {
+          "kelime": "konuş.",
+          "baslangic": 3.44,
+          "bitis": 4.16
+        },
+        {
+          "kelime": "B:",
+          "baslangic": 4.48,
+          "bitis": 4.96
+        },
+        {
+          "kelime": "Murat'a",
+          "baslangic": 5.2,
+          "bitis": 5.6
+        },
+        {
+          "kelime": "doğrudan",
+          "baslangic": 5.72,
+          "bitis": 6.08
+        },
+        {
+          "kelime": "sor.",
+          "baslangic": 6.16,
+          "bitis": 6.72
+        }
+      ]
+    }
+  }
+}
