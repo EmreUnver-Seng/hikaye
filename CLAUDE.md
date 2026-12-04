@@ -19,18 +19,18 @@ Platform: **macOS (Apple Silicon)** ana cihaz + **Windows** ikinci cihaz. Proje 
 - Bir iş bitince yeni oturum **açma**; sıradaki adımı söyle, oturumu kullanıcı açar.
 
 ## Kuralların yeri (tek kaynak, karar 2026-12-01)
-Her kural tek yerde yazılır, diğer dosyalar yalnız oraya işaret eder: **genel kural** (her hikâye) → bu dosya; **hikâyeye özel** → `hikaye.md`; **sayısal değer** (süre, boyut, renk, sınır) → ilgili `kod/*.py` başındaki sabit; **adım ve komut** → `KULLANIM.md` (kural tekrarlamaz). Yeni kural eklerken kapsamı (genel / hikâyeye özel / geçici istisna) kullanıcıya sorulur ve yanına yazılır.
+Her kural tek yerde yazılır, diğer dosyalar yalnız oraya işaret eder: **genel kural** (her hikâye) → bu dosya; **hikâyeye özel** → o hikâyenin `hikaye.md`'si; **sayısal değer** (süre, boyut, renk, sınır) → ilgili `kod/*.py` başındaki sabit; **adım ve komut** → `KULLANIM.md` (kural tekrarlamaz). Yeni kural eklerken kapsamı (genel / hikâyeye özel / geçici istisna) kullanıcıya sorulur ve yanına yazılır.
 
 ## Alınmış kararlar
 - **Araçlar:** Claude (senaryo; **API kullanılmaz**, Claude Code üzerinden Pro aboneliğiyle), Gemini **uygulaması** (görsel; **API kullanılmaz**, ücretli olduğu için. Görseller uygulamada elle üretilir, kod prompt'u hazırlar ve dosyayı yerleştirir), ElevenLabs (seslendirme; istenirse efekt ve müzik).
 - **Çalışma şekli:** Yarı otomatik. Kod tekrar eden işleri yapar (API çağrıları, dosya indirme ve adlandırma, montaj, altyazı, durum kaydı). Yaratıcı kararları kullanıcı verir.
 - **Görsel stil:** 2B karakterler (koyu kontur, iki tonlu gölge, orta detay), 2.5D sahneler (derinlik mekândan gelir). Prompt metninin **tek kaynağı** `kod/gorsel.py` (`STIL`, `SAHNE_DERINLIK`, `SAHNE_ISIK`); stil değişikliği orada yapılır, başka dosyaya kopyalanmaz. Referans sırası: karakterler, sonra `karakterler/stil-sahne.png` (sahne) ya da `karakterler/stil.png` (karakter sayfası, seçim kartı). Karakter görünüşü ve mekân/palet `hikaye.md`'den otomatik okunur.
 - **Format:** Dikey 9:16, bölüm başına 45–90 sn, 8–12 sahne, altyazılı.
-- **Hikâye:** Henüz yok. Yeni hikâye `hikaye.md` şablonuna yazılır. Hedef: pipeline'ı hikâyeden bağımsız bir video motoruna çevirmek.
+- **Hikâyeler:** Henüz yok. Her hikâye kendi klasöründe: `hikayeler/<ad>/` (`hikayeler/_sablon/` kopyalanarak başlanır). Kod hiçbir hikâyeye bağlı değil; hikâye klasörünü senaryo yolundan bulur. Hedef: hikâyeden bağımsız bir video motoru.
 
 ## Bir bölümün akışı (kullanıcının gözünden)
 Adımlar sohbetten yürütülür: kullanıcı "görselleri hazırla", "sesleri üret", "3. sahneyi b ile önizle" der, Claude ilgili modülü çalıştırır (komutlar: `KULLANIM.md`). Hedef: bölüm başına 20–40 dk.
-1. **Senaryo:** "Bölüm N'in senaryosunu yaz" → Claude `hikaye.md` ve `durum.json`'dan `bolumler/bolum_NN/senaryo.json` yazar. Başlamadan önce önceki bölümün oy sonucunun açılışa eklenip eklenmeyeceğini sorar. **Kontrol noktası:** kullanıcı okur, düzenler.
+1. **Senaryo:** "Bölüm N'in senaryosunu yaz" → Claude hikâyenin `hikaye.md` ve `durum.json`'ından `hikayeler/<ad>/bolumler/bolum_NN/senaryo.json` yazar. Başlamadan önce önceki bölümün oy sonucunun açılışa eklenip eklenmeyeceğini sorar. **Kontrol noktası:** kullanıcı okur, düzenler.
 2. **Görsel:** `gorsel.py` istekleri hazırlar; kullanıcı Gemini uygulamasında üretir, Claude `--yerlestir` ile yerleştirir (varyant `b`/`c` isteğe bağlı).
 3. **Ses:** `ses.py`. **Kontrol noktası:** kullanıcı dinler, gerekirse tek cümleyi yeniden ürettirir.
 4. **Montaj:** `montaj.py` → `video.mp4`.
@@ -52,7 +52,7 @@ Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyey
 ## Üretim ve yayın standartları (rehberden, kalıcı)
 Tam metin: `docs/rehber/secmeli-hikaye-rehberi-2026-11-26.pdf`. Yayın, oylama, metrik ve kontrol listesinin özeti beyin kasasında (`🏰 300-Projects/AI-Hikaye-Videolari/Yayin-Sureci.md`).
 - **Kurgu:** Ekranda her 2–3 sn'de bir şey değişir. Zoom yönü sırayla değişir. Gerilimde kısa kesmeler + ses vuruşu. İlk 0.5 sn sessiz olmaz.
-- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Renkler hikâyeye özeldir (`hikaye.md`); karaktere özel konuşma rengi yok. ı/ş/ğ kontrol edilir.
+- **Altyazı:** büyük, kalın, 2–4 kelime; alt %20 ve sağ kenar boş. Renkler hikâyeye özeldir (`hikaye.md` → "Altyazı ve kart renkleri": Vurgu, Zemin; yazılmazsa `kod/montaj.py` varsayılanı); karaktere özel konuşma rengi yok. ı/ş/ğ kontrol edilir.
 - **Ses:** sesler sezon boyunca sabit; hız 1.2 (ElevenLabs `speed`; İngilizce ölçü olan 160–180 kelime/dk Türkçeye uymuyor, kulakla seçildi 2026-11-28); kanca cümlesi ayrı üretilip en iyisi seçilir; her sahnede en az bir ortam sesi; ikilem anında aynı 2 sn'lik "imza sesi" (henüz yok).
 	- **İkilem kartı:** Anlatıcının okuması bitene kadar (+1.5 sn) ekranda kalır; A solda, B sağda (renk ayrımı yok); altta "Yorumlara A ya da B yaz"; ayrı "takip et" kartı yok.
 - **Görsel kontrol:** AI hatası (el, göz, eriyen yazı) olan varyant seçilmez.
@@ -64,13 +64,17 @@ Tam metin: `docs/rehber/secmeli-hikaye-rehberi-2026-11-26.pdf`. Yayın, oylama, 
 ```
 hikaye-projesi/
 ├── .env                  # ELEVENLABS_API_KEY (git'e EKLENMEZ)
-├── hikaye.md             # dünya, ton, karakter tarifleri, ana olay örgüsü, dallanma noktaları
-├── durum.json            # bölüm özetleri + kazanan seçimler
-├── varliklar/            # fontlar/ (altyazı fontu, OFL), ambiyans/ (mekân döngüleri, CC0)
-├── karakterler/          # referans görseller (karakter sayfaları) + sesler.json (konuşan → ElevenLabs ses ID)
-├── bolumler/bolum_01/    # senaryo.json, gorseller/, sesler/, video.mp4
+├── hikayeler/
+│   ├── _sablon/          # yeni hikâye için kopyalanır
+│   └── <ad>/             # bir hikâye
+│       ├── hikaye.md     # dünya, ton, karakterler, mekânlar, renkler, bölüm sayısı, olay örgüsü
+│       ├── durum.json    # kazanan seçimler
+│       ├── karakterler/  # referans görseller, stil.png, stil-sahne.png, sesler.json (konuşan → ses ID)
+│       └── bolumler/bolum_01/   # senaryo.json, gorseller/, sesler/, video.mp4, kapak.png
+├── varliklar/            # ortak: fontlar/ (OFL), ambiyans/ (mekân döngüleri, CC0; tüm hikâyeler)
 └── kod/
-    ├── hikaye.py         # hikaye.md'yi okur (karakter, mekân)
+    ├── hikaye.py         # hikâye klasörünü bulur; hikaye.md'yi okur (karakter, mekân, renk)
+    ├── test_veri/        # testlerin uydurma örnek hikâyesi (hikâye klasörü düzeninde)
     ├── senaryo.py        # senaryo.json şemasını doğrular (ileride: claude -p ile üretim)
     ├── gorsel.py         # görsel istekleri + yerleştirme (Gemini uygulaması, elle)
     ├── ses.py            # ElevenLabs (cümle sesleri + kelime zamanlamaları)
@@ -80,10 +84,10 @@ hikaye-projesi/
 
 ## Modüller
 Hepsi tamam; her biri tek başına çalışır, ayrıntı ve seçenekler dosyanın başındaki açıklamada. Testler `python kod/test_<modül>.py`.
-- `hikaye.py`: hikâyeye özel her şeyi (karakter ve mekân kimlikleri, görünüş, mekân tarifi) `hikaye.md`'den okur; kodda hikâyeye özel sabit yok. Testler `kod/test_veri/` altındaki uydurma örnek hikâyeyi kullanır (`HIKAYE_MD`).
-- `senaryo.py`: şemayı doğrular, diğer modüller `senaryo_yukle(yol)` kullanır. `python kod/senaryo.py bolumler/bolum_NN/senaryo.json`
+- `hikaye.py`: senaryo yolundan hikâye klasörünü bulur (`hikaye.md`'yi içeren ilk üst klasör); hikâyeye özel her şeyi (karakter ve mekân kimlikleri, görünüş, mekân tarifi, renkler, bölüm sayısı) `hikaye.md`'den okur (`<!-- -->` yorumları okunmaz); kodda hikâyeye özel sabit yok. Testler `kod/test_veri/` altındaki uydurma örnek hikâyeyi kullanır (`HIKAYE_MD`).
+- `senaryo.py`: şemayı doğrular, diğer modüller `senaryo_yukle(yol)` kullanır. `python kod/senaryo.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json`
 - `gorsel.py`: Gemini istekleri + yerleştirme. `... --durum`
-- `ses.py`: ElevenLabs cümle sesleri, kelime zamanlamaları, kart okuması; ses eşlemesi `karakterler/sesler.json`. `... --kuru`
+- `ses.py`: ElevenLabs cümle sesleri, kelime zamanlamaları, kart okuması; ses eşlemesi hikâyenin `karakterler/sesler.json`'ı. `... --kuru`
 - `montaj.py`: video, altyazı, kanca yazısı, kart, ambiyans, -14 LUFS. `... --sahne 3` → `onizleme.mp4`, tam bölüm → `video.mp4`
 - `kapak.py`: Reels kapağı. `ambiyans_hazirla.py`: yeni mekân döngüsü. `kurulum_kontrol.py`, `test_anahtarlar.py`: cihaz kurulumu.
 - Orkestrasyon yok (`yeni_bolum.py` kaldırıldı 2026-12-01): adımları Claude sohbetten çalıştırır; kazanan seçim `durum.json`'a sohbette girilir.

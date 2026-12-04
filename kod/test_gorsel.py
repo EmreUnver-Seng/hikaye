@@ -13,7 +13,7 @@ import tempfile
 import time
 from pathlib import Path
 import os  # noqa: E402
-os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "hikaye.md")
 
 KOD = Path(__file__).resolve().parent
 KOK = KOD.parent
@@ -44,7 +44,7 @@ from gorsel import (  # noqa: E402
     _sahneye,
 )
 
-HIKAYE = (KOD / "test_veri" / "ornek_hikaye.md").read_text(encoding="utf-8")
+HIKAYE = (KOD / "test_veri" / "hikaye.md").read_text(encoding="utf-8")
 FFMPEG = shutil.which("ffmpeg") and shutil.which("ffprobe")
 
 
@@ -234,7 +234,7 @@ def test_en_yeni_gorseller():
 
 def test_cli_durum():
     sonuc = subprocess.run(
-        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolum_01" / "senaryo.json"),
+        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"),
          "--durum"], capture_output=True, encoding="utf-8", errors="replace")
     assert sonuc.returncode == 0, sonuc.stdout + sonuc.stderr
     assert "Sahne 1" in sonuc.stdout, sonuc.stdout
@@ -242,7 +242,7 @@ def test_cli_durum():
 
 def test_cli_yanlis_hedef():
     sonuc = subprocess.run(
-        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolum_01" / "senaryo.json"),
+        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"),
          "--yerlestir", "bilinmeyen", "x.png"], capture_output=True, encoding="utf-8", errors="replace")
     assert sonuc.returncode == 1
     assert "bilinmeyen" in sonuc.stdout, sonuc.stdout
@@ -287,7 +287,7 @@ def test_ikinci_dosya_bozuksa_hicbir_sey_yazilmaz():
 
 def test_cli_rakam_olmayan_sayi():
     sonuc = subprocess.run(
-        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolum_01" / "senaryo.json"),
+        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"),
          "--yerlestir", "³", "x.png"], capture_output=True, encoding="utf-8", errors="replace")
     assert sonuc.returncode == 1
     assert "Traceback" not in sonuc.stderr, sonuc.stderr
@@ -306,7 +306,7 @@ def test_cli_onay_sorusunda_girdi_yok():
         ortam = dict(os.environ, USERPROFILE=str(ev), HOME=str(ev))
         sonuc = subprocess.run(
             [sys.executable, str(KOD / "gorsel.py"),
-             str(KOD / "test_veri" / "bolum_01" / "senaryo.json"), "--yerlestir", "8"],
+             str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"), "--yerlestir", "8"],
             capture_output=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, env=ortam)
         assert sonuc.returncode == 1, sonuc.stdout
         assert "Traceback" not in sonuc.stderr, sonuc.stderr
@@ -373,7 +373,7 @@ def test_istekler_stil_referansi_sona_eklenir():
 def test_cli_stil_yerlestir_kimlik_kabul():
     """'stil' geçerli hedef; olmayan dosyada Türkçe 'bulunamadı' hatası."""
     sonuc = subprocess.run(
-        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolum_01" / "senaryo.json"),
+        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"),
          "--yerlestir", "stil", "olmayan_dosya.png", "--yeniden"],
         capture_output=True, encoding="utf-8", errors="replace")
     assert sonuc.returncode == 1
@@ -575,7 +575,7 @@ def test_secenege_yerlestir_cercevesiz_kesmez():
 
 def test_cli_secenek_iki_dosya_hata():
     sonuc = subprocess.run(
-        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolum_01" / "senaryo.json"),
+        [sys.executable, str(KOD / "gorsel.py"), str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json"),
          "--yerlestir", "secenekA", "x.png", "y.png"],
         capture_output=True, encoding="utf-8", errors="replace")
     assert sonuc.returncode == 1

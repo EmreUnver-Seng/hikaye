@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 import os  # noqa: E402
-os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "hikaye.md")
 from types import SimpleNamespace
 
 KOD = Path(__file__).resolve().parent
@@ -21,7 +21,6 @@ sys.path.insert(0, str(KOD))
 from elevenlabs.core.api_error import ApiError  # noqa: E402
 
 from ses import (  # noqa: E402
-    SES_HARITASI,
     SesHatasi,
     dosya_adi,
     eksik_sesler,
@@ -115,7 +114,7 @@ def calistir(klasor, istemci, cevap="e", **kw):
 # --- Görev 1: ses eşlemesi ---
 
 def test_harita_gecerli():
-    h = ses_haritasi_yukle(KOD / "test_veri" / "sesler.json")
+    h = ses_haritasi_yukle(KOD / "test_veri" / "karakterler" / "sesler.json")
     assert h["model"] == "eleven_v4", h
     assert h["sesler"]["anlatici"] == "ID_ANLATICI", h
 
@@ -447,7 +446,7 @@ def test_onayda_iptal():
 
 
 def test_cli_arguman_hatalari():
-    senaryo = str(KOD / "test_veri" / "bolum_01" / "senaryo.json")
+    senaryo = str(KOD / "test_veri" / "bolumler" / "bolum_01" / "senaryo.json")
     for argv in ([senaryo, "--cumle", "3"], [senaryo, "--cumle", "a.b"],
                  [senaryo, "--sahne", "1", "--cumle", "1.1"]):
         try:
@@ -472,7 +471,7 @@ def test_harita_hiz():
     for kotu in (1.5, 0.5, "1.2", True):
         hata_bekle(lambda k=kotu: ses_haritasi_dogrula(
             {"model": "eleven_v4", "sesler": {}, "hiz": k}), "hiz")
-    assert ses_haritasi_yukle(KOD / "test_veri" / "sesler.json")["hiz"] == 1.2
+    assert ses_haritasi_yukle(KOD / "test_veri" / "karakterler" / "sesler.json")["hiz"] == 1.2
 
 
 def test_istek_metni():

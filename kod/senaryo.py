@@ -1,11 +1,11 @@
 """Senaryo dosyasını (senaryo.json) doğrular.
 
 Kullanım:
-    python kod/senaryo.py bolumler/bolum_01/senaryo.json
+    python kod/senaryo.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json
 
 Diğer modüllerden:
     from senaryo import senaryo_yukle
-    veri = senaryo_yukle(Path("bolumler/bolum_01/senaryo.json"))
+    veri = senaryo_yukle(Path("hikayeler/<ad>/bolumler/bolum_01/senaryo.json"))
 
 Şema (sınırlar ve kimlikler aşağıdaki sabitlerde):
     {"bolum": 4, "baslik": "...", "kanca": "en fazla 6 kelime",
@@ -131,13 +131,14 @@ def _kelime_sayisi(metin):
     return len(metin.split())
 
 
-def dogrula(veri, klasor_adi=None):
+def dogrula(veri, klasor_adi=None, hikaye_metni=None):
     """Senaryo verisini doğrular. (hatalar, uyarilar) döndürür; ikisi de Türkçe mesaj listesi.
 
     klasor_adi verilirse ("bolum_03" gibi) bölüm numarasıyla eşleştiği kontrol edilir.
-    Karakter ve mekân kimlikleri hikaye.md'den (hikaye.HIKAYE_YOLU) okunur.
+    Karakter ve mekân kimlikleri hikaye_metni'nden (hikaye.md içeriği) okunur; verilmezse
+    hikaye.HIKAYE_YOLU kullanılır.
     """
-    metin = hikaye.hikaye_metni()
+    metin = hikaye.hikaye_metni() if hikaye_metni is None else hikaye_metni
     d = _Denetci()
     d.karakterler = hikaye.karakter_kimlikleri(metin)
     d.mekanlar = hikaye.mekan_kimlikleri(metin)
@@ -381,6 +382,14 @@ def secenek_gorseli(deger):
     return deger.get("gorsel") if isinstance(deger, dict) else None
 
 
+def _senaryonun_hikayesi(yol):
+    """Senaryonun ait olduğu hikâyenin hikaye.md metni; hikâye klasörü dışındaysa None."""
+    try:
+        return hikaye.hikaye_metni(hikaye.hikaye_klasoru(yol))
+    except hikaye.HikayeHatasi:
+        return None  # ör. geçici test dosyası: varsayılan hikâye (hikaye.HIKAYE_YOLU)
+
+
 def senaryo_yukle(yol):
     """Dosyayı okur ve doğrular. Geçerliyse veriyi döndürür, değilse SenaryoHatasi fırlatır.
 
@@ -408,7 +417,11 @@ def senaryo_yukle(yol):
         raise SenaryoHatasi(["JSON okunamadı: dosyada aşırı büyük bir sayı veya "
                              "çok derin iç içe yapı var."])
 
-    hatalar, _ = dogrula(veri, yol.parent.name)
+    metin = _senaryonun_hikayesi(yol)
+    if metin is None and hikaye.HIKAYE_YOLU is None:
+        raise SenaryoHatasi([f"{yol} bir hikâye klasöründe değil (üst klasörlerde hikaye.md yok). "
+                             "Beklenen: hikayeler/<ad>/bolumler/bolum_NN/senaryo.json"])
+    hatalar, _ = dogrula(veri, yol.parent.name, metin)
     if hatalar:
         raise SenaryoHatasi(hatalar)
     return veri
@@ -431,7 +444,7 @@ def _json_hatasi(e):
 
 def main(argv):
     if len(argv) != 1:
-        print("Kullanım: python kod/senaryo.py bolumler/bolum_NN/senaryo.json")
+        print("Kullanım: python kod/senaryo.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json")
         return 1
     yol = Path(argv[0])
     try:
@@ -442,7 +455,7 @@ def main(argv):
             print(f"  - {h}")
         return 1
 
-    _, uyarilar = dogrula(veri, yol.parent.name)
+    _, uyarilar = dogrula(veri, yol.parent.name, _senaryonun_hikayesi(yol))
     cumleler = [c for s in veri["sahneler"] for c in s["cumleler"]]
     kelime = sum(_kelime_sayisi(c["metin"]) for c in cumleler)
     konusanlar = sorted({c["konusan"] for c in cumleler})

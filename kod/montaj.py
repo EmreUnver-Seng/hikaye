@@ -12,10 +12,10 @@ Senaryo sırayla gezilir (zamanlama.json'daki eski kayıtlar yok sayılır), cü
 süreleri mp3'lerin gerçek uzunluğundan (ffprobe) alınır.
 
 Kullanım:
-    python kod/montaj.py bolumler/bolum_01/senaryo.json                 # tam bölüm → video.mp4
-    python kod/montaj.py bolumler/bolum_01/senaryo.json --sahne 3       # önizleme → onizleme.mp4
-    python kod/montaj.py bolumler/bolum_01/senaryo.json --sahne 1-3 --varyant 1=b,3=c
-    python kod/montaj.py bolumler/bolum_01/senaryo.json --kuru          # render yok, yalnızca plan
+    python kod/montaj.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json                 # tam bölüm → video.mp4
+    python kod/montaj.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --sahne 3       # önizleme → onizleme.mp4
+    python kod/montaj.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --sahne 1-3 --varyant 1=b,3=c
+    python kod/montaj.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --kuru          # render yok, yalnızca plan
 
 """
 
@@ -33,6 +33,7 @@ from pathlib import Path
 from PIL import ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hikaye import HikayeHatasi, hikaye_klasoru, hikaye_metni, renkler  # noqa: E402
 from senaryo import (SenaryoHatasi, kart_okuma_metni, kelime_kok,  # noqa: E402
                      secenek_gorseli, secenek_metni, senaryo_yukle)
 from ses import KART, SesHatasi, dosya_adi, kayitlari_yukle  # noqa: E402
@@ -57,8 +58,10 @@ HARFLER = ("a", "b", "c")
 GRUP_KELIME = 4
 GRUP_KARAKTER = 22
 CUMLE_SONU_PAYI = 0.3  # cümlenin son kelimesi bittikten sonra altyazının kalma süresi
+# Renkler: aşağıdaki değerler varsayılandır; hikâye kendi renklerini hikaye.md'de verir
+# ("Altyazı ve kart renkleri": Vurgu, Zemin) ve montaj/kapak başında tema_uygula() ile geçerli olur.
 BEYAZ = "&H00FFFFFF&"
-VURGU = "&H002DB8E8&"  # hardal sarısı #E8B82D (ASS: &HAABBGGRR)
+VURGU = "&H002DB8E8&"  # varsayılan vurgu #E8B82D (ASS: &HAABBGGRR)
 KART_GECIKME = 0.25  # kart içeriği (soru, kartlar, yazılar) bu kadar sonra belirmeye başlar
 KART_BELIRME = 0.4   # belirme (fade in) süresi: kararma, kartlar ve yazılar birlikte
 _FAD = f"\\fad({round(KART_BELIRME * 1000)},0)"
@@ -79,8 +82,8 @@ KART_GEN, KART_YUK = 450, 640       # her seçenek kartı
 KART_XLER = (60, 570)                # A solda, B sağda
 KART_Y = 760
 KART_YARICAP = 36
-KART_KENAR = 4                       # hardal sarısı kenar çizgisi kalınlığı
-KART_ZEMIN = ((13, 16, 32), 220)     # koyu lacivert, ~%86 opak (RGB, alfa 0–255)
+KART_KENAR = 4                       # vurgu rengi kenar çizgisi kalınlığı
+KART_ZEMIN = ((13, 16, 32), 220)     # varsayılan zemin #0D1020, ~%86 opak (RGB, alfa 0–255)
 KART_VURGU_RGB = (232, 184, 45)      # #E8B82D
 KART_GORSEL = 410                    # seçenek görseli kare kenarı
 KART_IC_PAY = 20                     # kart kenarı ile görsel arası
@@ -97,8 +100,8 @@ SECENEK_HARFLERI = ("A", "B")
 SAAT_BOYUT = 420                    # kare katman kenarı (px)
 SAAT_X, SAAT_Y = (GEN - SAAT_BOYUT) // 2, 190   # üst-orta
 SAAT_YARICAP = 196                  # kadran yarıçapı
-SAAT_KENAR = 9                      # hardal sarısı çember kalınlığı
-SAAT_ZEMIN = ((13, 16, 32), 225)    # koyu lacivert, kart zeminiyle aynı ton
+SAAT_KENAR = 9                      # vurgu rengi çember kalınlığı
+SAAT_ZEMIN = ((13, 16, 32), 225)    # kart zeminiyle aynı ton
 SAAT_MUREKKEP = KART_VURGU_RGB      # çentikler, ibreler, çember
 SAAT_YELKOVAN = (165, 9)            # uzunluk, kalınlık (px)
 SAAT_AKREP = (105, 15)
@@ -583,8 +586,24 @@ def _kose_mesafesi(yaricap):
             f"st(2,hypot(max(ld(0),0),max(ld(1),0))+min(max(ld(0),ld(1)),0)-{yaricap})")
 
 
-def kutu_filtresi(gen, yuk, yaricap, zemin, kenar=0, kenar_rgb=KART_VURGU_RGB):
+def tema_uygula(renk):
+    """Hikâyenin renklerini ({"vurgu": (r, g, b), "zemin": (r, g, b)}) geçerli kılar.
+
+    Verilmeyen renk varsayılanda kalır. Kapak da aynı renkleri kullanır (montaj.VURGU).
+    """
+    global VURGU, KART_VURGU_RGB, SAAT_MUREKKEP, KART_ZEMIN, SAAT_ZEMIN
+    if "vurgu" in renk:
+        r, g, b = renk["vurgu"]
+        KART_VURGU_RGB = SAAT_MUREKKEP = (r, g, b)
+        VURGU = f"&H00{b:02X}{g:02X}{r:02X}&"
+    if "zemin" in renk:
+        KART_ZEMIN = (tuple(renk["zemin"]), KART_ZEMIN[1])
+        SAAT_ZEMIN = (tuple(renk["zemin"]), SAAT_ZEMIN[1])
+
+
+def kutu_filtresi(gen, yuk, yaricap, zemin, kenar=0, kenar_rgb=None):
     """Yuvarlak köşeli, yarı saydam (isteğe bağlı kenarlı) kutu üreten tek karelik kaynak."""
+    kenar_rgb = kenar_rgb or KART_VURGU_RGB
     (r, g, b), alfa = zemin
     d = _kose_mesafesi(yaricap)
     kanallar = []
@@ -935,7 +954,7 @@ def montajla(veri, klasor, sahneler, varyantlar, kuru=False, sure_olc=ses_suresi
 def main(argv):
     sys.stdout.reconfigure(encoding="utf-8")
     ayr = argparse.ArgumentParser(description="Bölüm videosunu birleştirir (ffmpeg).")
-    ayr.add_argument("senaryo", help="bolumler/bolum_NN/senaryo.json")
+    ayr.add_argument("senaryo", help="hikayeler/<ad>/bolumler/bolum_NN/senaryo.json")
     ayr.add_argument("--sahne", help="yalnızca bu sahneler (önizleme): 3 veya 1-3")
     ayr.add_argument("--varyant", help="sahne görsel varyantı (varsayılan a): 3=b,5=c")
     ayr.add_argument("--kuru", action="store_true", help="video üretme, yalnızca planı göster")
@@ -951,8 +970,12 @@ def main(argv):
     try:
         sahneler = sahne_secimi(args.sahne, veri)
         varyantlar = varyant_secimi(args.varyant, veri)
+        tema_uygula(renkler(hikaye_metni(hikaye_klasoru(yol))))
         print(f"Bölüm {veri['bolum']}: {veri['baslik']}")
         cikti = montajla(veri, yol.parent, sahneler, varyantlar, kuru=args.kuru)
+    except HikayeHatasi as e:
+        print(f"Montaj yapılamadı: {e}")
+        return 1
     except MontajHatasi as e:
         print("Montaj yapılamadı:")
         for h in e.hatalar:

@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 import os  # noqa: E402
-os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "hikaye.md")
 
 KOD = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOD))

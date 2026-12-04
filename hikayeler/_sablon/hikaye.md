@@ -1,6 +1,6 @@
 # Seri Adı
 
-<!-- Yeni hikâye için şablon. Başlık (# Seri Adı) kapakta seri adı olarak kullanılır. -->
+<!-- Yeni hikâye: bu klasörü hikayeler/<ad>/ olarak kopyala. Başlık (# Seri Adı) kapakta seri adı olarak kullanılır. -->
 
 ## Tür ve ton
 - **Bölüm sayısı:** <!-- sezon uzunluğu; son bölümde seçenek olmaz -->
@@ -15,6 +15,9 @@
 <!-- - Mekân adı: renkler (aynı adlı mekânın tarifine eklenir) -->
 
 ### Altyazı ve kart renkleri
+<!-- Yazılmazsa kod/montaj.py'deki varsayılanlar kullanılır.
+- Vurgu: #E8B82D   (okunan kelime, kart kenarı ve harfleri, saat)
+- Zemin: #0D1020   (kart ve saat zemini) -->
 
 ## Karakterler
 - **Görünüş** satırı her görsel prompt'una otomatik girer: yalnızca beden, yüz, saç ve giyilenler yazılır.

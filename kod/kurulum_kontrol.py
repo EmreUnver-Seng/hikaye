@@ -71,7 +71,7 @@ def main() -> None:
     satir(bool(shutil.which("git")), "git")
 
     # Proje dosyaları
-    for dosya in ["CLAUDE.md", "KULLANIM.md", "hikaye.md", "requirements.txt", ".gitignore", ".gitattributes"]:
+    for dosya in ["CLAUDE.md", "KULLANIM.md", "requirements.txt", ".gitignore", ".gitattributes"]:
         satir((KOK / dosya).exists(), f"Dosya: {dosya}", cozum="git pull")
 
     # .env

@@ -9,14 +9,14 @@ kullanılmaz). Bu modül:
      secenek_A.png / secenek_B.png olarak 1080×1080 kare yerleştirir.
 
 Kullanım:
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json                  # istekler + durum
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --karakter <kimlik>  # karakter sayfası isteği
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --stil-sahne <mekan>  # sahne stili örneği isteği
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir 3 [dosya ...]
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir <kimlik> [dosya]
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir stil-sahne [dosya]
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir secenekA [dosya]
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json                  # istekler + durum
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --karakter <kimlik>  # karakter sayfası isteği
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --stil-sahne <mekan>  # sahne stili örneği isteği
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --yerlestir 3 [dosya ...]
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --yerlestir <kimlik> [dosya]
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --yerlestir stil-sahne [dosya]
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --yerlestir secenekA [dosya]
+    python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --durum
 
 Dosya verilmezse İndirilenler klasöründeki en yeni görseller önerilir.
 """
@@ -29,8 +29,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hikaye import (Karakter, hikaye_metni, karakter_kimlikleri,  # noqa: E402,F401
-                    karakter_tarifleri, mekan_tarifleri)
+from hikaye import (HikayeHatasi, Karakter, hikaye_klasoru,  # noqa: E402,F401
+                    hikaye_metni, karakter_kimlikleri, karakter_tarifleri, mekan_tarifleri)
 from senaryo import (SenaryoHatasi, secenek_gorseli,  # noqa: E402
                      secenek_metni, senaryo_yukle)
 
@@ -249,13 +249,17 @@ def oran_uyarisi(gen, yuk, hedef=(HEDEF_GEN, HEDEF_YUK)):
 
 # --- İstekler ve durum metinleri ---
 
-def _senaryo_komutu(veri):
-    return f"python kod/gorsel.py bolumler/bolum_{veri['bolum']:02d}/senaryo.json"
+def _senaryo_komutu(veri, kok=None):
+    """Bölümün gorsel.py komutu; kok (hikâye klasörü) proje içindeyse yolu ondan kurar."""
+    yol = Path("bolumler") / f"bolum_{veri['bolum']:02d}" / "senaryo.json"
+    if kok and Path(kok).resolve().is_relative_to(KOK):
+        yol = Path(kok).resolve().relative_to(KOK) / yol
+    return f"python kod/gorsel.py {yol.as_posix()}"
 
 
 def istekler_metni(veri, karakterler, kok, mekanlar=None):
     """Bölümün tüm sahneleri için markdown istek listesi."""
-    komut = _senaryo_komutu(veri)
+    komut = _senaryo_komutu(veri, kok)
     satirlar = [
         f"# Bölüm {veri['bolum']}: {veri['baslik']} — görsel istekleri",
         "",
@@ -484,10 +488,10 @@ def _sahneye(veri, gorseller, no, dosyalar, yeniden):
             print(f"  ! {uyari}")
 
 
-def _karaktere(kimlik, dosyalar, yeniden):
+def _karaktere(kok, kimlik, dosyalar, yeniden):
     if len(dosyalar) > 1:
         raise GorselHatasi("Karakter referansı için tek dosya ver.")
-    hedef = referans_yolu(KOK, kimlik)
+    hedef = referans_yolu(kok, kimlik)
     if hedef.exists() and not yeniden:
         raise GorselHatasi(f"karakterler/{kimlik}.png zaten var. Değiştirmek için --yeniden ekle.")
     kaynak = _dosyalari_sec(dosyalar, 1)[0]
@@ -521,7 +525,7 @@ def _secenege(veri, gorseller, harf, dosyalar, yeniden):
 def main(argv):
     ayristirici = argparse.ArgumentParser(
         prog="gorsel.py", description="Görsel istekleri hazırlar ve görselleri yerleştirir.")
-    ayristirici.add_argument("senaryo", help="bolumler/bolum_NN/senaryo.json")
+    ayristirici.add_argument("senaryo", help="hikayeler/<ad>/bolumler/bolum_NN/senaryo.json")
     grup = ayristirici.add_mutually_exclusive_group()
     grup.add_argument("--karakter", metavar="KIMLIK", help="karakter sayfası isteğini göster")
     grup.add_argument("--stil-sahne", metavar="MEKAN",
@@ -546,25 +550,29 @@ def main(argv):
     gorseller = senaryo.parent / "gorseller"
 
     try:
+        try:
+            hk = hikaye_klasoru(senaryo)
+        except HikayeHatasi as e:
+            raise GorselHatasi(str(e))
+        metin = hikaye_metni(hk)
         if args.yerlestir:
             hedef, dosyalar = args.yerlestir[0], args.yerlestir[1:]
             if hedef.isascii() and hedef.isdecimal():
                 _sahneye(veri, gorseller, int(hedef), dosyalar, args.yeniden)
             elif secenek_hedefi(hedef):
                 _secenege(veri, gorseller, secenek_hedefi(hedef), dosyalar, args.yeniden)
-            elif hedef in karakter_kimlikleri() or hedef in (STIL_KIMLIK, SAHNE_STIL_KIMLIK):
-                _karaktere(hedef, dosyalar, args.yeniden)
+            elif hedef in karakter_kimlikleri(metin) or hedef in (STIL_KIMLIK, SAHNE_STIL_KIMLIK):
+                _karaktere(hk, hedef, dosyalar, args.yeniden)
             else:
                 raise GorselHatasi(f"Bilinmeyen hedef '{hedef}': sahne numarası, karakter "
-                                   f"kimliği ({', '.join(karakter_kimlikleri())}), '{STIL_KIMLIK}', "
+                                   f"kimliği ({', '.join(karakter_kimlikleri(metin))}), '{STIL_KIMLIK}', "
                                    f"'{SAHNE_STIL_KIMLIK}' ya da secenekA/secenekB olmalı.")
             return 0
         if args.durum:
             print(f"Bölüm {veri['bolum']} görselleri ({gorseller}):")
-            print(durum_metni(veri, gorseller, KOK))
+            print(durum_metni(veri, gorseller, hk))
             return 0
 
-        metin = hikaye_metni()
         if not metin:
             raise GorselHatasi("hikaye.md bulunamadı ya da boş.")
         tarifler = karakter_tarifleri(metin)
@@ -572,19 +580,19 @@ def main(argv):
             if args.karakter not in tarifler:
                 raise GorselHatasi(f"'{args.karakter}' tarifi hikaye.md'de yok. "
                                    f"Kimlikler: {', '.join(sorted(tarifler))}.")
-            stil_var = referans_yolu(KOK, STIL_KIMLIK).exists()
-            eski_var = referans_yolu(KOK, args.karakter).exists()
+            stil_var = referans_yolu(hk, STIL_KIMLIK).exists()
+            eski_var = referans_yolu(hk, args.karakter).exists()
             refler = ([f"karakterler/{STIL_KIMLIK}.png"] if stil_var else []) + \
                 ([f"karakterler/{args.karakter}.png"] if eski_var else [])
             ek = f" sırayla {', '.join(refler)} dosyalarını ekle," if refler else ""
             print(f"Gemini uygulamasında yeni sohbet aç,{ek} bu prompt'u yapıştır, 3 aday üret:\n")
             print(karakter_promptu(tarifler[args.karakter], stil_var, eski_var))
             yeniden = " --yeniden" if eski_var else ""
-            print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri)} "
+            print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri, hk)} "
                   f"--yerlestir {args.karakter} [dosya]{yeniden}")
             return 0
         if args.stil_sahne:
-            stil_var = referans_yolu(KOK, STIL_KIMLIK).exists()
+            stil_var = referans_yolu(hk, STIL_KIMLIK).exists()
             ek = f" karakterler/{STIL_KIMLIK}.png dosyasını ekle," if stil_var else ""
             print(f"Gemini uygulamasında yeni sohbet aç,{ek} bu prompt'u yapıştır, 3 aday üret:\n")
             mekanlar = mekan_tarifleri(metin)
@@ -592,18 +600,18 @@ def main(argv):
                 raise GorselHatasi(f"'{args.stil_sahne}' mekânı hikaye.md'de yok. "
                                    f"Kimlikler: {', '.join(mekanlar) or '-'}.")
             print(sahne_stili_promptu(mekanlar[args.stil_sahne], stil_var))
-            yeniden = " --yeniden" if referans_yolu(KOK, SAHNE_STIL_KIMLIK).exists() else ""
-            print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri)} "
+            yeniden = " --yeniden" if referans_yolu(hk, SAHNE_STIL_KIMLIK).exists() else ""
+            print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri, hk)} "
                   f"--yerlestir {SAHNE_STIL_KIMLIK} [dosya]{yeniden}")
             return 0
 
-        metin = istekler_metni(veri, tarifler, KOK, mekan_tarifleri(metin))
+        metin = istekler_metni(veri, tarifler, hk, mekan_tarifleri(metin))
         gorseller.mkdir(parents=True, exist_ok=True)
         (gorseller / "istekler.md").write_text(metin, encoding="utf-8")
         print(metin)
         print(f"Kaydedildi: {gorseller / 'istekler.md'}\n")
         print("Durum:")
-        print(durum_metni(veri, gorseller, KOK))
+        print(durum_metni(veri, gorseller, hk))
         return 0
     except GorselHatasi as e:
         print(f"✗ {e}")

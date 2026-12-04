@@ -5,10 +5,15 @@
 
 | Ne oldu? | Nereye yazılır? |
 |---|---|
-| Hikâye kararı (tür, karakter, olay örgüsü) | `hikaye.md` |
+| Hikâye kararı (tür, karakter, olay örgüsü) | `hikayeler/<ad>/hikaye.md` |
 | Yol haritasında bir adım bitti | `CLAUDE.md` |
-| Bölüm yayınlandı, kazanan seçim belli oldu | `durum.json` |
+| Bölüm yayınlandı, kazanan seçim belli oldu | `hikayeler/<ad>/durum.json` |
 | Aklına bir fikir geldi | `fikirler.md` |
+
+## Yeni hikâye başlatma
+- [ ] `hikayeler/_sablon/` klasörünü `hikayeler/<ad>/` olarak kopyala (ad: küçük harf, boşluksuz, ör. `gece-vardiyasi`)
+- [ ] `hikaye.md`'yi doldur: seri adı, bölüm sayısı, mekânlar (`kimlik`), karakterler (`Referans:` satırı kimliği verir), renkler
+- [ ] Karakter sayfaları ve stil örnekleri `gorsel.py --karakter` / `--stil-sahne` ile; sesler `karakterler/sesler.json`'a
 
 ## Nerede ne yapılır?
 
@@ -51,19 +56,19 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] "X kazandı, durum.json'a işle ve Bölüm N'in senaryosunu yaz"
 - [ ] Önceki bölümün oy sonucu açılışa eklensin mi? Karar ver
 - [ ] Senaryoyu VS Code'da oku ve düzelt (kurallar: `CLAUDE.md` → Senaryo yazım kuralları, `hikaye.md`)
-- [ ] Karakter referansı eksikse: `python kod/gorsel.py bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`. Var olan sayfayı stile uydurmak için de aynı komut: eski çizim kimlik, `stil.png` tarz olarak eklenir, sonra `--yerlestir <kimlik> --yeniden`. Kişisiz sahne örneği: `--stil-sahne` → `--yerlestir stil-sahne --yeniden`
-- [ ] `python kod/gorsel.py bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.
+- [ ] Karakter referansı eksikse: `python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json --karakter <kimlik>` → Gemini uygulamasında üret → `--yerlestir <kimlik>`. Var olan sayfayı stile uydurmak için de aynı komut: eski çizim kimlik, `stil.png` tarz olarak eklenir, sonra `--yerlestir <kimlik> --yeniden`. Kişisiz sahne örneği: `--stil-sahne` → `--yerlestir stil-sahne --yeniden`
+- [ ] `python kod/gorsel.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json` → `gorseller/istekler.md`'deki her sahne için Gemini uygulamasında bir görsel üret, indir → `--yerlestir <sahne no>` (dosya verilmezse İndirilenler'deki en yeni görseli önerir). Gerektiğinde alternatif dosyaları aynı komuta ekleyebilirsin.
 - [ ] `--durum` ile eksik sahne kalmadığını kontrol et
-- [ ] Yeni bir karakter ilk kez konuşacaksa: önce kısa bir dinleme denemesiyle ses seç, `karakterler/sesler.json`'a ekle
-- [ ] `python kod/ses.py bolumler/bolum_NN/senaryo.json --kuru` → kaç karakter harcanacak, kota yetiyor mu?
-- [ ] `python kod/ses.py bolumler/bolum_NN/senaryo.json` → onayla (e), sesleri dinle; beğenmediğin cümle için `--cumle S.C` (ör. `--cumle 3.2`), kart okuması için `--kart`
-- [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --sahne 3` → tek sahne önizlemesi (`onizleme.mp4`); beğenmediğin görsel için `--varyant 3=b`
-- [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --varyant 3=b,5=c` → tam bölüm (`video.mp4`). Önce `--kuru` ile süreyi gör.
+- [ ] Yeni bir karakter ilk kez konuşacaksa: önce kısa bir dinleme denemesiyle ses seç, hikâyenin `karakterler/sesler.json`'ına ekle
+- [ ] `python kod/ses.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json --kuru` → kaç karakter harcanacak, kota yetiyor mu?
+- [ ] `python kod/ses.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json` → onayla (e), sesleri dinle; beğenmediğin cümle için `--cumle S.C` (ör. `--cumle 3.2`), kart okuması için `--kart`
+- [ ] `python kod/montaj.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json --sahne 3` → tek sahne önizlemesi (`onizleme.mp4`); beğenmediğin görsel için `--varyant 3=b`
+- [ ] `python kod/montaj.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json --varyant 3=b,5=c` → tam bölüm (`video.mp4`). Önce `--kuru` ile süreyi gör.
 - [ ] Yeni bir mekân ilk kez geçiyorsa (ör. `orman`): freesound'da CC0 kayıt bul → `python kod/ambiyans_hazirla.py kaynak.mp3 orman --bas <sn> --sure 100` → `varliklar/ambiyans/KAYNAKLAR.md`'ye ekle
-- [ ] `python kod/kapak.py bolumler/bolum_NN/senaryo.json` → `kapak.png` (arka plan için `--gorsel 4=b`)
+- [ ] `python kod/kapak.py hikayeler/<ad>/bolumler/bolum_NN/senaryo.json` → `kapak.png` (arka plan için `--gorsel 4=b`)
 - [ ] Videoyu telefonda izle
 - [ ] Yükle: **AI etiketi** + anket
-- [ ] `bolumler/` klasörünü yedekle (iCloud / harici disk)
+- [ ] `hikayeler/` klasörünü yedekle (iCloud / harici disk)
 - [ ] Oturumu arşivle
 
 ## Sık kullanılan komutlar
@@ -80,7 +85,7 @@ git status                                 # neler değişti?
 - İki cihazda aynı anda değişiklik yapma.
 - `.env` git'te yoktur: anahtarlar şifre yöneticisinde (Apple Şifreler) dursun.
 - Stil örnekleri: `karakterler/stil.png` (karakter sayfası ve seçim kartı tarzı) ve `karakterler/stil-sahne.png` (kişisiz boş mekân; sahne derinliği ve ışık; `--stil-sahne <mekan>` ile istenir). Varsa isteklerde otomatik listelenir; yeni hikâye için yeniden üretilir.
-- Bölüm sesleri (`bolumler/*/sesler/`, ~2 MB/bölüm) git'e girer: diğer cihazda `git pull` yeter, yeniden seslendirmek (kredi) gerekmez.
+- Bölüm sesleri (`hikayeler/*/bolumler/*/sesler/`, ~2 MB/bölüm) git'e girer: diğer cihazda `git pull` yeter, yeniden seslendirmek (kredi) gerekmez.
 - Diğer üretilen medya (görseller, video) git'te yoktur: iCloud Drive'daki `hikaye-medya` klasörüne yedekle. Proje klasörünün tamamını iCloud'a koyma.
 
 ## Windows'ta ilk kurulum (bir kez)

@@ -6,11 +6,11 @@ Seçim kartı da anlatıcıya okutulur (soru + seçenekler) → sesler/kart.mp3.
 Var olan ve değişmemiş cümleler atlanır; her harcamadan önce kota gösterilip onay istenir.
 
 Kullanım:
-    python kod/ses.py bolumler/bolum_01/senaryo.json              # eksik ve değişen cümleler
-    python kod/ses.py bolumler/bolum_01/senaryo.json --sahne 3    # yalnızca 3. sahne
-    python kod/ses.py bolumler/bolum_01/senaryo.json --cumle 3.2  # tek cümleyi yeniden üret
-    python kod/ses.py bolumler/bolum_01/senaryo.json --kart       # seçim kartı okumasını yeniden üret
-    python kod/ses.py bolumler/bolum_01/senaryo.json --kuru       # hiçbir şey üretmeden say
+    python kod/ses.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json              # eksik ve değişen cümleler
+    python kod/ses.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --sahne 3    # yalnızca 3. sahne
+    python kod/ses.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --cumle 3.2  # tek cümleyi yeniden üret
+    python kod/ses.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --kart       # seçim kartı okumasını yeniden üret
+    python kod/ses.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json --kuru       # hiçbir şey üretmeden say
 
 """
 
@@ -23,12 +23,12 @@ from collections import namedtuple
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hikaye import karakter_kimlikleri  # noqa: E402
+from hikaye import HikayeHatasi, hikaye_klasoru, hikaye_metni, karakter_kimlikleri  # noqa: E402
 from senaryo import (ANLATICI, SenaryoHatasi, kart_okuma_metni,  # noqa: E402
                      senaryo_yukle)
 
 KOK = Path(__file__).resolve().parent.parent
-SES_HARITASI = KOK / "karakterler" / "sesler.json"
+# Ses eşlemesi hikâyeye özeldir: <hikâye klasörü>/karakterler/sesler.json
 ZAMANLAMA = "zamanlama.json"
 SES_BICIMI = "mp3_44100_128"
 DIL = "tr"
@@ -56,7 +56,7 @@ class SesHatasi(Exception):
 
 # --- Ses eşlemesi ---
 
-def ses_haritasi_dogrula(veri):
+def ses_haritasi_dogrula(veri, karakterler=None):
     """sesler.json içeriğini doğrular, {"model": str, "sesler": {kimlik: id}} döndürür."""
     if not isinstance(veri, dict):
         raise SesHatasi("sesler.json bir JSON nesnesi ({...}) olmalı.")
@@ -69,7 +69,7 @@ def ses_haritasi_dogrula(veri):
     if not isinstance(sesler, dict):
         hatalar.append("sesler.json: 'sesler' alanı {konusan: {\"id\": ...}} biçiminde olmalı.")
     else:
-        bilinenler = (ANLATICI, *karakter_kimlikleri())
+        bilinenler = (ANLATICI, *(karakter_kimlikleri() if karakterler is None else karakterler))
         for kimlik, deger in sesler.items():
             if kimlik not in bilinenler:
                 hatalar.append(f"sesler.json: bilinmeyen konuşan '{kimlik}' "
@@ -89,7 +89,7 @@ def ses_haritasi_dogrula(veri):
     return {"model": model.strip(), "sesler": harita, "hiz": float(hiz)}
 
 
-def ses_haritasi_yukle(yol):
+def ses_haritasi_yukle(yol, karakterler=None):
     yol = Path(yol)
     if not yol.is_file():
         raise SesHatasi(f"Ses eşlemesi bulunamadı: {yol}")
@@ -97,7 +97,7 @@ def ses_haritasi_yukle(yol):
         veri = json.loads(yol.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise SesHatasi(f"{yol}: JSON okunamadı (satır {e.lineno}, sütun {e.colno}).") from e
-    return ses_haritasi_dogrula(veri)
+    return ses_haritasi_dogrula(veri, karakterler)
 
 
 # --- Kelime zamanlaması ---
@@ -361,7 +361,7 @@ def seslendir(veri, klasor, harita, istemci, sahne=None, cumle=None, kuru=False,
     eksik = eksik_sesler(isler)
     if eksik:
         yaz(f"✗ Şu konuşanların sesi yok: {', '.join(eksik)}")
-        yaz("  karakterler/sesler.json'a ekle, ör.: \"<kimlik>\": {\"id\": \"<ses ID>\", \"ad\": \"<ad>\"}")
+        yaz("  <hikâye>/karakterler/sesler.json'a ekle, ör.: \"<kimlik>\": {\"id\": \"<ses ID>\", \"ad\": \"<ad>\"}")
         yaz("  (Yeni karakter için önce kısa bir dinleme denemesiyle ses seç.) Hiçbir şey üretilmedi.")
         return 1
 
@@ -460,7 +460,7 @@ def _istemci_olustur():
 def main(argv):
     ayristirici = argparse.ArgumentParser(
         prog="ses.py", description="Senaryodaki cümleleri ElevenLabs ile seslendirir.")
-    ayristirici.add_argument("senaryo", type=Path, help="bolumler/bolum_NN/senaryo.json")
+    ayristirici.add_argument("senaryo", type=Path, help="hikayeler/<ad>/bolumler/bolum_NN/senaryo.json")
     kapsam = ayristirici.add_mutually_exclusive_group()
     kapsam.add_argument("--sahne", type=int, help="yalnızca bu sahne")
     kapsam.add_argument("--cumle", type=_cumle_numarasi,
@@ -479,7 +479,12 @@ def main(argv):
             print(f"  - {h}")
         return 1
     try:
-        harita = ses_haritasi_yukle(SES_HARITASI)
+        try:
+            hk = hikaye_klasoru(args.senaryo)
+        except HikayeHatasi as e:
+            raise SesHatasi(str(e))
+        harita = ses_haritasi_yukle(hk / "karakterler" / "sesler.json",
+                                    karakter_kimlikleri(hikaye_metni(hk)))
         return seslendir(veri, args.senaryo.parent / "sesler", harita, _istemci_olustur(),
                          sahne=args.sahne, cumle=args.cumle, kuru=args.kuru, kart=args.kart)
     except SesHatasi as e:

@@ -10,9 +10,9 @@ içinde kalır. Arka plan, bölümün bir sahne görselidir (varsayılan: sahne 
 Seçenek metni önceki bölümün senaryo.json'undaki ikilemden gelir.
 
 Kullanım:
-    python kod/kapak.py bolumler/bolum_01/senaryo.json                # → kapak.png
-    python kod/kapak.py bolumler/bolum_02/senaryo.json --gorsel 4=b   # sahne 4, varyant b
-    python kod/kapak.py bolumler/bolum_02/senaryo.json --onceki A     # durum.json yerine elle
+    python kod/kapak.py hikayeler/<ad>/bolumler/bolum_01/senaryo.json                # → kapak.png
+    python kod/kapak.py hikayeler/<ad>/bolumler/bolum_02/senaryo.json --gorsel 4=b   # sahne 4, varyant b
+    python kod/kapak.py hikayeler/<ad>/bolumler/bolum_02/senaryo.json --onceki A     # durum.json yerine elle
 """
 
 import argparse
@@ -26,9 +26,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from senaryo import SenaryoHatasi, secenek_metni, senaryo_yukle  # noqa: E402
-from montaj import FONT_ADI, FONT_DOSYASI, FONT_KLASORU, GEN, YUK, VURGU, BEYAZ  # noqa: E402
+import montaj  # noqa: E402  (renkler: montaj.VURGU, hikâyeye göre tema_uygula ile değişir)
+from hikaye import HikayeHatasi, hikaye_klasoru, hikaye_metni, renkler  # noqa: E402
+from montaj import FONT_ADI, FONT_DOSYASI, FONT_KLASORU, GEN, YUK, BEYAZ  # noqa: E402
 
-KOK = Path(__file__).resolve().parent.parent
 GUVENLI_UST, GUVENLI_ALT = 240, 1680  # profil ızgarası (3:4) bu aralığı gösterir
 
 
@@ -78,14 +79,14 @@ def ass_metni(seri, bolum, baslik, secim=None):
     olaylar = [
         olay("Golge", bant.format(a="50", b=90, y1=-200, y2=620, g=GEN), 0),
         olay("Golge", bant.format(a="40", b=110, y1=1260, y2=YUK + 200, g=GEN), 0),
-        olay("Seri", f"{{\\pos(540,330)\\c{VURGU}}}{_ass_metin(tr_buyuk(seri))}"),
+        olay("Seri", f"{{\\pos(540,330)\\c{montaj.VURGU}}}{_ass_metin(tr_buyuk(seri))}"),
         olay("Bolum", f"{{\\pos(540,470)}}BÖLÜM {bolum}"),
         olay("Baslik", f"{{\\pos(540,1470)}}{_ass_metin(tr_buyuk(baslik))}"),
     ]
     if secim:
         harf, metin = secim
         olaylar.append(olay("Not", f"{{\\pos(540,1590)}}Seçilen yol: "
-                                   f"{{\\c{VURGU}}}{harf}{{\\c{BEYAZ}}} · {_ass_metin(metin)}"))
+                                   f"{{\\c{montaj.VURGU}}}{harf}{{\\c{BEYAZ}}} · {_ass_metin(metin)}"))
     return "\n".join([
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {GEN}", f"PlayResY: {YUK}",
         "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
@@ -142,13 +143,16 @@ def main(argv=None):
         veri = senaryo_yukle(a.senaryo)
         klasor = a.senaryo.resolve().parent
         bolum = veri["bolum"]
-        seri = seri_adi((KOK / "hikaye.md").read_text(encoding="utf-8"))
+        hk = hikaye_klasoru(a.senaryo)
+        hikaye_md = hikaye_metni(hk)
+        seri = seri_adi(hikaye_md)
+        montaj.tema_uygula(renkler(hikaye_md))
 
         secim = None
         if bolum > 1:
             harf = a.onceki
             if not harf:
-                durum_yolu = KOK / "durum.json"
+                durum_yolu = hk / "durum.json"
                 durum = (json.loads(durum_yolu.read_text(encoding="utf-8"))
                          if durum_yolu.exists() else None)
                 harf = onceki_secim(durum, bolum)
@@ -165,7 +169,7 @@ def main(argv=None):
         cikti = klasor / "kapak.png"
         kapak_uret(arka, ass_metni(seri, bolum, veri["baslik"], secim), cikti)
         print(f"Kapak hazır: {cikti}")
-    except (KapakHatasi, SenaryoHatasi) as h:
+    except (KapakHatasi, SenaryoHatasi, HikayeHatasi) as h:
         print(f"Hata: {h}", file=sys.stderr)
         return 1
     return 0

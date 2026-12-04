@@ -7,11 +7,12 @@ __pycache__/
 *.pyc
 
 # Üretilen büyük dosyalar (görsel, ses, video)
-bolumler/*/gorseller/
+hikayeler/*/bolumler/*/gorseller/
 # Bölüm sesleri (sesler/) git'e girer: cihaz değiştirince yeniden seslendirmek (kredi) gerekmesin.
 # Yalnızca ses seçme denemeleri dışarıda kalır.
-bolumler/*/sesler/deneme/
-bolumler/*/*.mp4
+hikayeler/*/bolumler/*/sesler/deneme/
+hikayeler/*/bolumler/*/*.mp4
+kod/test_veri/bolumler/*/gorseller/
 
 # macOS
 .DS_Store

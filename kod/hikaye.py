@@ -1,6 +1,8 @@
-"""hikaye.md'den hikâyeye özel kimlikleri ve tarifleri okur.
+"""Hikâye klasörünü bulur; hikaye.md'den hikâyeye özel kimlikleri, tarifleri ve renkleri okur.
 
-Pipeline hiçbir hikâyeye bağlı değildir: karakterler ve mekânlar yalnızca hikaye.md'den gelir.
+Pipeline hiçbir hikâyeye bağlı değildir. Her hikâye kendi klasöründedir:
+    hikayeler/<ad>/hikaye.md, durum.json, karakterler/ (görseller, sesler.json), bolumler/bolum_NN/
+Modüller senaryo yolundan hikâye klasörünü bulur (hikaye.md'yi içeren ilk üst klasör).
 
 Biçim:
     ### <Ad> (<rol>)
@@ -14,6 +16,10 @@ Biçim:
 
     ### Renk paleti
     - <Mekân adı>: renkler                   (aynı adlı mekânın tarifine eklenir)
+
+    ### Altyazı ve kart renkleri
+    - Vurgu: #E8B82D                         (okunan kelime, kart kenarı ve harfleri, saat)
+    - Zemin: #0D1020                         (kart ve saat zemini)
 """
 
 import os
@@ -22,16 +28,39 @@ from collections import namedtuple
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
-# HIKAYE_MD ortam değişkeni başka bir dosya gösterebilir (testler örnek hikâye kullanır).
-HIKAYE_YOLU = Path(os.environ.get("HIKAYE_MD") or KOK / "hikaye.md")
+HIKAYELER = KOK / "hikayeler"
+# Senaryo yolu verilmeden çağrılan doğrulamalar için hikâye (testler örnek hikâyeyi gösterir).
+HIKAYE_YOLU = Path(os.environ["HIKAYE_MD"]) if os.environ.get("HIKAYE_MD") else None
+
+
+class HikayeHatasi(Exception):
+    """Kullanıcıya Türkçe gösterilecek hata."""
+
+
+def hikaye_klasoru(yol):
+    """Senaryo (ya da hikâyedeki herhangi bir dosya) yolundan hikâye klasörü."""
+    yol = Path(yol).resolve()
+    for klasor in (yol, *yol.parents):
+        if (klasor / "hikaye.md").is_file():
+            return klasor
+    raise HikayeHatasi(f"{yol} bir hikâye klasöründe değil (üst klasörlerde hikaye.md yok). "
+                       "Beklenen: hikayeler/<ad>/bolumler/bolum_NN/senaryo.json")
 
 Karakter = namedtuple("Karakter", "ad gorunus")
 
 
 def hikaye_metni(yol=None):
-    """hikaye.md metni; dosya yoksa boş yazı."""
-    yol = Path(yol or HIKAYE_YOLU)
-    return yol.read_text(encoding="utf-8") if yol.exists() else ""
+    """hikaye.md metni, yorumlar çıkarılmış (yol: dosya ya da hikâye klasörü); yoksa boş yazı."""
+    yol = yol or HIKAYE_YOLU
+    if yol is None:
+        return ""
+    yol = Path(yol)
+    if yol.is_dir():
+        yol = yol / "hikaye.md"
+    if not yol.exists():
+        return ""
+    # <!-- ... --> yorumları (şablon notları, örnekler) okunmaz.
+    return re.sub(r"<!--.*?-->", "", yol.read_text(encoding="utf-8"), flags=re.DOTALL)
 
 
 def karakter_tarifleri(metin):
@@ -89,3 +118,22 @@ def bolum_sayisi(metin=None):
     eslesme = re.search(r"^- \*\*Bölüm sayısı:\*\*\s*(\d+)", hikaye_metni() if metin is None else metin,
                         flags=re.MULTILINE)
     return int(eslesme.group(1)) if eslesme else None
+
+
+def _hex_rgb(deger):
+    deger = deger.strip().lstrip("#")
+    return tuple(int(deger[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def renkler(metin):
+    """'Altyazı ve kart renkleri' bölümünden {"vurgu": (r, g, b), "zemin": (r, g, b)}.
+
+    Yazılmayan renk sözlükte olmaz; montaj o renk için varsayılanı (kod/montaj.py) kullanır.
+    """
+    sonuc = {}
+    bolum = _bolum_metni(metin, "Altyazı ve kart renkleri")
+    for ad, anahtar in (("Vurgu", "vurgu"), ("Zemin", "zemin")):
+        eslesme = re.search(rf"^- {ad}:\s*(#[0-9A-Fa-f]{{6}})\b", bolum, flags=re.MULTILINE)
+        if eslesme:
+            sonuc[anahtar] = _hex_rgb(eslesme.group(1))
+    return sonuc

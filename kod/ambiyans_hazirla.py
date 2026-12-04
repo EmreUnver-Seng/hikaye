@@ -17,7 +17,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hikaye import mekan_kimlikleri  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "varliklar" / "ambiyans"
@@ -41,8 +40,7 @@ def main(argv):
     sys.stdout.reconfigure(encoding="utf-8")
     ayr = argparse.ArgumentParser(description="Ambiyans kaydını döngüye hazırlar.")
     ayr.add_argument("kaynak")
-    ayr.add_argument("mekan", choices=mekan_kimlikleri() or None,
-                     help="hikaye.md'deki mekân kimliği")
+    ayr.add_argument("mekan", help="mekân kimliği (hikaye.md'deki gibi; kütüphane tüm hikâyelerde ortak)")
     ayr.add_argument("--bas", type=float, default=0.0, help="kesit başlangıcı (sn)")
     ayr.add_argument("--sure", type=float, default=100.0, help="döngü uzunluğu (sn)")
     args = ayr.parse_args(argv)
