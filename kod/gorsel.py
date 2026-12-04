@@ -10,10 +10,10 @@ kullanılmaz). Bu modül:
 
 Kullanım:
     python kod/gorsel.py bolumler/bolum_01/senaryo.json                  # istekler + durum
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --karakter riza  # karakter sayfası isteği
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --stil-sahne     # sahne stili örneği isteği
+    python kod/gorsel.py bolumler/bolum_01/senaryo.json --karakter <kimlik>  # karakter sayfası isteği
+    python kod/gorsel.py bolumler/bolum_01/senaryo.json --stil-sahne <mekan>  # sahne stili örneği isteği
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir 3 [dosya ...]
-    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir riza [dosya]
+    python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir <kimlik> [dosya]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir stil-sahne [dosya]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --yerlestir secenekA [dosya]
     python kod/gorsel.py bolumler/bolum_01/senaryo.json --durum
@@ -26,11 +26,12 @@ import re
 import shutil
 import subprocess
 import sys
-from collections import namedtuple
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from senaryo import (KARAKTERLER, SenaryoHatasi, secenek_gorseli,  # noqa: E402
+from hikaye import (Karakter, hikaye_metni, karakter_kimlikleri,  # noqa: E402,F401
+                    karakter_tarifleri, mekan_tarifleri)
+from senaryo import (SenaryoHatasi, secenek_gorseli,  # noqa: E402
                      secenek_metni, senaryo_yukle)
 
 KOK = Path(__file__).resolve().parent.parent
@@ -48,9 +49,9 @@ STIL = ("Stil: 2 boyutlu dijital çizgi film illüstrasyonu (yetişkinlere yöne
         "kıvrımlarında ve sakal gibi ayrıntılarda orta seviyede detay. Yarı gerçekçi oranlar, "
         "ifadeli yüzler. Fotogerçekçi değil; karakterler 3B render değil.")
 YAZI_YOK = "Görselde yazı, altyazı, konuşma balonu veya filigran olmasın."
-SAHNE_YAZI = ("Tabela, koltuk numarası gibi yazılar yalnızca sahne tarifinde açıkça geçiyorsa "
+SAHNE_YAZI = ("Tabela, numara gibi yazılar yalnızca sahne tarifinde açıkça geçiyorsa "
               "çizilir.")
-SAHNE_ESYA = ("Karakterlerin elde taşıdığı eşyalar (çanta, telefon, tablet, zarf vb.) yalnızca "
+SAHNE_ESYA = ("Karakterlerin elde taşıdığı eşyalar (çanta, telefon, kitap vb.) yalnızca "
               "sahne tarifinde geçiyorsa çizilir; referans görselde olsalar da eklenmez.")
 SAHNE_ISIK = "Loş, sinematik ışık; mekânın ışık rengi karakterlerin üzerine de düşer."
 SAHNE_DERINLIK = (
@@ -59,17 +60,6 @@ SAHNE_DERINLIK = (
     "karakterlerin bulunduğu orta planı ve arka planı ayır. Sahneye uygunsa "
     "yakındaki bir öğeyle kadrajı çerçevele ve uzak planı hafifçe yumuşat."
 )
-# Otobüs sahnelerinde koltuk yönü (Gemini "karşılıklı/yan koltuk" çiziyordu). Soyut "yolculuk
-# yönüne bakar" yetmiyor: kameranın iki yönde ne gördüğü açıkça yazılır, Sahne satırından sonra gelir.
-OTOBUS_KOLTUK = (
-    "Koltuk yönü (kesin kural): Otobüsün bütün koltukları uçak koltukları gibi sıra sıra "
-    "dizilir ve hepsi aynı yöne, otobüsün önüne (şoför camına) bakar. Karşılıklı, yan dönük "
-    "ya da birbirine bakan koltuk, masa veya kanepe yok. Kamera öne bakıyorsa önündeki "
-    "koltukların ekranlı arkalıkları görünür; kamera arkaya bakıyorsa bütün koltukların "
-    "oturma yüzü ve oturanların yüzü kameraya döner. Oturan biri yandakine ya da koridordakine "
-    "bakıyorsa koltuğu değil, yalnız başını ve omzunu çevirir."
-)
-KOLTUKLU_MEKANLAR = {"otobus"}
 SAHNE_STIL_KIMLIK = "stil-sahne"
 STIL_KIMLIK = "stil"  # karakterler/stil.png: yalnızca çizim tarzı örneği
 
@@ -78,31 +68,11 @@ def _stil_satiri(sira):
     return (f"Ekteki {sira}. görsel yalnızca çizim tarzı ve detay seviyesi için örnektir: "
             "içindeki kişiyi, kıyafeti, mekânı ve renkleri kullanma.")
 
-Karakter = namedtuple("Karakter", "ad gorunus")
-
-
 class GorselHatasi(Exception):
     """Kullanıcıya Türkçe gösterilecek hata."""
 
 
 # --- Tarifler ve prompt ---
-
-def karakter_tarifleri(hikaye_metni):
-    """hikaye.md'deki karakter bölümlerinden {kimlik: Karakter} sözlüğü çıkarır.
-
-    Kimlik '- **Referans:** `karakterler/<kimlik>.png`' satırından, görünüş
-    '- **Görünüş:**' satırından, ad başlıktaki parantezden önceki kısımdan alınır.
-    """
-    tarifler = {}
-    for bolum in re.split(r"^### ", hikaye_metni, flags=re.MULTILINE)[1:]:
-        baslik = bolum.splitlines()[0]
-        kimlik = re.search(r"\*\*Referans:\*\*\s*`karakterler/(\w+)\.png`", bolum)
-        gorunus = re.search(r"^- \*\*Görünüş:\*\*\s*(.+)$", bolum, flags=re.MULTILINE)
-        if kimlik and gorunus:
-            ad = baslik.split("(")[0].strip()
-            tarifler[kimlik.group(1)] = Karakter(ad, gorunus.group(1).replace("**", "").strip())
-    return tarifler
-
 
 def referans_yolu(kok, kimlik):
     return Path(kok) / "karakterler" / f"{kimlik}.png"
@@ -110,46 +80,6 @@ def referans_yolu(kok, kimlik):
 
 def eksik_referanslar(kimlikler, kok):
     return [k for k in kimlikler if not referans_yolu(kok, k).exists()]
-
-
-# hikaye.md'de mekân kimliği → ("Mekânlar" maddesinin adı, "Renk paleti" satırının adı)
-MEKAN_BASLIKLARI = {
-    "otobus": ("Otobüsün içi", "Otobüs içi"),
-    "tesis": ("Gece tesisi", "Tesis"),
-    "istasyon": ("Benzin istasyonu", "Dış mekân"),
-    "dis": (None, "Dış mekân"),
-}
-
-
-def _bolum_metni(hikaye_metni, baslik):
-    """'### <baslik>' ile başlayan bölümün metni (bir sonraki ##/### başlığına kadar)."""
-    eslesme = re.search(rf"^### {re.escape(baslik)}.*?$(.*?)(?=^#{{2,3}} |\Z)",
-                        hikaye_metni, flags=re.MULTILINE | re.DOTALL)
-    return eslesme.group(1) if eslesme else ""
-
-
-def mekan_tarifleri(hikaye_metni):
-    """hikaye.md'den {mekan kimliği: tarif} sözlüğü (mekân maddesi + renk paleti satırı)."""
-    maddeler = {}
-    for ad, tarif in re.findall(r"^\d+\.\s+\*\*(.+?):\*\*\s*(.+)$",
-                                _bolum_metni(hikaye_metni, "Mekânlar"), flags=re.MULTILINE):
-        # Parantez içleri yazar notudur ("(kurgusal)", "(ipucu olarak kullanılır)"); prompt'a girmez.
-        temiz = re.sub(r"\s*\([^)]*\)", "", tarif.replace("**", ""))
-        maddeler[ad.split("(")[0].strip()] = temiz.strip()
-    paletler = dict(re.findall(r"^- (.+?):\s*(.+)$",
-                               _bolum_metni(hikaye_metni, "Renk paleti"), flags=re.MULTILINE))
-    tarifler = {}
-    for kimlik, (madde, palet) in MEKAN_BASLIKLARI.items():
-        parcalar = []
-        if madde and madde in maddeler:
-            parcalar.append(f"{madde}: {maddeler[madde]}")
-        elif not madde:
-            parcalar.append("Gece, dış mekân.")
-        if palet in paletler:
-            parcalar.append(f"Renkler: {paletler[palet].strip()}")
-        if len(parcalar) > (0 if madde else 1):
-            tarifler[kimlik] = " ".join(parcalar)
-    return tarifler
 
 
 def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_stili=False):
@@ -181,11 +111,6 @@ def sahne_promptu(sahne, karakterler, stil_var=False, mekanlar=None, *, sahne_st
     if mekan and mekanlar and mekan in mekanlar:
         satirlar.append(f"Mekân: {mekanlar[mekan]}")
     satirlar.append(f"Sahne: {sahne['gorsel']}")
-    if mekan in KOLTUKLU_MEKANLAR:
-        koltuk = OTOBUS_KOLTUK
-        if sahne_stili:
-            koltuk += f" Koltuk düzeni ve yönü ekteki {stil_sirasi}. görseldeki gibidir."
-        satirlar.append(koltuk)
     if sahne["karakterler"]:
         satirlar.append(SAHNE_ESYA)
     satirlar.append("Sahne tarifindeki poz, hareket ve bakış yönüne birebir uy; "
@@ -232,32 +157,24 @@ def karakter_promptu(karakter, stil_var=False, eski_var=False):
 
 
 def sahne_stili_promptu(mekan_tarifi=None, stil_var=False):
-    """karakterler/stil-sahne.png isteği: kişisiz, boş otobüs içi (sahne derinliği ve ışık örneği).
+    """karakterler/stil-sahne.png isteği: hikâyenin ana mekânı, kişisiz (sahne derinliği ve ışık örneği).
 
-    Örnekte kişi olmaması, Gemini'nin örnekteki karakterleri sahnelere taşımasını önler;
-    koltuk yönü açıkça yazılır ki örnek yanlış yönü öğretmesin.
+    Örnekte kişi olmaması, Gemini'nin örnekteki karakterleri sahnelere taşımasını önler.
+    Mekâna özgü kurallar (ör. eşyaların yönü) hikaye.md'deki mekân tarifine yazılır.
     """
     satirlar = [STIL, YAZI_YOK, SAHNE_DERINLIK, SAHNE_ISIK, "Dikey 9:16 kompozisyon."]
     if stil_var:
         satirlar.append("Ekteki 1. görsel çizim tarzı, ışık ve renkler için örnektir: "
-                        "içindeki kişileri, eşyaları, koltuk numaralarını ve koltukların "
-                        "duruş yönünü alma.")
+                        "içindeki kişileri, eşyaları ve mekânı alma.")
     if mekan_tarifi:
         satirlar.append(f"Mekân: {mekan_tarifi}")
     satirlar += [
-        "Sahne: Gece yolculuğunda boş otobüsün içi. Kamera koridorun ortasında, göz hizasında, "
-        "otobüsün önüne (şoför kabinine) doğru bakar; koridor kadrajın ortasından uzağa uzanır.",
-        "Bütün koltuklar yolculuk yönüne, yani kameradan uzağa bakar: izleyici koltukların "
-        "arkasını ve koltuk arkalarındaki ekranları görür. Yan dönmüş ya da kameraya bakan "
-        "koltuk olmasın.",
-        "Görselde hiç insan olmasın: yolcu, şoför, silüet, yansıma yok. Koltuklarda eşya yok, "
-        "koltuk numarası yok.",
-        "Detay seviyesi ekteki örnek kadar yüksek olsun: koltuk kumaşının dokusu ve dikişleri, "
-        "tavandaki okuma lambaları ve havalandırma ızgaraları, bagaj rafları, pencere perdeleri "
-        "ve camdan görünen gece manzarası, koridor zeminindeki şerit ve yansımalar.",
-        "Alan derinliği belirgin olsun: kameraya çok yakın bir koltuk sırtı kadrajın bir kenarında "
-        "ön planda odak dışı ve bulanık; orta plan keskin; koridorun sonu ve şoför kabini hafif "
-        "bulanık (sinematik bokeh).",
+        "Sahne: Bu mekânın boş hâli. Kamera göz hizasında, mekânın derinliğine doğru bakar.",
+        "Görselde hiç insan olmasın: kişi, silüet, yansıma yok. Yazı ve numara yok.",
+        "Detay seviyesi ekteki örnek kadar yüksek olsun: yüzey dokuları, ışık kaynakları, "
+        "yansımalar ve arka plandaki ayrıntılar.",
+        "Alan derinliği belirgin olsun: kameraya çok yakın bir öğe kadrajın bir kenarında "
+        "ön planda odak dışı ve bulanık; orta plan keskin; uzak plan hafif bulanık (sinematik bokeh).",
         "Bunu 3 farklı görsel olarak, ayrı ayrı üret: ışık ve kamera yüksekliği biraz farklı olsun.",
     ]
     return "\n".join(satirlar)
@@ -607,8 +524,9 @@ def main(argv):
     ayristirici.add_argument("senaryo", help="bolumler/bolum_NN/senaryo.json")
     grup = ayristirici.add_mutually_exclusive_group()
     grup.add_argument("--karakter", metavar="KIMLIK", help="karakter sayfası isteğini göster")
-    grup.add_argument("--stil-sahne", action="store_true",
-                      help="kişisiz sahne stili örneği (karakterler/stil-sahne.png) isteğini göster")
+    grup.add_argument("--stil-sahne", metavar="MEKAN",
+                      help="kişisiz sahne stili örneği (karakterler/stil-sahne.png) isteğini "
+                           "verilen mekân için göster")
     grup.add_argument("--yerlestir", nargs="+", metavar=("HEDEF", "DOSYA"),
                       help="sahne numarası, karakter kimliği ya da secenekA/secenekB, "
                            "ardından dosyalar")
@@ -634,11 +552,11 @@ def main(argv):
                 _sahneye(veri, gorseller, int(hedef), dosyalar, args.yeniden)
             elif secenek_hedefi(hedef):
                 _secenege(veri, gorseller, secenek_hedefi(hedef), dosyalar, args.yeniden)
-            elif hedef in KARAKTERLER or hedef in (STIL_KIMLIK, SAHNE_STIL_KIMLIK):
+            elif hedef in karakter_kimlikleri() or hedef in (STIL_KIMLIK, SAHNE_STIL_KIMLIK):
                 _karaktere(hedef, dosyalar, args.yeniden)
             else:
                 raise GorselHatasi(f"Bilinmeyen hedef '{hedef}': sahne numarası, karakter "
-                                   f"kimliği ({', '.join(KARAKTERLER)}), '{STIL_KIMLIK}', "
+                                   f"kimliği ({', '.join(karakter_kimlikleri())}), '{STIL_KIMLIK}', "
                                    f"'{SAHNE_STIL_KIMLIK}' ya da secenekA/secenekB olmalı.")
             return 0
         if args.durum:
@@ -646,11 +564,10 @@ def main(argv):
             print(durum_metni(veri, gorseller, KOK))
             return 0
 
-        hikaye = KOK / "hikaye.md"
-        if not hikaye.exists():
-            raise GorselHatasi(f"hikaye.md bulunamadı: {hikaye}")
-        hikaye_metni = hikaye.read_text(encoding="utf-8")
-        tarifler = karakter_tarifleri(hikaye_metni)
+        metin = hikaye_metni()
+        if not metin:
+            raise GorselHatasi("hikaye.md bulunamadı ya da boş.")
+        tarifler = karakter_tarifleri(metin)
         if args.karakter:
             if args.karakter not in tarifler:
                 raise GorselHatasi(f"'{args.karakter}' tarifi hikaye.md'de yok. "
@@ -670,13 +587,17 @@ def main(argv):
             stil_var = referans_yolu(KOK, STIL_KIMLIK).exists()
             ek = f" karakterler/{STIL_KIMLIK}.png dosyasını ekle," if stil_var else ""
             print(f"Gemini uygulamasında yeni sohbet aç,{ek} bu prompt'u yapıştır, 3 aday üret:\n")
-            print(sahne_stili_promptu(mekan_tarifleri(hikaye_metni).get("otobus"), stil_var))
+            mekanlar = mekan_tarifleri(metin)
+            if args.stil_sahne not in mekanlar:
+                raise GorselHatasi(f"'{args.stil_sahne}' mekânı hikaye.md'de yok. "
+                                   f"Kimlikler: {', '.join(mekanlar) or '-'}.")
+            print(sahne_stili_promptu(mekanlar[args.stil_sahne], stil_var))
             yeniden = " --yeniden" if referans_yolu(KOK, SAHNE_STIL_KIMLIK).exists() else ""
             print(f"\nBeğendiğini indir, sonra: {_senaryo_komutu(veri)} "
                   f"--yerlestir {SAHNE_STIL_KIMLIK} [dosya]{yeniden}")
             return 0
 
-        metin = istekler_metni(veri, tarifler, KOK, mekan_tarifleri(hikaye_metni))
+        metin = istekler_metni(veri, tarifler, KOK, mekan_tarifleri(metin))
         gorseller.mkdir(parents=True, exist_ok=True)
         (gorseller / "istekler.md").write_text(metin, encoding="utf-8")
         print(metin)

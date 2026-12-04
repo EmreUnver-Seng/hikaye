@@ -59,7 +59,7 @@ Konu değişirse aynı sohbette devam etme, yeni oturum aç.
 - [ ] `python kod/ses.py bolumler/bolum_NN/senaryo.json` → onayla (e), sesleri dinle; beğenmediğin cümle için `--cumle S.C` (ör. `--cumle 3.2`), kart okuması için `--kart`
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --sahne 3` → tek sahne önizlemesi (`onizleme.mp4`); beğenmediğin görsel için `--varyant 3=b`
 - [ ] `python kod/montaj.py bolumler/bolum_NN/senaryo.json --varyant 3=b,5=c` → tam bölüm (`video.mp4`). Önce `--kuru` ile süreyi gör.
-- [ ] Yeni bir mekân ilk kez geçiyorsa (ör. `istasyon`): freesound'da CC0 kayıt bul → `python kod/ambiyans_hazirla.py kaynak.mp3 istasyon --bas <sn> --sure 100` → `varliklar/ambiyans/KAYNAKLAR.md`'ye ekle
+- [ ] Yeni bir mekân ilk kez geçiyorsa (ör. `orman`): freesound'da CC0 kayıt bul → `python kod/ambiyans_hazirla.py kaynak.mp3 orman --bas <sn> --sure 100` → `varliklar/ambiyans/KAYNAKLAR.md`'ye ekle
 - [ ] `python kod/kapak.py bolumler/bolum_NN/senaryo.json` → `kapak.png` (arka plan için `--gorsel 4=b`)
 - [ ] Videoyu telefonda izle
 - [ ] Yükle: **AI etiketi** + anket
@@ -79,7 +79,7 @@ git status                                 # neler değişti?
 - **Oturunca:** `git pull`.
 - İki cihazda aynı anda değişiklik yapma.
 - `.env` git'te yoktur: anahtarlar şifre yöneticisinde (Apple Şifreler) dursun.
-- Stil örnekleri git'tedir: `karakterler/stil.png` (karakter sayfası ve seçim kartı tarzı) ve `karakterler/stil-sahne.png` (kişisiz boş otobüs; sahne derinliği ve ışık). İsteklerde otomatik listelenir.
+- Stil örnekleri: `karakterler/stil.png` (karakter sayfası ve seçim kartı tarzı) ve `karakterler/stil-sahne.png` (kişisiz boş mekân; sahne derinliği ve ışık; `--stil-sahne <mekan>` ile istenir). Varsa isteklerde otomatik listelenir; yeni hikâye için yeniden üretilir.
 - Bölüm sesleri (`bolumler/*/sesler/`, ~2 MB/bölüm) git'e girer: diğer cihazda `git pull` yeter, yeniden seslendirmek (kredi) gerekmez.
 - Diğer üretilen medya (görseller, video) git'te yoktur: iCloud Drive'daki `hikaye-medya` klasörüne yedekle. Proje klasörünün tamamını iCloud'a koyma.
 

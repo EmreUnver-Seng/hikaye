@@ -23,7 +23,8 @@ from collections import namedtuple
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from senaryo import (ANLATICI, KARAKTERLER, SenaryoHatasi, kart_okuma_metni,  # noqa: E402
+from hikaye import karakter_kimlikleri  # noqa: E402
+from senaryo import (ANLATICI, SenaryoHatasi, kart_okuma_metni,  # noqa: E402
                      senaryo_yukle)
 
 KOK = Path(__file__).resolve().parent.parent
@@ -32,7 +33,6 @@ ZAMANLAMA = "zamanlama.json"
 SES_BICIMI = "mp3_44100_128"
 DIL = "tr"
 DIL_KODU_DESTEKLEMEYEN = {"eleven_multilingual_v2"}
-BILINEN_KONUSANLAR = (ANLATICI, *KARAKTERLER)
 KART = "kart"  # seçim kartı okumasının anahtarı (kart.mp3); sahne/cümle numarası 0
 
 # kaynak: aynı metin/ses/modelle hazır başka bir kaydın anahtarı (cümle eklenip
@@ -69,10 +69,11 @@ def ses_haritasi_dogrula(veri):
     if not isinstance(sesler, dict):
         hatalar.append("sesler.json: 'sesler' alanı {konusan: {\"id\": ...}} biçiminde olmalı.")
     else:
+        bilinenler = (ANLATICI, *karakter_kimlikleri())
         for kimlik, deger in sesler.items():
-            if kimlik not in BILINEN_KONUSANLAR:
+            if kimlik not in bilinenler:
                 hatalar.append(f"sesler.json: bilinmeyen konuşan '{kimlik}' "
-                               f"(bilinenler: {', '.join(BILINEN_KONUSANLAR)}).")
+                               f"(bilinenler: {', '.join(bilinenler)}).")
                 continue
             ses_id = deger.get("id") if isinstance(deger, dict) else None
             if not isinstance(ses_id, str) or not ses_id.strip():
@@ -360,7 +361,7 @@ def seslendir(veri, klasor, harita, istemci, sahne=None, cumle=None, kuru=False,
     eksik = eksik_sesler(isler)
     if eksik:
         yaz(f"✗ Şu konuşanların sesi yok: {', '.join(eksik)}")
-        yaz("  karakterler/sesler.json'a ekle, ör.: \"riza\": {\"id\": \"<ses ID>\", \"ad\": \"<ad>\"}")
+        yaz("  karakterler/sesler.json'a ekle, ör.: \"<kimlik>\": {\"id\": \"<ses ID>\", \"ad\": \"<ad>\"}")
         yaz("  (Yeni karakter için önce kısa bir dinleme denemesiyle ses seç.) Hiçbir şey üretilmedi.")
         return 1
 

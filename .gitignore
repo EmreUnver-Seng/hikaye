@@ -16,5 +16,3 @@ bolumler/*/*.mp4
 # macOS
 .DS_Store
 
-# Eski stil örneği (dışarıdan verilmiş görsel; artık kullanılmıyor, yalnız yedek)
-karakterler/stil-eski.png

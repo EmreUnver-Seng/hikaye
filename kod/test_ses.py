@@ -10,6 +10,8 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+import os  # noqa: E402
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
 from types import SimpleNamespace
 
 KOD = Path(__file__).resolve().parent
@@ -52,7 +54,7 @@ def hata_bekle(fonksiyon, *parcalar):
 
 def ornek_harita(**degisiklik):
     harita = {"model": "eleven_v4",
-              "sesler": {"anlatici": "ID_ANLATICI", "fatma": "ID_FATMA", "kerem": "ID_KEREM"}}
+              "sesler": {"anlatici": "ID_ANLATICI", "selin": "ID_SELIN", "deniz": "ID_DENIZ"}}
     harita.update(degisiklik)
     return harita
 
@@ -61,10 +63,10 @@ def ornek_veri():
     def sahne(no, karakterler, cumleler):
         return {"no": no, "gorsel": "x", "karakterler": karakterler,
                 "cumleler": [{"konusan": k, "metin": m} for k, m in cumleler]}
-    return {"bolum": 1, "baslik": "Kalkış", "sahneler": [
-        sahne(1, [], [("anlatici", "Yanındaki koltuk boş."), ("anlatici", "Ama biri vardı.")]),
-        sahne(2, ["fatma"], [("fatma", "Bunu al evladım.")]),
-        sahne(3, ["kerem"], [("kerem", "Biletler lütfen!"), ("anlatici", "Hep acelesi var.")]),
+    return {"bolum": 1, "baslik": "Başlangıç", "sahneler": [
+        sahne(1, [], [("anlatici", "Kapının önü boş."), ("anlatici", "Ama biri bekliyordu.")]),
+        sahne(2, ["selin"], [("selin", "Bunu al kızım.")]),
+        sahne(3, ["deniz"], [("deniz", "Siparişler hazır!"), ("anlatici", "Hep acelesi var.")]),
     ], "ikilem": {"soru": "?", "secenekler": {"A": "a", "B": "b"}}}
 
 
@@ -113,23 +115,22 @@ def calistir(klasor, istemci, cevap="e", **kw):
 # --- Görev 1: ses eşlemesi ---
 
 def test_harita_gecerli():
-    h = ses_haritasi_yukle(SES_HARITASI)
+    h = ses_haritasi_yukle(KOD / "test_veri" / "sesler.json")
     assert h["model"] == "eleven_v4", h
-    assert h["sesler"]["murat"] == "5HEFEBb9WCCpCdgZE77B", h
-    assert h["sesler"]["anlatici"] == "mF7tIc9VLrznhGooGjaT", h
+    assert h["sesler"]["anlatici"] == "ID_ANLATICI", h
 
 
 def test_harita_hatalari():
     hata_bekle(lambda: ses_haritasi_dogrula({"sesler": {}}), "model")
     hata_bekle(lambda: ses_haritasi_dogrula({"model": "eleven_v4", "sesler": []}), "sesler")
     hata_bekle(lambda: ses_haritasi_dogrula(
-        {"model": "eleven_v4", "sesler": {"rizaa": {"id": "x"}}}), "rizaa")
+        {"model": "eleven_v4", "sesler": {"kaann": {"id": "x"}}}), "kaann")
     hata_bekle(lambda: ses_haritasi_dogrula(
-        {"model": "eleven_v4", "sesler": {"riza": {"id": " "}}}), "riza", "id")
+        {"model": "eleven_v4", "sesler": {"kaan": {"id": " "}}}), "kaan", "id")
     hata_bekle(lambda: ses_haritasi_dogrula([]), "nesne")
     # İki hata aynı anda: ikisi de listelenir.
     hata_bekle(lambda: ses_haritasi_dogrula(
-        {"model": "", "sesler": {"ayla": {}}}), "model", "ayla")
+        {"model": "", "sesler": {"lale": {}}}), "model", "lale")
 
 
 def test_harita_dosya_yok():
@@ -196,28 +197,28 @@ def test_hepsi_yeni():
         isler = isler_ve_klasor(d)
     assert [i.anahtar for i in isler] == ["s01_c1", "s01_c2", "s02_c1", "s03_c1", "s03_c2", "kart"]
     assert all(i.uret for i in isler)
-    assert isler[2].ses_id == "ID_FATMA" and isler[2].konusan == "fatma"
+    assert isler[2].ses_id == "ID_SELIN" and isler[2].konusan == "selin"
 
 
 def test_var_olan_atlanir():
     with tempfile.TemporaryDirectory() as d:
-        isler = isler_ve_klasor(d, {"s01_c1": kayit("Yanındaki koltuk boş.", "ID_ANLATICI")},
+        isler = isler_ve_klasor(d, {"s01_c1": kayit("Kapının önü boş.", "ID_ANLATICI")},
                                 mp3ler=["s01_c1"])
     assert not isler[0].uret and isler[1].uret
 
 
 def test_metin_degisince_yeniden():
     with tempfile.TemporaryDirectory() as d:
-        isler = isler_ve_klasor(d, {"s01_c1": kayit("Yanındaki koltuk dolu.", "ID_ANLATICI"),
-                                    "s01_c2": kayit("Ama biri vardı.", "ID_ANLATICI")},
+        isler = isler_ve_klasor(d, {"s01_c1": kayit("Kapının önü dolu.", "ID_ANLATICI"),
+                                    "s01_c2": kayit("Ama biri bekliyordu.", "ID_ANLATICI")},
                                 mp3ler=["s01_c1", "s01_c2"])
     assert isler[0].uret and not isler[1].uret
 
 
 def test_ses_veya_model_degisince_yeniden():
     with tempfile.TemporaryDirectory() as d:
-        isler = isler_ve_klasor(d, {"s01_c1": kayit("Yanındaki koltuk boş.", "ESKI_ID"),
-                                    "s01_c2": kayit("Ama biri vardı.", "ID_ANLATICI",
+        isler = isler_ve_klasor(d, {"s01_c1": kayit("Kapının önü boş.", "ESKI_ID"),
+                                    "s01_c2": kayit("Ama biri bekliyordu.", "ID_ANLATICI",
                                                     "eleven_flash_v2_5")},
                                 mp3ler=["s01_c1", "s01_c2"])
     assert isler[0].uret and isler[1].uret
@@ -225,7 +226,7 @@ def test_ses_veya_model_degisince_yeniden():
 
 def test_mp3_silinmisse_yeniden():
     with tempfile.TemporaryDirectory() as d:
-        isler = isler_ve_klasor(d, {"s01_c1": kayit("Yanındaki koltuk boş.", "ID_ANLATICI")})
+        isler = isler_ve_klasor(d, {"s01_c1": kayit("Kapının önü boş.", "ID_ANLATICI")})
     assert isler[0].uret
 
 
@@ -253,15 +254,15 @@ def test_eksik_sesler():
     harita = ornek_harita(sesler={"anlatici": "ID_ANLATICI"})
     with tempfile.TemporaryDirectory() as d:
         isler = isler_ve_klasor(d, harita=harita)
-    assert eksik_sesler(isler) == ["fatma", "kerem"], eksik_sesler(isler)
+    assert eksik_sesler(isler) == ["deniz", "selin"], eksik_sesler(isler)
     assert isler[2].ses_id is None
 
 
 def test_karakter_sayisi():
     with tempfile.TemporaryDirectory() as d:
-        isler = isler_ve_klasor(d, {"s01_c1": kayit("Yanındaki koltuk boş.", "ID_ANLATICI")},
+        isler = isler_ve_klasor(d, {"s01_c1": kayit("Kapının önü boş.", "ID_ANLATICI")},
                                 mp3ler=["s01_c1"])
-    beklenen = sum(len(m) for m in ["Ama biri vardı.", "Bunu al evladım.", "Biletler lütfen!",
+    beklenen = sum(len(m) for m in ["Ama biri bekliyordu.", "Bunu al kızım.", "Siparişler hazır!",
                                      "Hep acelesi var.", "? A: a. B: b."])
     assert karakter_sayisi(isler) == beklenen, karakter_sayisi(isler)
 
@@ -301,7 +302,7 @@ def test_uretim_dosya_ve_kayit():
         assert istemci.cagrilar[-1]["text"] == "? A: a. B: b.", istemci.cagrilar[-1]
         assert (klasor / "kart.mp3").read_bytes() == SAHTE_MP3
         c = istemci.cagrilar[2]
-        assert c["voice_id"] == "ID_FATMA" and c["text"] == "Bunu al evladım.", c
+        assert c["voice_id"] == "ID_SELIN" and c["text"] == "Bunu al kızım.", c
         assert c["model_id"] == "eleven_v4" and c["language_code"] == "tr", c
         assert c["output_format"] == "mp3_44100_128", c
         assert (klasor / "s02_c1.mp3").read_bytes() == SAHTE_MP3
@@ -310,10 +311,10 @@ def test_uretim_dosya_ve_kayit():
         k = veri["cumleler"]["s02_c1"]
         assert {key: k[key] for key in ("sahne", "cumle", "konusan", "metin", "ses_id",
                                          "model", "dosya")} == {
-            "sahne": 2, "cumle": 1, "konusan": "fatma", "metin": "Bunu al evladım.",
-            "ses_id": "ID_FATMA", "model": "eleven_v4", "dosya": "s02_c1.mp3"}, k
-        assert k["sure"] == 1.6, k["sure"]
-        assert [x["kelime"] for x in k["kelimeler"]] == ["Bunu", "al", "evladım."]
+            "sahne": 2, "cumle": 1, "konusan": "selin", "metin": "Bunu al kızım.",
+            "ses_id": "ID_SELIN", "model": "eleven_v4", "dosya": "s02_c1.mp3"}, k
+        assert k["sure"] == 1.4, k["sure"]
+        assert [x["kelime"] for x in k["kelimeler"]] == ["Bunu", "al", "kızım."]
         assert not (klasor / "zamanlama.json.tmp").exists()
 
 
@@ -339,7 +340,7 @@ def test_eksik_ses_api_cagrilmaz():
         kod, cikti = calistir(Path(d), istemci,
                               harita=ornek_harita(sesler={"anlatici": "ID_ANLATICI"}))
         assert kod == 1 and not istemci.cagrilar, cikti
-        assert "kerem" in cikti and "fatma" in cikti and "sesler.json" in cikti, cikti
+        assert "deniz" in cikti and "selin" in cikti and "sesler.json" in cikti, cikti
 
 
 def test_kota_yetmezse_cagrilmaz():
@@ -415,7 +416,7 @@ def test_ekleme_var_olan_sesi_yeniden_kullanir():
         assert (klasor / "s01_c2.mp3").read_bytes() == eski_c1
         assert (klasor / "s01_c3.mp3").read_bytes() == eski_c2
         kayitlar = kayitlari_yukle(klasor)
-        assert kayitlar["s01_c3"]["metin"] == "Ama biri vardı.", kayitlar["s01_c3"]
+        assert kayitlar["s01_c3"]["metin"] == "Ama biri bekliyordu.", kayitlar["s01_c3"]
         assert kayitlar["s01_c3"]["cumle"] == 3 and kayitlar["s01_c3"]["dosya"] == "s01_c3.mp3"
         assert "11 karakter" in cikti, cikti  # yalnızca "Yeni cümle."
 
@@ -446,7 +447,7 @@ def test_onayda_iptal():
 
 
 def test_cli_arguman_hatalari():
-    senaryo = str(KOK / "bolumler" / "bolum_01" / "senaryo.json")
+    senaryo = str(KOD / "test_veri" / "bolum_01" / "senaryo.json")
     for argv in ([senaryo, "--cumle", "3"], [senaryo, "--cumle", "a.b"],
                  [senaryo, "--sahne", "1", "--cumle", "1.1"]):
         try:
@@ -471,7 +472,7 @@ def test_harita_hiz():
     for kotu in (1.5, 0.5, "1.2", True):
         hata_bekle(lambda k=kotu: ses_haritasi_dogrula(
             {"model": "eleven_v4", "sesler": {}, "hiz": k}), "hiz")
-    assert ses_haritasi_yukle(SES_HARITASI)["hiz"] == 1.2
+    assert ses_haritasi_yukle(KOD / "test_veri" / "sesler.json")["hiz"] == 1.2
 
 
 def test_istek_metni():
@@ -491,21 +492,21 @@ def test_etiketler_ayiklanir():
 def test_komsu_cumleler_ve_ton():
     with tempfile.TemporaryDirectory() as d:
         isler = isleri_hazirla(ton_veri(), ornek_harita(), {}, Path(d))
-    ilk, ikinci, fatma = isler[0], isler[1], isler[2]
-    assert ilk.onceki is None and ilk.sonraki == "Ama biri vardı.", ilk
-    assert fatma.onceki == "Ama biri vardı." and fatma.sonraki == "Biletler lütfen!", fatma
-    assert fatma.ton == "worried" and ilk.ton is None
+    ilk, ikinci, selin = isler[0], isler[1], isler[2]
+    assert ilk.onceki is None and ilk.sonraki == "Ama biri bekliyordu.", ilk
+    assert selin.onceki == "Ama biri bekliyordu." and selin.sonraki == "Siparişler hazır!", selin
+    assert selin.ton == "worried" and ilk.ton is None
     assert isler[-1].anahtar == "kart" and isler[-1].onceki is None
     # Sahne kapsamında da komşular bölüm sırasından gelir.
     with tempfile.TemporaryDirectory() as d:
         tek = isleri_hazirla(ton_veri(), ornek_harita(), {}, Path(d), sahne=2)
-    assert tek[0].onceki == "Ama biri vardı." and tek[0].sonraki == "Biletler lütfen!"
+    assert tek[0].onceki == "Ama biri bekliyordu." and tek[0].sonraki == "Siparişler hazır!"
 
 
 def test_ton_degisince_yeniden_hiz_yoksa_hazir():
     with tempfile.TemporaryDirectory() as d:
-        k = {"s02_c1": kayit("Bunu al evladım.", "ID_FATMA"),       # eski kayıt: ton/hiz yok
-             "s01_c1": kayit("Yanındaki koltuk boş.", "ID_ANLATICI")}
+        k = {"s02_c1": kayit("Bunu al kızım.", "ID_SELIN"),       # eski kayıt: ton/hiz yok
+             "s01_c1": kayit("Kapının önü boş.", "ID_ANLATICI")}
         isler = isleri_hazirla(ton_veri(), ornek_harita(hiz=1.2), k, Path(d))
         for ad in ("s02_c1", "s01_c1"):
             (Path(d) / f"{ad}.mp3").write_bytes(SAHTE_MP3)
@@ -515,7 +516,7 @@ def test_ton_degisince_yeniden_hiz_yoksa_hazir():
     assert not by["s01_c1"].uret, "hiz alanı olmayan eski kayıt hazır sayılmalı"
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "s01_c1.mp3").write_bytes(SAHTE_MP3)
-        k = {"s01_c1": {**kayit("Yanındaki koltuk boş.", "ID_ANLATICI"), "hiz": 1.0}}
+        k = {"s01_c1": {**kayit("Kapının önü boş.", "ID_ANLATICI"), "hiz": 1.0}}
         isler = isleri_hazirla(ornek_veri(), ornek_harita(hiz=1.2), k, Path(d))
     assert isler[0].uret, "farklı hızla üretilmiş kayıt yeniden üretilmeli"
 
@@ -523,7 +524,7 @@ def test_ton_degisince_yeniden_hiz_yoksa_hazir():
 def test_karakter_sayisi_etiket_dahil():
     with tempfile.TemporaryDirectory() as d:
         isler = isleri_hazirla(ton_veri(), ornek_harita(), {}, Path(d), sahne=2)
-    assert karakter_sayisi(isler) == len("[worried] Bunu al evladım."), karakter_sayisi(isler)
+    assert karakter_sayisi(isler) == len("[worried] Bunu al kızım."), karakter_sayisi(isler)
 
 
 def test_seslendir_istek_ve_kayit():
@@ -532,16 +533,16 @@ def test_seslendir_istek_ve_kayit():
         kod, cikti = calistir(d, istemci, veri=ton_veri(), harita=ornek_harita(hiz=1.2))
         kayitlar = kayitlari_yukle(d)
     assert kod == 0, cikti
-    fatma = next(c for c in istemci.cagrilar if c["voice_id"] == "ID_FATMA")
-    assert fatma["text"] == "[worried] Bunu al evladım.", fatma
-    assert fatma["voice_settings"] == {"speed": 1.2}, fatma
-    assert fatma["previous_text"] == "Ama biri vardı." and fatma["next_text"] == "Biletler lütfen!"
+    selin = next(c for c in istemci.cagrilar if c["voice_id"] == "ID_SELIN")
+    assert selin["text"] == "[worried] Bunu al kızım.", selin
+    assert selin["voice_settings"] == {"speed": 1.2}, selin
+    assert selin["previous_text"] == "Ama biri bekliyordu." and selin["next_text"] == "Siparişler hazır!"
     ilk = istemci.cagrilar[0]
-    assert "previous_text" not in ilk and ilk["next_text"] == "Ama biri vardı.", ilk
+    assert "previous_text" not in ilk and ilk["next_text"] == "Ama biri bekliyordu.", ilk
     k = kayitlar["s02_c1"]
     assert k["ton"] == "worried" and k["hiz"] == 1.2, k
-    assert [x["kelime"] for x in k["kelimeler"]] == ["Bunu", "al", "evladım."], k["kelimeler"]
-    assert k["metin"] == "Bunu al evladım."
+    assert [x["kelime"] for x in k["kelimeler"]] == ["Bunu", "al", "kızım."], k["kelimeler"]
+    assert k["metin"] == "Bunu al kızım."
 
 
 def test_hiz_varsayilanda_ayar_gitmez():

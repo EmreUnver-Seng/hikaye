@@ -1,0 +1,7 @@
+{
+  "model": "eleven_v4",
+  "hiz": 1.2,
+  "sesler": {
+    "anlatici": {"id": "ID_ANLATICI", "ad": "Örnek anlatıcı"}
+  }
+}

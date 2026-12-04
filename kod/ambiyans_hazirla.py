@@ -5,7 +5,7 @@ ve ses düzeyi -24 LUFS'a ayarlanır. Montaj (montaj.py) bu dosyayı sahnenin 'm
 göre döngüyle ve kısık çalar.
 
 Kullanım:
-    python kod/ambiyans_hazirla.py kaynak.mp3 otobus --bas 350 --sure 100
+    python kod/ambiyans_hazirla.py kaynak.mp3 <mekan> --bas 350 --sure 100
 
 Kaynaklar ve lisanslar: varliklar/ambiyans/KAYNAKLAR.md
 """
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from senaryo import MEKANLAR  # noqa: E402
+from hikaye import mekan_kimlikleri  # noqa: E402
 
 KOK = Path(__file__).resolve().parent.parent
 KLASOR = KOK / "varliklar" / "ambiyans"
@@ -41,7 +41,8 @@ def main(argv):
     sys.stdout.reconfigure(encoding="utf-8")
     ayr = argparse.ArgumentParser(description="Ambiyans kaydını döngüye hazırlar.")
     ayr.add_argument("kaynak")
-    ayr.add_argument("mekan", choices=MEKANLAR)
+    ayr.add_argument("mekan", choices=mekan_kimlikleri() or None,
+                     help="hikaye.md'deki mekân kimliği")
     ayr.add_argument("--bas", type=float, default=0.0, help="kesit başlangıcı (sn)")
     ayr.add_argument("--sure", type=float, default=100.0, help="döngü uzunluğu (sn)")
     args = ayr.parse_args(argv)

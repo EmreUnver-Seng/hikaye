@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os  # noqa: E402
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
 
 KOD = Path(__file__).resolve().parent
 sys.path.insert(0, str(KOD))
@@ -25,20 +27,20 @@ def gecerli_ornek(bolum=1):
     for no in range(1, 9):
         sahneler.append({
             "no": no,
-            "gorsel": f"Sahne {no}: gece otobüsünün içi, mor-mavi ışık.",
-            "mekan": "otobus",
-            "karakterler": ["sen", "fatma"],
+            "gorsel": f"Sahne {no}: evin içi, loş mavi ışık.",
+            "mekan": "ev",
+            "karakterler": ["sen", "selin"],
             "cumleler": [
                 {"konusan": "anlatici",
-                 "metin": "Otobüs karanlık yolda ilerliyor ve sen camdan dışarı bakıyorsun."},
-                {"konusan": "fatma",
-                 "metin": "Bu yolu çok iyi bilirim evladım, çok iyi."},
+                 "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."},
+                {"konusan": "selin",
+                 "metin": "Bu evi çok iyi bilirim kızım, çok iyi."},
             ],
         })
-    veri = {"bolum": bolum, "baslik": "Kalkış", "sahneler": sahneler,
-            "ikilem": {"soru": "Zarfı açacak mısın?",
-                       "secenekler": {"A": "Zarfı aç", "B": "Açma"}}}
-    veri["kanca"] = "Bir yolcu nasıl kaybolur?"  # her bölümde zorunlu
+    veri = {"bolum": bolum, "baslik": "Başlangıç", "sahneler": sahneler,
+            "ikilem": {"soru": "Kapıyı açacak mısın?",
+                       "secenekler": {"A": "Kapıyı aç", "B": "Açma"}}}
+    veri["kanca"] = "Bir komşu nasıl kaybolur?"  # her bölümde zorunlu
     if bolum == 8:
         del veri["ikilem"]["secenekler"]
     return veri
@@ -96,7 +98,7 @@ def test_bos_baslik():
 
 
 def test_kanca_istege_bagli():
-    hatalar, uyarilar = dogrula(bozuk(lambda v: v.update(kanca="Yanındaki koltuk neden boş?")))
+    hatalar, uyarilar = dogrula(bozuk(lambda v: v.update(kanca="Kapının önü neden boş?")))
     assert hatalar == [] and uyarilar == [], (hatalar, uyarilar)
     hata_icerir(bozuk(lambda v: v.update(kanca="")), "kanca")
     hata_icerir(bozuk(lambda v: v.update(kanca=3)), "kanca")
@@ -105,7 +107,7 @@ def test_kanca_istege_bagli():
 
 def test_kart_okuma_metni():
     assert kart_okuma_metni({"soru": "Ne yapacaksın?", "secenekler": {
-        "A": "Zarfı aç", "B": {"metin": "Söz verdin, açma.", "gorsel": "x"}}}) ==         "Ne yapacaksın? A: Zarfı aç. B: Söz verdin, açma."
+        "A": "Kapıyı aç", "B": {"metin": "Sözünü tut, açma.", "gorsel": "x"}}}) ==         "Ne yapacaksın? A: Kapıyı aç. B: Sözünü tut, açma."
     assert kart_okuma_metni({"soru": "Sence ne oldu?"}) == "Sence ne oldu?"
 
 
@@ -161,7 +163,7 @@ def test_tekrarli_karakter():
 
 
 def test_konusan_sahnede_yok():
-    hata_icerir(bozuk(lambda v: v["sahneler"][3]["cumleler"][1].update(konusan="kerem")),
+    hata_icerir(bozuk(lambda v: v["sahneler"][3]["cumleler"][1].update(konusan="deniz")),
                 "sahne 4, cümle 2, konusan")
 
 
@@ -205,13 +207,6 @@ def test_bolum8_secenek_var():
 
 
 # --- Uyarılar --------------------------------------------------------------
-
-def test_uyari_cok_sen():
-    def d(v):
-        for s in v["sahneler"][:4]:
-            s["cumleler"].append({"konusan": "sen", "metin": "Kimse yok mu?"})
-    uyari_icerir(bozuk(d), "sen")
-
 
 def test_uyari_uzun_cumle():
     uzun = " ".join(["kelime"] * 26)
@@ -279,7 +274,7 @@ def test_cli_arguman_yok():
 def test_cli_hatali_senaryo_konumlu():
     with tempfile.TemporaryDirectory() as d:
         yol = Path(d) / "senaryo.json"
-        veri = bozuk(lambda v: v["sahneler"][3]["cumleler"][1].update(konusan="kerem"))
+        veri = bozuk(lambda v: v["sahneler"][3]["cumleler"][1].update(konusan="deniz"))
         yol.write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
         s = calistir(str(yol))
         assert s.returncode == 1 and "sahne 4, cümle 2, konusan" in s.stdout, s.stdout
@@ -311,13 +306,13 @@ def test_mekan_eksikse_uyari():
 
 
 def test_mekan_gecerli_degerler():
-    for m in ("otobus", "tesis", "istasyon", "dis"):
+    for m in ("ev", "kafe", "liman", "sokak"):
         hatalar, _ = dogrula(bozuk(lambda v, m=m: v["sahneler"][0].update(mekan=m)))
         assert hatalar == [], (m, hatalar)
 
 
 def _gorselli(v, b=None):
-    v["ikilem"]["secenekler"]["A"] = {"metin": "Zarfı aç", "gorsel": "Açılmış zarf"}
+    v["ikilem"]["secenekler"]["A"] = {"metin": "Kapıyı aç", "gorsel": "Açılmış kapı"}
     if b is not None:
         v["ikilem"]["secenekler"]["B"] = b
 
@@ -328,8 +323,8 @@ def test_secenek_nesne_gecerli():
 
 
 def test_secenek_nesne_metin_eksik():
-    hata_icerir(bozuk(lambda v: _gorselli(v, {"gorsel": "Zarf"})), "secenekler.B")
-    hata_icerir(bozuk(lambda v: _gorselli(v, {"gorsel": "Zarf"})), "'metin'")
+    hata_icerir(bozuk(lambda v: _gorselli(v, {"gorsel": "Kapı"})), "secenekler.B")
+    hata_icerir(bozuk(lambda v: _gorselli(v, {"gorsel": "Kapı"})), "'metin'")
 
 
 def test_secenek_nesne_bos_metin():
@@ -351,8 +346,8 @@ def test_secenek_sayi_olamaz():
 
 def test_secenek_yardimcilari():
     assert secenek_metni("Aç") == "Aç" and secenek_gorseli("Aç") is None
-    assert secenek_metni({"metin": "Aç", "gorsel": "zarf"}) == "Aç"
-    assert secenek_gorseli({"metin": "Aç", "gorsel": "zarf"}) == "zarf"
+    assert secenek_metni({"metin": "Aç", "gorsel": "kapı"}) == "Aç"
+    assert secenek_gorseli({"metin": "Aç", "gorsel": "kapı"}) == "kapı"
     assert secenek_gorseli({"metin": "Aç"}) is None
 
 
@@ -378,7 +373,7 @@ def test_saat_gecerli():
 
 def test_saat_kelime_noktalamasiz_ve_buyuk_harf_eslesir():
     assert not dogrula(_saatli({"kelime": "İYİ"}))[0]
-    assert not dogrula(_saatli({"cumle": 1, "kelime": "otobüs"}))[0]
+    assert not dogrula(_saatli({"cumle": 1, "kelime": "ev"}))[0]
 
 
 def test_saat_eksik_alan():
@@ -409,7 +404,7 @@ def test_saat_cumle_yok():
 
 
 def test_saat_kelime_cumlede_yok():
-    hata_icerir(_saatli({"kelime": "tesis"}), "'tesis' kelimesi")
+    hata_icerir(_saatli({"kelime": "kafe"}), "'kafe' kelimesi")
 
 
 def test_saat_es():
@@ -438,16 +433,6 @@ def test_ton_istege_bagli():
 def test_kanca_her_bolumde_zorunlu():
     hata_icerir(bozuk(lambda v: v.pop("kanca"), bolum=1), "zorunlu")
     hata_icerir(bozuk(lambda v: v.pop("kanca"), bolum=3), "zorunlu")
-
-
-def test_kanca_yok_istisnasi():
-    def kancasiz(v):
-        v.pop("kanca")
-        v["kanca_yok"] = "kural öncesi yayınlandı"
-    hatalar, _ = dogrula(bozuk(kancasiz, bolum=1))
-    assert hatalar == [], hatalar
-    hata_icerir(bozuk(lambda v: v.update(kanca_yok="yayınlandı")), "kanca_yok")
-    hata_icerir(bozuk(lambda v: (v.pop("kanca"), v.update(kanca_yok="  "))), "kanca_yok")
 
 
 if __name__ == "__main__":

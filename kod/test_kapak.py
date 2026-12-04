@@ -18,8 +18,8 @@ def kontrol(ad, kosul):
         print(f"BAŞARISIZ: {ad}")
 
 
-kontrol("tr_buyuk i/ı", tr_buyuk("kalkış ilk") == "KALKIŞ İLK")
-kontrol("seri adı", seri_adi("# Son Durak\n\n## Tür") == "Son Durak")
+kontrol("tr_buyuk i/ı", tr_buyuk("başlangıç ilk") == "BAŞLANGIÇ İLK")
+kontrol("seri adı", seri_adi("# Örnek Seri\n\n## Tür") == "Örnek Seri")
 try:
     seri_adi("başlıksız")
     kontrol("seri adı yoksa hata", False)
@@ -39,13 +39,13 @@ try:
 except KapakHatasi:
     kontrol("görsel hatalı", True)
 
-ass1 = ass_metni("Son Durak", 1, "Kalkış")
+ass1 = ass_metni("Örnek Seri", 1, "Başlangıç")
 kontrol("bölüm no", "BÖLÜM 1" in ass1)
 kontrol("toplam bölüm sayısı yok (sürpriz kaçmasın)", "/ 8" not in ass1)
-kontrol("başlık büyük", "KALKIŞ" in ass1)
+kontrol("başlık büyük", "BAŞLANGIÇ" in ass1)
 kontrol("bölüm 1'de seçim satırı yok", "Seçilen yol" not in ass1)
-ass2 = ass_metni("Son Durak", 2, "Kimse hatırlamıyor", ("A", "Zarfı aç"))
-kontrol("seçim satırı", "Seçilen yol" in ass2 and "Zarfı aç" in ass2)
+ass2 = ass_metni("Örnek Seri", 2, "Kimse bilmiyor", ("A", "Kapıyı aç"))
+kontrol("seçim satırı", "Seçilen yol" in ass2 and "Kapıyı aç" in ass2)
 kontrol("süslü parantez temizlenir", "{x}" not in ass_metni("S", 1, "{x}"))
 
 print(f"{basarili}/{basarili + basarisiz} başarılı")

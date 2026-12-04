@@ -1,0 +1,166 @@
+{
+  "bolum": 1,
+  "baslik": "Başlangıç",
+  "sahneler": [
+    {
+      "no": 1,
+      "gorsel": "Sahne 1: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "gorsel": "Sahne 2: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "gorsel": "Sahne 3: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "gorsel": "Sahne 4: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "gorsel": "Sahne 5: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "gorsel": "Sahne 6: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "gorsel": "Sahne 7: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "gorsel": "Sahne 8: evin içi, loş mavi ışık.",
+      "mekan": "ev",
+      "karakterler": [
+        "sen",
+        "selin"
+      ],
+      "cumleler": [
+        {
+          "konusan": "anlatici",
+          "metin": "Ev karanlık ve sessiz, sen camdan dışarı bakıyorsun."
+        },
+        {
+          "konusan": "selin",
+          "metin": "Bu evi çok iyi bilirim kızım, çok iyi."
+        }
+      ]
+    }
+  ],
+  "ikilem": {
+    "soru": "Kapıyı açacak mısın?",
+    "secenekler": {
+      "A": "Kapıyı aç",
+      "B": "Açma"
+    }
+  },
+  "kanca": "Bir komşu nasıl kaybolur?"
+}

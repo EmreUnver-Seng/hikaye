@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import os  # noqa: E402
+os.environ["HIKAYE_MD"] = str(Path(__file__).resolve().parent / "test_veri" / "ornek_hikaye.md")
 
 KOD = Path(__file__).resolve().parent
 KOK = KOD.parent
@@ -63,9 +65,13 @@ from montaj import (  # noqa: E402
     zaman_cizelgesi,
 )
 
-GERCEK_ZAMANLAMA = KOK / "bolumler" / "bolum_01" / "sesler" / "zamanlama.json"
-IKILEM = {"soru": "Teyze kayıp. Zarfı şimdi açacak mısın?",
-          "secenekler": {"A": "Zarfı aç", "B": "Söz verdin, açma"}}
+# Gerçek bir ElevenLabs cümlesinin kelime zamanlaması (metni değiştirildi, süreler aynı).
+GERCEK_KELIMELER = [(k, b, s) for k, b, s in [
+    ("Ben", 0.0, 0.24), ("Selin.", 0.32, 0.88), ("Akşamlar", 1.36, 1.6), ("burada", 1.68, 2.16),
+    ("uzun", 2.24, 2.48), ("olur", 2.56, 2.72), ("kızım,", 2.8, 3.6), ("biraz", 3.68, 3.92),
+    ("konuşuruz.", 4.0, 4.88)]]
+IKILEM = {"soru": "Selin kayıp. Kapıyı şimdi açacak mısın?",
+          "secenekler": {"A": "Kapıyı aç", "B": "Sözünü tut, açma"}}
 
 basarili = basarisiz = 0
 
@@ -246,11 +252,11 @@ def _metinler(gruplar):
 
 
 def test_gruplara_bol():
-    kayit = json.loads(GERCEK_ZAMANLAMA.read_text(encoding="utf-8"))["cumleler"]["s03_c1"]
-    gruplar = _metinler(gruplara_bol(kayit["kelimeler"]))
-    kontrol("gerçek s03_c1 grupları", gruplar == [
-        "Ben Fatma.", "Gece yolculuğu uzun", "olur evladım,", "biraz laflarız."], gruplar)
-    kontrol("tek kelime", _metinler(gruplara_bol([kelime("Teyze?", 0, 0.5)])) == ["Teyze?"])
+    kelimeler = [{"kelime": k, "baslangic": b, "bitis": s} for k, b, s in GERCEK_KELIMELER]
+    gruplar = _metinler(gruplara_bol(kelimeler))
+    kontrol("gerçek cümle grupları", gruplar == [
+        "Ben Selin.", "Akşamlar burada uzun", "olur kızım,", "biraz konuşuruz."], gruplar)
+    kontrol("tek kelime", _metinler(gruplara_bol([kelime("Komşu?", 0, 0.5)])) == ["Komşu?"])
     uzun = [kelime(k, i, i + 0.5) for i, k in enumerate("bir iki üç dört beş altı yedi".split())]
     kontrol("en çok 4 kelime", _metinler(gruplara_bol(uzun)) ==
             ["bir iki üç dört", "beş altı yedi"], _metinler(gruplara_bol(uzun)))
@@ -277,9 +283,9 @@ def test_ass_yardimcilari():
 
 def test_altyazi_olaylari():
     girdiler = [SahneGirdisi(1, Path("g.png"), [
-        CumleGirdisi("s01_c1", Path("x"), [kelime("Ben", 0.0, 0.3), kelime("Fatma.", 0.36, 1.16),
+        CumleGirdisi("s01_c1", Path("x"), [kelime("Ben", 0.0, 0.3), kelime("Selin.", 0.36, 1.16),
                                             kelime("Gece", 1.44, 1.68), kelime("uzun.", 1.76, 2.3)]),
-        CumleGirdisi("s01_c2", Path("y"), [kelime("Teyze?", 0.1, 0.6)]),
+        CumleGirdisi("s01_c2", Path("y"), [kelime("Komşu?", 0.1, 0.6)]),
     ])]
     # s01_c1'in sesi 2.0 sn ama son kelime 2.3'te bitiyor (zamanlama tahmini sesi aşabilir):
     # altyazı yine de cümlenin slotunda (2.0 + CUMLE_ARASI) kesilmeli.
@@ -288,10 +294,10 @@ def test_altyazi_olaylari():
     olaylar = altyazi_olaylari(c)
     kontrol("olay sayısı = kelime sayısı", len(olaylar) == 5, len(olaylar))
     kontrol("Dialogue satırı", all(o.startswith("Dialogue: ") for o in olaylar))
-    kontrol("ilk olay: Ben sarı", "{\\c&H002DB8E8&}Ben{\\c&H00FFFFFF&} Fatma." in olaylar[0], olaylar[0])
-    kontrol("ilk olay 0'da başlar, Fatma'ya kadar", ",0:00:00.00,0:00:00.36," in olaylar[0], olaylar[0])
+    kontrol("ilk olay: Ben sarı", "{\\c&H002DB8E8&}Ben{\\c&H00FFFFFF&} Selin." in olaylar[0], olaylar[0])
+    kontrol("ilk olay 0'da başlar, Selin'e kadar", ",0:00:00.00,0:00:00.36," in olaylar[0], olaylar[0])
     kontrol("grup sonu → sonraki grup başı", ",0:00:00.36,0:00:01.44," in olaylar[1], olaylar[1])
-    kontrol("ikinci grup metni", "Gece" in olaylar[2] and "Fatma" not in olaylar[2], olaylar[2])
+    kontrol("ikinci grup metni", "Gece" in olaylar[2] and "Selin" not in olaylar[2], olaylar[2])
     son1 = min(2.3 + CUMLE_SONU_PAYI, slot1)
     kontrol("cümle sonu slotu aşmaz", son1 <= slot1 and
             f",0:00:01.76,{ass_zaman(son1)}," in olaylar[3], olaylar[3])
@@ -303,13 +309,13 @@ def test_altyazi_olaylari():
 
 def test_kart_olaylari():
     olaylar = "\n".join(kart_olaylari(IKILEM, 10.0, 4.0))
-    kontrol("kart soru", "Zarfı şimdi açacak mısın?" in olaylar)
-    kontrol("kart A, B", "Zarfı aç" in olaylar and "Söz verdin," in olaylar and "açma" in olaylar)
+    kontrol("kart soru", "Kapıyı şimdi açacak mısın?" in olaylar)
+    kontrol("kart A, B", "Kapıyı aç" in olaylar and "Sözünü tut," in olaylar and "açma" in olaylar)
     kontrol("kart not", "Yorumlara A ya da B yaz" in olaylar)
     kontrol("kart zamanı", "0:00:10.25,0:00:14.00" in olaylar, olaylar)
     kontrol("soru da belirir", all("fad(" in o for o in kart_olaylari(IKILEM, 10.0, 4.0)))
     kontrol("kart fade", "\\fad(" in olaylar)
-    son = "\n".join(kart_olaylari({"soru": "Sence bu gece gerçekten ne oldu?"}, 0, 4))
+    son = "\n".join(kart_olaylari({"soru": "Sence gerçekten ne oldu?"}, 0, 4))
     kontrol("bölüm 8: soru", "ne oldu?" in son)
     kontrol("bölüm 8: Yorumlara yaz", "Yorumlara yaz" in son and "A ya da B" not in son, son)
     kontrol("bölüm 8: kart yok", ",Kart," not in son and ",Harf," not in son, son)
@@ -317,36 +323,36 @@ def test_kart_olaylari():
 
 
 def test_kart_olaylari_gorselli():
-    plan = [KartSecenegi("A", "Zarfı aç", Path("g/secenek_A.png"), True),
-            KartSecenegi("B", "Söz verdin, açma", None, True)]
+    plan = [KartSecenegi("A", "Kapıyı aç", Path("g/secenek_A.png"), True),
+            KartSecenegi("B", "Sözünü tut, açma", None, True)]
     olaylar = kart_olaylari(IKILEM, 10.0, 4.0, plan)
     metin = "\n".join(olaylar)
-    a = next(o for o in olaylar if "Zarfı aç" in o)
+    a = next(o for o in olaylar if "Kapıyı aç" in o)
     b = next(o for o in olaylar if "açma" in o)
     kontrol("görselli kartta harf + metin", ",Kart," in a and "}A{" in a and "\\N" in a, a)
     kontrol("A solda", f"\\pos({KART_XLER[0] + 225}," in a, a)
     kontrol("B sağda", f"\\pos({KART_XLER[1] + 225}," in b, b)
     kontrol("görselsiz B büyük harfli", metin.count(",Harf,") == 1, metin)
-    kontrol("B metni iki satır", "Söz verdin,\\Naçma" in b, b)
+    kontrol("B metni iki satır", "Sözünü tut,\\Naçma" in b, b)
     kontrol("çağrı kartların altında", f"\\pos(540,{KART_Y + 640 + 90})" in metin, metin)
-    uzun = [KartSecenegi("A", "Şoföre git, otobüsü durdurmasını iste", Path("g/secenek_A.png"), True)]
+    uzun = [KartSecenegi("A", "Kaptana git, gemiyi durdurmasını iste", Path("g/secenek_A.png"), True)]
     a = kart_olaylari(IKILEM, 10.0, 4.0, uzun)[1]
     kontrol("uzun A metni iki satıra küçülür",
-            "\\fs48" not in a and "Şoföre git, otobüsü\\Ndurdurmasını iste" in a, a)
+            "\\fs48" not in a and "Kaptana git, gemiyi\\Ndurdurmasını iste" in a, a)
 
 
 def test_satirlara_bol():
-    kontrol("kısa tek satır", satirlara_bol("Zarfı aç") == ["Zarfı aç"])
-    kontrol("uzun bölünür", satirlara_bol("Söz verdin, açma") == ["Söz verdin,", "açma"])
-    kontrol("tek uzun kelime", satirlara_bol("Kuşkonmazlılaştıramadıklarımız") ==
-            ["Kuşkonmazlılaştıramadıklarımız"])
+    kontrol("kısa tek satır", satirlara_bol("Kapıyı aç") == ["Kapıyı aç"])
+    kontrol("uzun bölünür", satirlara_bol("Sözünü tut, açma") == ["Sözünü tut,", "açma"])
+    kontrol("tek uzun kelime", satirlara_bol("Çekoslovakyalılaştıramadıklarımız") ==
+            ["Çekoslovakyalılaştıramadıklarımız"])
 
 
 def test_kart_plani():
     with tempfile.TemporaryDirectory() as tmp:
         g = Path(tmp)
         (g / "secenek_A.png").write_bytes(b"png")
-        ikilem = {"soru": "?", "secenekler": {"A": {"metin": "Aç", "gorsel": "zarf"}, "B": "Açma"}}
+        ikilem = {"soru": "?", "secenekler": {"A": {"metin": "Aç", "gorsel": "kapı"}, "B": "Açma"}}
         plan = kart_plani(ikilem, g)
         kontrol("plan sırası", [k.harf for k in plan] == ["A", "B"], plan)
         kontrol("A görselli", plan[0].gorsel == g / "secenek_A.png" and plan[0].tarif, plan)
@@ -384,7 +390,7 @@ def test_kart_sesi():
         mp3, uyari = kart_sesi(veri, klasor)
         kontrol("kart okuması eski", mp3 is None and "eski" in uyari, uyari)
         kayitlar["cumleler"]["kart"] = {
-            "metin": "Teyze kayıp. Zarfı şimdi açacak mısın? A: Zarfı aç. B: Söz verdin, açma."}
+            "metin": "Selin kayıp. Kapıyı şimdi açacak mısın? A: Kapıyı aç. B: Sözünü tut, açma."}
         zamanlama.write_text(json.dumps(kayitlar, ensure_ascii=False), encoding="utf-8")
         mp3, uyari = kart_sesi(veri, klasor)
         kontrol("kart okuması hazır", mp3 == klasor / "sesler" / "kart.mp3" and uyari is None, uyari)
@@ -392,7 +398,7 @@ def test_kart_sesi():
 
 def test_kanca():
     c = zaman_cizelgesi(_girdiler(), {"s01_c1": 1.0, "s01_c2": 2.0, "s02_c1": 1.0})
-    olay = kanca_olaylari("Yanındaki koltuk neden boş?", c)
+    olay = kanca_olaylari("Kapının önündeki ayakkabılar nerede?", c)
     kontrol("kanca tek olay", len(olay) == 1, olay)
     _no, _g, bas, kare = c.sahneler[0]
     sahne1_sonu = bas + kare / FPS
@@ -434,7 +440,7 @@ def test_ass_metni():
     kontrol("ass PlayResY", "PlayResY: 1920" in metin and "PlayResX: 1080" in metin)
     kontrol("ass font", f",{FONT_ADI}," in metin)
     kontrol("ass stiller", all(f"Style: {s}," in metin for s in ("Alt", "Soru", "Kart", "Harf", "Not")))
-    kontrol("ass kart", "Zarfı aç" in metin)
+    kontrol("ass kart", "Kapıyı aç" in metin)
 
 
 # --- Task 3: komutlar ---
@@ -563,32 +569,32 @@ def _ambiyans_cizelgesi():
 def test_ambiyans_plani():
     c = _ambiyans_cizelgesi()
     veri = ornek_veri(sahne_sayisi=4)
-    for s, mekan in zip(veri["sahneler"], ("dis", "otobus", "otobus", "tesis")):
+    for s, mekan in zip(veri["sahneler"], ("sokak", "ev", "ev", "kafe")):
         s["mekan"] = mekan
     with tempfile.TemporaryDirectory() as tmp:
-        for m in ("dis", "otobus"):
+        for m in ("sokak", "ev"):
             (Path(tmp) / f"{m}.mp3").write_bytes(b"mp3")
         parcalar, uyarilar = ambiyans_plani(veri, c, tmp)
         kontrol("ambiyans: ardışık aynı mekân birleşir",
-                [p.mekan for p in parcalar] == ["dis", "otobus"], parcalar)
+                [p.mekan for p in parcalar] == ["sokak", "ev"], parcalar)
         s = c.sahneler
-        kontrol("ambiyans: otobüs 2. sahne başından 3. sahne sonuna",
+        kontrol("ambiyans: ev 2. sahne başından 3. sahne sonuna",
                 abs(parcalar[1].bas - s[1][2]) < 1e-9
                 and abs(parcalar[1].bit - (s[2][2] + s[2][3] / 30)) < 1e-9, parcalar)
-        kontrol("ambiyans: dosyası olmayan mekân uyarı", len(uyarilar) == 1 and "tesis" in uyarilar[0],
+        kontrol("ambiyans: dosyası olmayan mekân uyarı", len(uyarilar) == 1 and "kafe" in uyarilar[0],
                 uyarilar)
-        (Path(tmp) / "tesis.mp3").write_bytes(b"mp3")
+        (Path(tmp) / "kafe.mp3").write_bytes(b"mp3")
         parcalar, uyarilar = ambiyans_plani(veri, c, tmp)
         kontrol("ambiyans: son parça kartı kapsar", abs(parcalar[-1].bit - c.toplam) < 1e-9, parcalar)
         kontrol("ambiyans: dosyalar tamsa uyarı yok", uyarilar == [])
         del veri["sahneler"][0]["mekan"]
         parcalar, _ = ambiyans_plani(veri, c, tmp)
-        kontrol("ambiyans: mekânsız sahne sessiz", parcalar[0].mekan == "otobus", parcalar)
+        kontrol("ambiyans: mekânsız sahne sessiz", parcalar[0].mekan == "ev", parcalar)
 
 
 def test_ambiyans_filtresi():
     kontrol("ambiyans filtresi boş", ambiyans_filtresi([], 5, 10.0) == "")
-    parcalar = [Ambiyans("dis", Path("dis.mp3"), 0.0, 4.0), Ambiyans("otobus", Path("o.mp3"), 4.0, 12.0)]
+    parcalar = [Ambiyans("sokak", Path("sokak.mp3"), 0.0, 4.0), Ambiyans("ev", Path("o.mp3"), 4.0, 12.0)]
     f = ambiyans_filtresi(parcalar, 5, 12.0)
     kontrol("ambiyans girdileri 5 ve 6", "[5:a]" in f and "[6:a]" in f, f)
     kontrol("ambiyans ikinci parça gecikmeli", "adelay=delays=3700:all=1" in f, f)
@@ -597,8 +603,8 @@ def test_ambiyans_filtresi():
     kontrol("ambiyans karışım", "amix=inputs=2:normalize=0" in f and f.endswith("[amb]"), f)
     kontrol("ambiyans video boyu", "atrim=end=12.000000[amb]" in f, f)
     b = birlestirme_komutu("klipler.txt", ["a.mp3"], "altyazi.ass", "fontlar", "X", "c.mp4",
-                           ["dis.mp3"])
-    kontrol("birleştirme döngülü girdi", b[b.index("dis.mp3") - 3:b.index("dis.mp3")] ==
+                           ["sokak.mp3"])
+    kontrol("birleştirme döngülü girdi", b[b.index("sokak.mp3") - 3:b.index("sokak.mp3")] ==
             ["-stream_loop", "-1", "-i"], b)
     kontrol("birleştirme karışım çıkışı", b[b.index("-map", b.index("-map") + 1) + 1] == "[son]", b)
     kontrol("birleştirme ducking", "sidechaincompress" in " ".join(b))
@@ -653,8 +659,8 @@ def test_uctan_uca():
         amb = Path(tmp) / "ambiyans"
         amb.mkdir()
         _uret([ffmpeg, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=220:duration=2",
-               "-c:a", "libmp3lame", str(amb / "otobus.mp3")])
-        veri["sahneler"][1]["mekan"] = "otobus"
+               "-c:a", "libmp3lame", str(amb / "ev.mp3")])
+        veri["sahneler"][1]["mekan"] = "ev"
         cikti = montajla(veri, klasor, [2], {}, ambiyans_klasoru=amb)
         bilgi = subprocess.run(
             ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
@@ -674,9 +680,9 @@ def test_uctan_uca():
         zamanlama = klasor / "sesler" / "zamanlama.json"
         kayitlar = json.loads(zamanlama.read_text(encoding="utf-8"))
         kayitlar["cumleler"]["kart"] = {
-            "metin": "Teyze kayıp. Zarfı şimdi açacak mısın? A: Zarfı aç. B: Söz verdin, açma."}
+            "metin": "Selin kayıp. Kapıyı şimdi açacak mısın? A: Kapıyı aç. B: Sözünü tut, açma."}
         zamanlama.write_text(json.dumps(kayitlar, ensure_ascii=False), encoding="utf-8")
-        veri["kanca"] = "Yanındaki koltuk neden boş?"
+        veri["kanca"] = "Kapının önündeki ayakkabılar nerede?"
         cikti = montajla(veri, klasor, [1, 2], {}, ambiyans_klasoru=amb)
         kontrol("tam bölüm adı", cikti == klasor / "video.mp4", cikti)
         sure = float(subprocess.run(

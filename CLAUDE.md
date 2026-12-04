@@ -26,7 +26,7 @@ Her kural tek yerde yazılır, diğer dosyalar yalnız oraya işaret eder: **gen
 - **Çalışma şekli:** Yarı otomatik. Kod tekrar eden işleri yapar (API çağrıları, dosya indirme ve adlandırma, montaj, altyazı, durum kaydı). Yaratıcı kararları kullanıcı verir.
 - **Görsel stil:** 2B karakterler (koyu kontur, iki tonlu gölge, orta detay), 2.5D sahneler (derinlik mekândan gelir). Prompt metninin **tek kaynağı** `kod/gorsel.py` (`STIL`, `SAHNE_DERINLIK`, `SAHNE_ISIK`); stil değişikliği orada yapılır, başka dosyaya kopyalanmaz. Referans sırası: karakterler, sonra `karakterler/stil-sahne.png` (sahne) ya da `karakterler/stil.png` (karakter sayfası, seçim kartı). Karakter görünüşü ve mekân/palet `hikaye.md`'den otomatik okunur.
 - **Format:** Dikey 9:16, bölüm başına 45–90 sn, 8–12 sahne, altyazılı.
-- **Tür:** Gerilim/gizem. Hikâye: "Son Durak" (8 bölüm, gece otobüsü, "sen" diye hitap eden anlatıcı). Ayrıntı: `hikaye.md`.
+- **Hikâye:** Henüz yok. Yeni hikâye `hikaye.md` şablonuna yazılır. Hedef: pipeline'ı hikâyeden bağımsız bir video motoruna çevirmek.
 
 ## Bir bölümün akışı (kullanıcının gözünden)
 Adımlar sohbetten yürütülür: kullanıcı "görselleri hazırla", "sesleri üret", "3. sahneyi b ile önizle" der, Claude ilgili modülü çalıştırır (komutlar: `KULLANIM.md`). Hedef: bölüm başına 20–40 dk.
@@ -38,14 +38,14 @@ Adımlar sohbetten yürütülür: kullanıcı "görselleri hazırla", "sesleri �
 6. **Yayın:** video kapakla yüklenir; kazanan seçim ("B kazandı") sohbette `durum.json`'a işlenir.
 
 ## Senaryo yazım kuralları (her bölüm, kalıcı)
-Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyeye özel kurallar `hikaye.md`'de (ör. Son Durak'ta kanca sahnesinde anlatıcı fısıldar: `hikaye.md` → "Kanca sahnesi").
-- **Açılış (ilk 2 sn):** İlk cümle soru ya da gerilim açar; sessizlik, selamlama, "bugünkü bölümde" yok. İlk 3 saniyede özel isim yerine rol kullanılır ("Rıza Usta" değil "şoför"). Sessiz izlendiğinde de merak uyandırmalı. **Kanca yazısı (kural 2026-11-28):** Her bölümde, **1. bölüm dahil**, `kanca` alanı zorunlu (kapsam 2026-12-01); en fazla 6 kelime, ilk kareden açılış sahnesinin (1. sahne) sonuna kadar ekranın üstünde durur. Anlatımı tekrar etmez, sessiz izleyene bir şey katar. `senaryo.py` kanca yoksa hata verir; yalnız kancasız yayınlanmış eski bölüm `kanca_yok: "<gerekçe>"` ile geçer (Son Durak Bölüm 1).
-- **Kanca türleri, dönüşümlü:** sonuçtan başla · seçimin bedeli · gizemli nesne/ses · doğrudan soru · kural ihlali. Bölüm 2'den itibaren açılıştaki seçilmeyen yol sekansı "seçimin bedeli" kancası olarak yazılır; kanca ilk 3 saniyede kurulur, sekans gerekirse 1–2 sahne sürebilir (karar 2026-12-01); biçimi dönüşümlüdür (soru / hüküm / sessiz nesne karesi, ayrıntı `hikaye.md`). Oy sonucu kural değil, bölüm bölüm kullanıcı karar verir ve sayıyla seslendirilmez (bkz. akış adım 1).
+Kaynak: "Seçmeli hikâye videolarını tutturma rehberi" (26.11.2026). Hikâyeye özel kurallar `hikaye.md`'de.
+- **Açılış (ilk 2 sn):** İlk cümle soru ya da gerilim açar; sessizlik, selamlama, "bugünkü bölümde" yok. İlk 3 saniyede özel isim yerine rol kullanılır ("Ayşe Hanım" değil "öğretmen"). Sessiz izlendiğinde de merak uyandırmalı. **Kanca yazısı (kural 2026-11-28):** Her bölümde, **1. bölüm dahil**, `kanca` alanı zorunlu (kapsam 2026-12-01); en fazla 6 kelime, ilk kareden açılış sahnesinin (1. sahne) sonuna kadar ekranın üstünde durur. Anlatımı tekrar etmez, sessiz izleyene bir şey katar. `senaryo.py` kanca yoksa hata verir.
+- **Kanca türleri, dönüşümlü:** sonuçtan başla · seçimin bedeli · gizemli nesne/ses · doğrudan soru · kural ihlali. Bölüm 2'den itibaren açılıştaki seçilmeyen yol sekansı "seçimin bedeli" kancası olarak yazılır; kanca ilk 3 saniyede kurulur, sekans gerekirse 1–2 sahne sürebilir (karar 2026-12-01); biçimi dönüşümlüdür (soru / hüküm / sessiz nesne karesi). Oy sonucu kural değil, bölüm bölüm kullanıcı karar verir ve sayıyla seslendirilmez (bkz. akış adım 1).
 - **Tempo:** Sahne başına süre ya da kelime sınırı yok; diyalog ne gerektiriyorsa o kadar sürer (karar 2026-12-01). Sınır yalnız bölüm süresidir (45–90 sn). Gerilim anında kısa cümleler.
 - **İkilem:** İki seçenek de bir şey kaybettirir (bariz doğru yok, hedef %50-50). Seçenek metni en fazla 4–5 kelime (anlatıcı kartta soruyu ve seçenekleri "A: …. B: …." diye okur; okunduğunda da doğal olmalı). Değer çatışması olur, bilgi testi değil. Seçim için gereken bilgi bölümde verilmiş olur. Üçüncü yol sunulmaz. Türler dönüşümlü: ahlaki, güven, risk, kaynak, merak.
-- **Diyalog doğal konuşma dilinde (karar 2026-11-28):** Replikler yazı dili değil, konuşma dili ("Yok... görmedim.", "Bordo hırkalı?"); `...` duraksama verir. Her repliğe kısa İngilizce `ton` yazılır ("impatient, slightly annoyed"); seslendirmede `[ton]` etiketi olur, altyazıda görünmez. Sahne süresini korumak için daha uzun, gerçekçi diyaloglar yazılabilir.
-- **Sahne görsel tarifi (`gorsel` alanı, kural 2026-11-29):** Yalnızca kadraj, poz, hareket, bakış yönü ve sahneye özgü nesneyi yazar. Karakterin kıyafeti/görünüşü ve mekânın genel ışığı tekrar yazılmaz (prompt'a referans görselden, `hikaye.md` Görünüş ve Mekânlar satırlarından zaten girer). Karakterler adıyla anılır (Sen, Fatma Teyze, Rıza Usta, Kerem, Murat, Ayla); kalabalık karede ayırmak gerekirse yalnız imza renk tek kelimeyle eklenir ("hardal sarısı kapüşonlu"). Işık normalden farklıysa (ör. tablet ışığı, fener) yazılır. Elde taşınan eşya ve koltuk numarası yalnızca sahne için önemliyse yazılır; yazılmayan çizilmez.
-- **Kapanış:** Son sahnenin son cümlesi ikilemi **soru sormadan** kurar (hüküm ya da durum); soruyu yalnız seçim kartı (`ikilem.soru`) sorar. Anlatıcı ikisini art arda okuduğu için peş peşe iki soru olmaz ve kart son cümleyi tekrar etmez (kural 2026-11-29, güncelleme 2026-11-30). Örnek: son cümle "İkisine birden yetişemezsin." ise kart "Bu gece neyin peşine düşeceksin?" der. Mümkünse son kare açılış karesine görsel ya da sözel bağlanır (tekrar izlemede kopukluk olmasın).
+- **Diyalog doğal konuşma dilinde (karar 2026-11-28):** Replikler yazı dili değil, konuşma dili ("Yok... görmedim.", "Mavi ceketli?"); `...` duraksama verir. Her repliğe kısa İngilizce `ton` yazılır ("impatient, slightly annoyed"); seslendirmede `[ton]` etiketi olur, altyazıda görünmez. Sahne süresini korumak için daha uzun, gerçekçi diyaloglar yazılabilir.
+- **Sahne görsel tarifi (`gorsel` alanı, kural 2026-11-29):** Yalnızca kadraj, poz, hareket, bakış yönü ve sahneye özgü nesneyi yazar. Karakterin kıyafeti/görünüşü ve mekânın genel ışığı tekrar yazılmaz (prompt'a referans görselden, `hikaye.md` Görünüş ve Mekânlar satırlarından zaten girer). Karakterler `hikaye.md`'deki adıyla anılır; kalabalık karede ayırmak gerekirse yalnız imza renk tek kelimeyle eklenir ("kırmızı montlu"). Işık normalden farklıysa (ör. ekran ışığı, fener) yazılır. Elde taşınan eşya ve koltuk numarası yalnızca sahne için önemliyse yazılır; yazılmayan çizilmez.
+- **Kapanış:** Son sahnenin son cümlesi ikilemi **soru sormadan** kurar (hüküm ya da durum); soruyu yalnız seçim kartı (`ikilem.soru`) sorar. Anlatıcı ikisini art arda okuduğu için peş peşe iki soru olmaz ve kart son cümleyi tekrar etmez (kural 2026-11-29, güncelleme 2026-11-30). Örnek: son cümle "İkisini birden kurtaramazsın." ise kart "Kimi seçeceksin?" der. Mümkünse son kare açılış karesine görsel ya da sözel bağlanır (tekrar izlemede kopukluk olmasın).
 - **Tutarlılık:** Özel isimlerin telaffuzu bir kez test edilir; sorunlu olan fonetik yazımla `hikaye.md`'ye kaydedilir ve hep öyle yazılır.
 - **Seçimin sonucu hissedilir:** Kazanan seçim sonraki bölümde sahneyi, bir repliği ya da bir karakterin kaderini görünür biçimde değiştirir. İkilem yazılırken iki dalın kaba taslağı da çıkarılır.
 
@@ -58,7 +58,7 @@ Tam metin: `docs/rehber/secmeli-hikaye-rehberi-2026-11-26.pdf`. Yayın, oylama, 
 - **Görsel kontrol:** AI hatası (el, göz, eriyen yazı) olan varyant seçilmez.
 - **Dışa aktarım:** 1080×1920, 30 fps, MP4 H.264; her platforma filigransız dosya. Her yayında AI etiketi açık; müzik kullanılırsa yalnız telifsiz/lisanslı.
 - **Dallanma (karar 2026-11-27, güncelleme 2026-11-29):** Seçim en az sonraki bölümün ilk 10–20 sn'lik seçime bağlı açılışını değiştirir. Stok bölüm üretilmiyor; hikâye daha sürükleyici olacaksa seçim bölümün daha büyük kısmını da değiştirebilir. Seçilmeyen yolun ipucu bilinçli olarak kaybolabilir. Her seçenek bir kazanç + bir kayıp taşır (ayrıntı: `hikaye.md` → "Dallanma noktaları").
-- **Bilinçli olarak değiştirilmeyenler (karar 2026-11-27):** Sezon 8 bölüm kalır (rehber 10–12 öneriyor). ElevenLabs mevcut planla sürer.
+- **Bilinçli olarak değiştirilmeyenler (karar 2026-11-27):** ElevenLabs mevcut planla sürer.
 
 ## Klasör yapısı
 ```
@@ -70,6 +70,7 @@ hikaye-projesi/
 ├── karakterler/          # referans görseller (karakter sayfaları) + sesler.json (konuşan → ElevenLabs ses ID)
 ├── bolumler/bolum_01/    # senaryo.json, gorseller/, sesler/, video.mp4
 └── kod/
+    ├── hikaye.py         # hikaye.md'yi okur (karakter, mekân)
     ├── senaryo.py        # senaryo.json şemasını doğrular (ileride: claude -p ile üretim)
     ├── gorsel.py         # görsel istekleri + yerleştirme (Gemini uygulaması, elle)
     ├── ses.py            # ElevenLabs (cümle sesleri + kelime zamanlamaları)
@@ -79,6 +80,7 @@ hikaye-projesi/
 
 ## Modüller
 Hepsi tamam; her biri tek başına çalışır, ayrıntı ve seçenekler dosyanın başındaki açıklamada. Testler `python kod/test_<modül>.py`.
+- `hikaye.py`: hikâyeye özel her şeyi (karakter ve mekân kimlikleri, görünüş, mekân tarifi) `hikaye.md`'den okur; kodda hikâyeye özel sabit yok. Testler `kod/test_veri/` altındaki uydurma örnek hikâyeyi kullanır (`HIKAYE_MD`).
 - `senaryo.py`: şemayı doğrular, diğer modüller `senaryo_yukle(yol)` kullanır. `python kod/senaryo.py bolumler/bolum_NN/senaryo.json`
 - `gorsel.py`: Gemini istekleri + yerleştirme. `... --durum`
 - `ses.py`: ElevenLabs cümle sesleri, kelime zamanlamaları, kart okuması; ses eşlemesi `karakterler/sesler.json`. `... --kuru`
@@ -96,4 +98,4 @@ Kullanıcı yeni bir cihazda **"oturum düzenini kur"** derse: `KULLANIM.md` →
 - Gerçekçi yapay zekâ içeriği TikTok'ta "AI-generated" olarak etiketlenmeli.
 - Ana olay örgüsü önceden planlanır, seçimler ayrıntıları değiştirir. Böylece hikâye dağılmaz.
 - Güncel model adlarını ve SDK sürümlerini kodu yazmadan önce resmi dokümanlardan doğrula.
-- **Ambiyans:** Döngüler freesound CC0 gerçek kayıtlarından (kredi harcamaz). Tek seferlik efektler (retarder, kapı, gerilim vurgusu) ileride ElevenLabs ses efektiyle eklenebilir (kredi harcar; henüz yapılmadı). `istasyon` mekânının ambiyansı yok (Bölüm 6'dan önce eklenmeli; yoksa o sahneler uyarıyla sessiz kalır).
+- **Ambiyans:** Döngüler freesound CC0 gerçek kayıtlarından (kredi harcamaz). Tek seferlik efektler (kapı, gerilim vurgusu) ileride ElevenLabs ses efektiyle eklenebilir (kredi harcar; henüz yapılmadı). Ambiyansı olmayan mekânın sahneleri uyarıyla sessiz kalır.

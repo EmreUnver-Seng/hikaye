@@ -9,21 +9,21 @@ Diğer modüllerden:
 
 Şema (sınırlar ve kimlikler aşağıdaki sabitlerde):
     {"bolum": 4, "baslik": "...", "kanca": "en fazla 6 kelime",
-     "sahneler": [{"no": 1, "mekan": "otobus", "gorsel": "kadraj, poz, bakış...",
-                   "karakterler": ["sen", "kerem"],
+     "sahneler": [{"no": 1, "mekan": "<mekan kimliği>", "gorsel": "kadraj, poz, bakış...",
+                   "karakterler": ["<karakter kimliği>"],
                    "cumleler": [{"konusan": "anlatici", "metin": "...",
                                  "ton": "whispering, ominous"}],
-                   "saat": {"bas": "02:45", "bit": "23:30", "yon": "geri",
-                            "cumle": 1, "kelime": "23:30", "es": 0}}],
-     "ikilem": {"soru": "...", "secenekler": {"A": "Zarfı aç",
+                   "saat": {"bas": "18:45", "bit": "17:30", "yon": "geri",
+                            "cumle": 1, "kelime": "17:30", "es": 0}}],
+     "ikilem": {"soru": "...", "secenekler": {"A": "Kapıyı aç",
                 "B": {"metin": "Açma", "gorsel": "kart için kare görsel tarifi"}}}}
+    - karakter ve mekân kimlikleri hikaye.md'den okunur (kod/hikaye.py).
     - konusan: 'anlatici' ya da sahnenin karakterlerinden biri; 'ton' köşeli parantezsiz
       İngilizce, metinde [etiket] yasak (altyazıya girer).
     - saat (isteğe bağlı): analog saat animasyonu; ibreler 'cumle'. cümlede 'kelime'
       söylendiğinde durur, 'es' sahneye eklenen sessizlik (sn).
     - secenekler: düz yazı ya da {metin, gorsel}; gorsel varsa gorsel.py kare kart görseli ister.
-      Son bölümde (SON_BOLUM) secenekler yazılmaz.
-    - kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (kanca yerine).
+      Son bölümde (hikaye.md 'Bölüm sayısı') secenekler yazılmaz.
 """
 
 import json
@@ -31,11 +31,11 @@ import re
 import sys
 from pathlib import Path
 
-# Karakter kimlikleri; referans görseli karakterler/<kimlik>.png
-KARAKTERLER = ("sen", "fatma", "riza", "kerem", "murat", "ayla")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hikaye  # noqa: E402
+
 ANLATICI = "anlatici"
-# Mekân kimlikleri; tarifleri hikaye.md'deki "Mekânlar" ve "Renk paleti" bölümlerinde.
-MEKANLAR = ("otobus", "tesis", "istasyon", "dis")
+# Karakter ve mekân kimlikleri hikâyeye özeldir: hikaye.md'den okunur (kod/hikaye.py).
 
 SAHNE_EN_AZ, SAHNE_EN_COK = 8, 12
 SURE_EN_AZ, SURE_EN_COK = 45, 90  # saniye
@@ -43,14 +43,11 @@ SURE_EN_AZ, SURE_EN_COK = 45, 90  # saniye
 # 2026-11-28'de onaylanan yöntemle (ton etiketi + bağlam + speed 1.2) üretilen 9 cümlelik
 # örnekte ölçüldü: 61 kelime / 29,9 sn ≈ 2,0. Eski 2,5 değeri süreyi kısa gösteriyordu.
 KELIME_SANIYEDE = 2.0
-SEN_CUMLE_SINIRI = 3
 CUMLE_KELIME_SINIRI = 25
-SON_BOLUM = 8  # finalde seçenek yok, yalnızca soru
 
 KOK_ALANLAR = {"bolum", "baslik", "sahneler", "ikilem"}
 # kanca: açılış sahnesi boyunca ekranın üstünde duran kısa yazı.
-# kanca_yok: kancasız yayınlanmış eski bölüm için gerekçe (ör. Son Durak Bölüm 1).
-KOK_ISTEGE_BAGLI = {"kanca", "kanca_yok"}
+KOK_ISTEGE_BAGLI = {"kanca"}
 KANCA_KELIME_SINIRI = 6
 # Kanca 1. bölüm dahil her bölümde zorunlu (kural 2026-11-28, kapsam 2026-12-01).
 SAHNE_ALANLARI = {"no", "gorsel", "karakterler", "cumleler"}
@@ -126,6 +123,10 @@ def _tur_adi(deger):
             float: "ondalık sayı", type(None): "null"}.get(type(deger), type(deger).__name__)
 
 
+def _liste(kimlikler):
+    return ", ".join(kimlikler) if kimlikler else "hikaye.md'de tanımlı değil"
+
+
 def _kelime_sayisi(metin):
     return len(metin.split())
 
@@ -134,19 +135,20 @@ def dogrula(veri, klasor_adi=None):
     """Senaryo verisini doğrular. (hatalar, uyarilar) döndürür; ikisi de Türkçe mesaj listesi.
 
     klasor_adi verilirse ("bolum_03" gibi) bölüm numarasıyla eşleştiği kontrol edilir.
+    Karakter ve mekân kimlikleri hikaye.md'den (hikaye.HIKAYE_YOLU) okunur.
     """
+    metin = hikaye.hikaye_metni()
     d = _Denetci()
+    d.karakterler = hikaye.karakter_kimlikleri(metin)
+    d.mekanlar = hikaye.mekan_kimlikleri(metin)
+    d.son_bolum = hikaye.bolum_sayisi(metin)
     if not d.nesne(veri, "", KOK_ALANLAR, KOK_ALANLAR | KOK_ISTEGE_BAGLI):
         return d.hatalar, d.uyarilar
 
     bolum = _bolum_dogrula(d, veri.get("bolum"), klasor_adi) if "bolum" in veri else None
     if "baslik" in veri:
         d.metin(veri["baslik"], "baslik")
-    if "kanca" in veri and "kanca_yok" in veri:
-        d.hata("kanca_yok", "'kanca' varken yazılmaz; yalnızca kancasız yayınlanmış bölüm içindir.")
-    if "kanca_yok" in veri:
-        d.metin(veri["kanca_yok"], "kanca_yok")
-    elif "kanca" not in veri:
+    if "kanca" not in veri:
         d.hata("kanca", "her bölümde zorunlu, 1. bölüm dahil (kural 2026-11-28): açılış sahnesi "
                         f"boyunca üstte duran en fazla {KANCA_KELIME_SINIRI} kelimelik yazı.")
     if "kanca" in veri and d.metin(veri["kanca"], "kanca"):
@@ -155,7 +157,6 @@ def dogrula(veri, klasor_adi=None):
             d.uyari("kanca", f"{n} kelime; ekranı kalabalıklaştırmaması için en fazla "
                              f"{KANCA_KELIME_SINIRI} önerilir.")
 
-    sen_sayisi = 0
     toplam_kelime = 0
     if "sahneler" in veri and d.liste(veri["sahneler"], "sahneler"):
         sahneler = veri["sahneler"]
@@ -163,8 +164,7 @@ def dogrula(veri, klasor_adi=None):
             d.hata("sahneler", f"{SAHNE_EN_AZ} ile {SAHNE_EN_COK} arasında sahne olmalı, "
                                f"{len(sahneler)} sahne var.")
         for i, sahne in enumerate(sahneler):
-            sen, kelime = _sahne_dogrula(d, sahne, i)
-            sen_sayisi += sen
+            kelime = _sahne_dogrula(d, sahne, i)
             toplam_kelime += kelime
 
     if "ikilem" in veri:
@@ -176,9 +176,6 @@ def dogrula(veri, klasor_adi=None):
         if not SURE_EN_AZ <= sure <= SURE_EN_COK:
             d.uyari("", f"tahmini süre {sure:.0f} sn ({toplam_kelime} kelime); "
                         f"hedef {SURE_EN_AZ}–{SURE_EN_COK} sn.")
-        if sen_sayisi > SEN_CUMLE_SINIRI:
-            d.uyari("", f"'sen' {sen_sayisi} cümle konuşuyor; ana karakter seyrek konuşmalı "
-                        f"(en fazla {SEN_CUMLE_SINIRI} önerilir).")
     return d.hatalar, d.uyarilar
 
 
@@ -186,8 +183,9 @@ def _bolum_dogrula(d, bolum, klasor_adi):
     if not isinstance(bolum, int) or isinstance(bolum, bool):
         d.hata("bolum", f"tam sayı olmalı, {_tur_adi(bolum)} bulundu.")
         return None
-    if not 1 <= bolum <= SON_BOLUM:
-        d.hata("bolum", f"1 ile {SON_BOLUM} arasında olmalı, {bolum} yazılmış.")
+    if bolum < 1 or (d.son_bolum and bolum > d.son_bolum):
+        sinir = f"1 ile {d.son_bolum} arasında" if d.son_bolum else "1 ya da büyük"
+        d.hata("bolum", f"{sinir} olmalı, {bolum} yazılmış.")
         return None
     if klasor_adi:
         eslesme = re.fullmatch(r"bolum_(\d+)", klasor_adi)
@@ -197,19 +195,19 @@ def _bolum_dogrula(d, bolum, klasor_adi):
 
 
 def _sahne_dogrula(d, sahne, i):
-    """Bir sahneyi doğrular; ('sen' cümle sayısı, kelime sayısı) döndürür."""
+    """Bir sahneyi doğrular; kelime sayısını döndürür."""
     konum = f"sahne {i + 1}"
     if not d.nesne(sahne, konum, SAHNE_ALANLARI, SAHNE_ALANLARI | SAHNE_ISTEGE_BAGLI):
-        return 0, 0
+        return 0
 
     if "mekan" not in sahne:
-        d.uyari(konum, f"'mekan' yazılmamış ({', '.join(MEKANLAR)}); görsel prompt'una "
+        d.uyari(konum, f"'mekan' yazılmamış ({_liste(d.mekanlar)}); görsel prompt'una "
                        "mekân tarifi eklenmeyecek.")
     elif not isinstance(sahne["mekan"], str):
         d.hata(f"{konum}, mekan", f"yazı olmalı, {_tur_adi(sahne['mekan'])} bulundu.")
-    elif sahne["mekan"] not in MEKANLAR:
+    elif sahne["mekan"] not in d.mekanlar:
         d.hata(f"{konum}, mekan", f"bilinmeyen mekân '{sahne['mekan']}'. "
-                                 f"Geçerli: {', '.join(MEKANLAR)}.")
+                                 f"Geçerli: {_liste(d.mekanlar)}.")
 
     if "no" in sahne:
         no = sahne["no"]
@@ -228,15 +226,15 @@ def _sahne_dogrula(d, sahne, i):
             k_konum = f"{konum}, karakter {j + 1}"
             if not isinstance(kimlik, str):
                 d.hata(k_konum, f"yazı olmalı, {_tur_adi(kimlik)} bulundu.")
-            elif kimlik not in KARAKTERLER:
+            elif kimlik not in d.karakterler:
                 d.hata(k_konum, f"bilinmeyen karakter '{kimlik}'. "
-                                f"Geçerli karakterler: {', '.join(KARAKTERLER)}.")
+                                f"Geçerli karakterler: {_liste(d.karakterler)}.")
             elif kimlik in sahnedekiler:
                 d.hata(k_konum, f"'{kimlik}' listede birden fazla kez geçiyor.")
             else:
                 sahnedekiler.add(kimlik)
 
-    sen, kelime = 0, 0
+    kelime = 0
     if "saat" in sahne:
         _saat_dogrula(d, sahne["saat"], sahne.get("cumleler"), f"{konum}, saat")
     if "cumleler" in sahne and d.liste(sahne["cumleler"], f"{konum}, cumleler"):
@@ -260,22 +258,20 @@ def _sahne_dogrula(d, sahne, i):
                 konusan = cumle["konusan"]
                 if not isinstance(konusan, str):
                     d.hata(f"{c_konum}, konusan", f"yazı olmalı, {_tur_adi(konusan)} bulundu.")
-                elif konusan != ANLATICI and konusan not in KARAKTERLER:
+                elif konusan != ANLATICI and konusan not in d.karakterler:
                     d.hata(f"{c_konum}, konusan",
                            f"bilinmeyen konuşan '{konusan}'. Geçerli: {ANLATICI}, "
-                           f"{', '.join(KARAKTERLER)}.")
+                           f"{_liste(d.karakterler)}.")
                 elif konusan != ANLATICI and konusan not in sahnedekiler:
                     d.hata(f"{c_konum}, konusan",
                            f"'{konusan}' konuşuyor ama bu sahnenin 'karakterler' listesinde yok.")
-                elif konusan == "sen":
-                    sen += 1
             if "metin" in cumle and d.metin(cumle["metin"], f"{c_konum}, metin"):
                 n = _kelime_sayisi(cumle["metin"])
                 kelime += n
                 if n > CUMLE_KELIME_SINIRI:
                     d.uyari(f"{c_konum}, metin", f"cümle {n} kelime; altyazıya sığması için "
                                                 f"en fazla {CUMLE_KELIME_SINIRI} önerilir.")
-    return sen, kelime
+    return kelime
 
 
 def kelime_kok(kelime):
@@ -337,9 +333,9 @@ def _ikilem_dogrula(d, ikilem, bolum):
     if "soru" in ikilem:
         d.metin(ikilem["soru"], "ikilem.soru")
 
-    if bolum == SON_BOLUM:
+    if d.son_bolum and bolum == d.son_bolum:
         if "secenekler" in ikilem:
-            d.hata("ikilem.secenekler", f"Bölüm {SON_BOLUM} finaldir; seçenek olmaz, "
+            d.hata("ikilem.secenekler", f"Bölüm {d.son_bolum} finaldir; seçenek olmaz, "
                                         "yalnızca 'soru' yazılır.")
         return
     if "secenekler" not in ikilem:
